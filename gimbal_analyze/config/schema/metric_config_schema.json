@@ -1,0 +1,331 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Metric Configuration Schema",
+  "description": "Схема для конфигурации метрик и уровней анализа",
+  "type": "object",
+  "required": ["version", "metrics"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Версия формата конфигурации",
+      "pattern": "^\\d+\\.\\d+$",
+      "examples": ["1.0", "1.1", "2.0", "3.0"]
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Конфигурация метрик анализа",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "integer",
+            "description": "Уровень анализа (1-6)",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание метрики"
+          },
+          "calculation": {
+            "type": "string",
+            "description": "Формула расчёта метрики"
+          },
+          "required_fields": {
+            "type": "array",
+            "description": "Требуемые поля для расчёта",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "units": {
+            "type": "string",
+            "description": "Единицы измерения"
+          },
+          "thresholds": {
+            "type": "object",
+            "description": "Пороги для метрики",
+            "properties": {
+              "good": {
+                "type": "number",
+                "description": "Хорошее значение"
+              },
+              "warning": {
+                "type": "number",
+                "description": "Порог предупреждения"
+              },
+              "critical": {
+                "type": "number",
+                "description": "Критический порог"
+              }
+            },
+            "default": {}
+          },
+          "visualization": {
+            "type": "object",
+            "description": "Настройки визуализации",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "Тип графика"
+              },
+              "y_label": {
+                "type": "string",
+                "description": "Подпись оси Y"
+              },
+              "color": {
+                "type": "string",
+                "description": "Цвет графика"
+              }
+            },
+            "default": {}
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Включена ли метрика",
+            "default": true
+          }
+        },
+        "required": ["level", "description"]
+      }
+    },
+    "level_configuration": {
+      "type": "object",
+      "description": "Конфигурация уровней анализа",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Название уровня"
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание уровня"
+          },
+          "metrics": {
+            "type": "array",
+            "description": "Метрики уровня",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "weight": {
+            "type": "number",
+            "description": "Вес уровня в общей оценке",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        "required": ["name", "description", "metrics", "weight"]
+      },
+      "patternProperties": {
+        "^level[1-6]$": {
+          "description": "Уровни анализа от 1 до 6"
+        }
+      }
+    },
+    "calculation_settings": {
+      "type": "object",
+      "description": "Настройки расчёта метрик",
+      "properties": {
+        "window_size": {
+          "type": "integer",
+          "description": "Размер окна для расчёта",
+          "minimum": 1,
+          "default": 100
+        },
+        "overlap": {
+          "type": "number",
+          "description": "Перекрытие окон (0.0-1.0)",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.5
+        },
+        "interpolation_method": {
+          "type": "string",
+          "description": "Метод интерполяции",
+          "enum": ["linear", "nearest", "zero", "slinear", "quadratic", "cubic"],
+          "default": "linear"
+        },
+        "normalization": {
+          "type": "string",
+          "description": "Метод нормализации",
+          "enum": ["min_max", "z_score", "none"],
+          "default": "min_max"
+        },
+        "aggregation": {
+          "type": "string",
+          "description": "Метод агрегации",
+          "enum": ["mean", "median", "max", "min", "std"],
+          "default": "mean"
+        },
+        "attack_state_filtering": {
+          "type": "object",
+          "description": "Фильтрация данных по режиму атаки",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "threshold": {
+              "type": "number",
+              "default": 0
+            },
+            "description": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "time_window": {
+          "type": "object",
+          "description": "Временное окно для расчёта метрик",
+          "properties": {
+            "default": {
+              "type": "number"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "units": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        },
+        "resampling": {
+          "type": "object",
+          "description": "Ресемплинг данных",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "frequency": {
+              "type": "number"
+            },
+            "units": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        },
+        "outlier_removal": {
+          "type": "object",
+          "description": "Удаление выбросов",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "method": {
+              "type": "string"
+            },
+            "multiplier": {
+              "type": "number"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        },
+        "metric_calculation": {
+          "type": "object",
+          "description": "Настройки движка расчёта метрик",
+          "properties": {
+            "engine": {
+              "type": "string"
+            },
+            "parallel": {
+              "type": "boolean"
+            },
+            "chunk_size": {
+              "type": "integer"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        },
+        "validation": {
+          "type": "object",
+          "description": "Валидация данных перед расчётом метрик",
+          "properties": {
+            "required_coverage": {
+              "type": "number"
+            },
+            "min_samples": {
+              "type": "integer"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "additionalProperties": true,
+      "default": {}
+    },
+    "logging": {
+      "type": "object",
+      "description": "Настройки логгирования для расчёта метрик",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
+        },
+        "file": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "max_size_mb": {
+          "type": "number"
+        },
+        "backup_count": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Метаданные конфигурации",
+      "properties": {
+        "created": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Дата создания конфигурации"
+        },
+        "author": {
+          "type": "string",
+          "description": "Автор конфигурации"
+        },
+        "description": {
+          "type": "string",
+          "description": "Описание конфигурации"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Дополнительные заметки"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

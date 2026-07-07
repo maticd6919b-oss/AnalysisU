@@ -1,0 +1,47 @@
+{
+  "ACTUAL_ANGLE_ROLL": "angle_simplebgc",
+  "ACTUAL_ANGLE_PITCH": "angle_simplebgc",
+  "ACTUAL_ANGLE_YAW": "angle_simplebgc",
+  "FRAME_IMU_ANGLE_ROLL": "angle_simplebgc",
+  "FRAME_IMU_ANGLE_PITCH": "angle_simplebgc",
+  "FRAME_IMU_ANGLE_YAW": "angle_simplebgc",
+  "TARGET_ANGLE_ROLL": "angle_simplebgc",
+  "TARGET_ANGLE_PITCH": "angle_simplebgc",
+  "TARGET_ANGLE_YAW": "angle_simplebgc",
+  "FRAME_CAM_ANGLE_ROLL": "angle_simplebgc",
+  "FRAME_CAM_ANGLE_PITCH": "angle_simplebgc",
+  "FRAME_CAM_ANGLE_YAW": "angle_simplebgc",
+  "BALANCE_ERROR_ROLL": "angle_simplebgc",
+  "BALANCE_ERROR_PITCH": "angle_simplebgc",
+  "BALANCE_ERROR_YAW": "angle_simplebgc",
+  "IMU_ANGLE_ROLL": "angle_simplebgc",
+  "IMU_ANGLE_PITCH": "angle_simplebgc",
+  "IMU_ANGLE_YAW": "angle_simplebgc",
+  
+  "GYRO_DATA_ROLL": "gyro_simplebgc",
+  "GYRO_DATA_PITCH": "gyro_simplebgc",
+  "GYRO_DATA_YAW": "gyro_simplebgc",
+  
+  "ACC_DATA_ROLL": "acc_simplebgc",
+  "ACC_DATA_PITCH": "acc_simplebgc",
+  "ACC_DATA_YAW": "acc_simplebgc",
+  
+  "uav_roll": "angle_uav",
+  "uav_pitch": "angle_uav",
+  "uav_yaw": "angle_uav",
+  
+  "uav_roll_speed": "gyro_uav",
+  "uav_pitch_speed": "gyro_uav",
+  "uav_yaw_speed": "gyro_uav",
+  
+  "roll_pwm": "pwm",
+  "pitch_pwm": "pwm",
+  "yaw_pwm": "pwm",
+  "gas_pwm": "pwm",
+  "RC_ROLL": "pwm",
+  "RC_PITCH": "pwm",
+  "RC_YAW": "pwm",
+  "RC_CMD": "pwm",
+  "EXT_FC_ROLL": "pwm",
+  "EXT_FC_PITCH": "pwm"
+}

@@ -1,0 +1,606 @@
+2026-07-07 14:32:44,803 - gimbal_analyze.config.config_manager - INFO - ConfigManager инициализирован (директория: config, валидация: True, YAML: True)
+2026-07-07 14:32:44,804 - gimbal_analyze.config.config_manager - ERROR - Неизвестный тип конфигурации: runtime_config
+2026-07-07 14:32:44,804 - gimbal_analyze.config.runtime_config - WARNING - Runtime config не загружен, используются значения по умолчанию
+2026-07-07 14:32:44,847 - gimbal_analyze.config.config_manager - INFO - Конфигурация field_mapper_klinlog загружена из /home/stan/Work/Robo/Analysis/klinloganalysis/gimbal_analyze/config/data/field_mapper_klinlog.yaml (формат: YAML)
+2026-07-07 14:32:44,869 - klinlog_gui - INFO - Приложение KlinLog GUI запущено
+2026-07-07 14:32:49,589 - klinlog_gui - INFO - Открытие файла лога
+2026-07-07 14:32:54,215 - gimbal_analyze.data.adapters.klin_log_adapter_v3.klin_log_adapter_v3_r - INFO - Найден messages.xml: /home/stan/Work/Robo/Analysis/klinloganalysis/test_logs/full_test_logset/messages.xml
+2026-07-07 14:32:54,216 - gimbal_analyze.data.adapters.klin_log_adapter_v3.klin_log_adapter_v3_r - INFO - Парсер V4 инициализирован с /home/stan/Work/Robo/Analysis/klinloganalysis/test_logs/full_test_logset/messages.xml (масштабирование отключено)
+2026-07-07 14:33:00,858 - gimbal_analyze.data.adapters.klin_log_adapter_v3.klin_log_adapter_v3_r - INFO - Загружено 84059 записей с улучшенным парсингом
+2026-07-07 14:33:00,858 - gimbal_analyze.data.adapters.klin_log_adapter_v3.klin_log_adapter_v3_r - INFO - Колонок до фильтрации: 554
+2026-07-07 14:33:06,465 - gimbal_analyze.data.adapters.klin_log_adapter_v3.klin_log_adapter_v3_r - INFO - Колонок после фильтрации и переименования: 95
+2026-07-07 14:33:06,465 - gimbal_analyze.data.adapters.klin_log_adapter_v3.klin_log_adapter_v3_r - INFO - Примеры колонок: ['timestamp_ns', 'timestamp', 'ACC_DATA_ROLL', 'GYRO_DATA_ROLL', 'ACC_DATA_PITCH', 'GYRO_DATA_PITCH', 'ACC_DATA_YAW', 'GYRO_DATA_YAW', 'SERIAL_ERR_CNT', 'SYSTEM_ERROR']
+2026-07-07 14:33:06,607 - klinlog_gui - INFO - Лог загружен: 84059 строк, 95 колонок
+2026-07-07 14:33:06,613 - klinlog_gui.file_list_widget - INFO - Файл добавлен в список: /home/stan/Work/Robo/Analysis/klinloganalysis/test_logs/full_test_logset/gimbal_bak_2.bin
+2026-07-07 14:33:06,617 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - Маппинг полей для источника типа: klin_log
+2026-07-07 14:33:06,644 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - Масштабировано 26 полей
+2026-07-07 14:33:06,644 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - KlinLog маппинг завершён: 95 -> 95 полей
+2026-07-07 14:33:06,665 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:06,665 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:06,665 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:06,665 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:06,665 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:06,665 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 79.2%). Доступно полей: 5/5
+2026-07-07 14:33:06,685 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:06,685 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:06,685 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:06,685 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:06,685 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:06,685 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 79.2%). Доступно полей: 5/5
+2026-07-07 14:33:06,685 - klinlog_gui.analysis_tab_ui - INFO - 📁 Загружено файлов: 1
+2026-07-07 14:33:06,685 - klinlog_gui.analysis_tab_ui - INFO -    • Klin Log (bin): Загружено из меню
+2026-07-07 14:33:06,686 - klinlog_gui.analysis_tab - INFO - Данные лога установлены во вкладке анализа
+2026-07-07 14:33:06,703 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - Маппинг полей для источника типа: klin_log
+2026-07-07 14:33:06,726 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - Масштабировано 26 полей
+2026-07-07 14:33:06,726 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - KlinLog маппинг завершён: 95 -> 95 полей
+2026-07-07 14:33:06,748 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:06,748 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:06,748 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:06,748 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:06,748 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:06,748 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 79.2%). Доступно полей: 5/5
+2026-07-07 14:33:06,769 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:06,769 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:06,769 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:06,769 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:06,769 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:06,769 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 79.2%). Доступно полей: 5/5
+2026-07-07 14:33:06,770 - klinlog_gui.diagnostic_tab - INFO - Проверка доступности данных завершена. Минимальная доля пропущенных значений: 3.5%
+2026-07-07 14:33:06,770 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - Маппинг полей для источника типа: klin_log
+2026-07-07 14:33:06,794 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - Масштабировано 26 полей
+2026-07-07 14:33:06,794 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - KlinLog маппинг завершён: 95 -> 95 полей
+2026-07-07 14:33:06,805 - klinlog_gui - INFO - Данные лога установлены во вкладке визуализации, колонка времени: timestamp
+2026-07-07 14:33:06,805 - klinlog_gui.jump_correction_tab - INFO - Данные установлены во вкладку коррекции: 84059 строк
+2026-07-07 14:33:13,026 - klinlog_gui.analysis_tab - INFO - Запуск анализа с параметрами: парадигма=attack, принудительный анализ=False, ReducedAnalyze доступен=True
+2026-07-07 14:33:13,026 - klinlog_gui.analysis_tab - INFO - Начинаю анализ объединённых данных (1 файлов), runtime_mode=metric_engine
+2026-07-07 14:33:13,027 - klinlog_gui.analysis_worker - INFO - Начало этапа: Инициализация анализа
+2026-07-07 14:33:13,027 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 5% - Подготовка к анализу...
+2026-07-07 14:33:13,027 - klinlog_gui.analysis_worker - INFO - Начало анализа. Параметры: парадигма=attack, force_analyze=False, enable_attack_filtering=True, analysis_mode=metric_engine
+2026-07-07 14:33:13,027 - klinlog_gui.analysis_worker - INFO - Начало этапа: Загрузка данных
+2026-07-07 14:33:13,027 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 15% - Использование готовых данных...
+2026-07-07 14:33:13,027 - klinlog_gui.analysis_worker - INFO - Анализ готовых данных, размер: 84059 строк, колонок: 95
+2026-07-07 14:33:13,028 - klinlog_gui.analysis_worker - DEBUG - Колонки готовых данных: ['timestamp_ns', 'timestamp', 'ACC_DATA_ROLL', 'GYRO_DATA_ROLL', 'ACC_DATA_PITCH', 'GYRO_DATA_PITCH', 'ACC_DATA_YAW', 'GYRO_DATA_YAW', 'SERIAL_ERR_CNT', 'SYSTEM_ERROR', 'SYSTEM_SUB_ERROR', 'RC_ROLL', 'RC_PITCH', 'RC_YAW', 'RC_CMD', 'EXT_FC_ROLL', 'EXT_FC_PITCH', 'IMU_ANGLE_ROLL', 'IMU_ANGLE_PITCH', 'IMU_ANGLE_YAW']
+2026-07-07 14:33:13,028 - klinlog_gui.analysis_worker - INFO - Завершение этапа Загрузка данных: успешно
+2026-07-07 14:33:13,028 - klinlog_gui.analysis_worker - INFO - Начало этапа: Маппинг полей
+2026-07-07 14:33:13,028 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 25% - Применение маппинга полей...
+2026-07-07 14:33:13,028 - klinlog_gui.analysis_worker - INFO - Маппинг полей: выполнит AnalysisIntegrator (FieldMapperV3)
+2026-07-07 14:33:13,028 - klinlog_gui.analysis_worker - INFO - Завершение этапа Маппинг полей: успешно
+2026-07-07 14:33:13,028 - klinlog_gui.analysis_worker - INFO - Начало этапа: Выполнение анализа
+2026-07-07 14:33:13,028 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 30% - Инициализация анализатора...
+2026-07-07 14:33:13,028 - klinlog_gui.analysis_worker - INFO - Инициализация интегратора анализа с параметрами: paradigm=attack, use_adaptive_analyzers=False, enable_attack_filtering=True, analysis_mode=metric_engine
+2026-07-07 14:33:13,094 - gimbal_analyze.config.config_manager - INFO - Конфигурация metric_config загружена из /home/stan/Work/Robo/Analysis/klinloganalysis/gimbal_analyze/config/data/metric_config_klinlog.yaml (формат: YAML)
+2026-07-07 14:33:13,094 - gimbal_analyze.config.metric_config - INFO - Конфигурация метрик загружена (метрик: 99)
+2026-07-07 14:33:13,094 - gimbal_analyze.config.metric_config - INFO - Конфигурация метрик загружена (метрик: 99)
+2026-07-07 14:33:13,094 - gimbal_analyze.config.metric_config - INFO - Конфигурация метрик загружена (метрик: 99)
+2026-07-07 14:33:13,094 - gimbal_analyze.config.metric_config - INFO - Конфигурация метрик загружена (метрик: 99)
+2026-07-07 14:33:13,094 - gimbal_analyze.config.metric_config - INFO - Конфигурация метрик загружена (метрик: 99)
+2026-07-07 14:33:13,094 - gimbal_analyze.config.metric_config - INFO - Конфигурация метрик загружена (метрик: 99)
+2026-07-07 14:33:13,094 - gimbal_analyze.config.metric_config - INFO - Конфигурация метрик загружена (метрик: 99)
+2026-07-07 14:33:13,094 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 40% - Запуск комплексного анализа...
+2026-07-07 14:33:13,094 - klinlog_gui.analysis_worker - INFO - Запуск анализа всех уровней (use_reduced_mode=True, force_analyze=False)
+2026-07-07 14:33:13,094 - gimbal_analyze.analysis.integrator - INFO - Запуск комплексного анализа (парадигма: attack, force_analyze=False)
+2026-07-07 14:33:13,095 - gimbal_analyze.analysis.integrator - INFO - Начало предобработки данных: 84059 строк, 95 столбцов
+2026-07-07 14:33:13,106 - gimbal_analyze.analysis.integrator - INFO - FieldMapperV3 (rename+scale+unmapped)
+2026-07-07 14:33:13,110 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - Маппинг полей для источника типа: klin_log
+2026-07-07 14:33:13,134 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - Масштабировано 26 полей
+2026-07-07 14:33:13,135 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - KlinLog маппинг завершён: 95 -> 95 полей
+2026-07-07 14:33:13,135 - gimbal_analyze.analysis.integrator - INFO - После маппинга: 84059 строк, 95 столбцов
+2026-07-07 14:33:13,135 - gimbal_analyze.config.config_manager - ERROR - Неизвестный тип конфигурации: hardware_config
+2026-07-07 14:33:13,135 - gimbal_analyze.config.hardware_config - WARNING - Конфигурация hardware не загружена, используются значения по умолчанию
+2026-07-07 14:33:13,135 - gimbal_analyze.analysis.integrator - INFO - Фильтрация по режиму атаки включена (att_state > 0).
+2026-07-07 14:33:13,135 - gimbal_analyze.analysis.integrator - INFO - Вычисление недостающих полей (трекинг, форсинг, ошибки)...
+2026-07-07 14:33:13,169 - gimbal_analyze.analysis.calculations - INFO - Добавлены недостающие поля трекинга и форсинга
+2026-07-07 14:33:13,189 - gimbal_analyze.analysis.calculations - INFO - Вычислен tracking_correlation_score: mean=0.961, min=0.880, max=0.999
+2026-07-07 14:33:13,208 - gimbal_analyze.analysis.calculations - INFO - Вычислен los_rate: mean=0.260 град/сек
+2026-07-07 14:33:13,209 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,209 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,226 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_yaw для вычисления forcing_ratio_yaw
+2026-07-07 14:33:13,227 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,244 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_pitch для вычисления forcing_ratio_pitch
+2026-07-07 14:33:13,245 - gimbal_analyze.analysis.integrator - INFO - После calculate_missing_fields: 84059 строк, 110 столбцов
+2026-07-07 14:33:13,245 - gimbal_analyze.analysis.integrator - INFO - Завершение предобработки данных. Итоговый размер: 84059 строк, 110 столбцов
+2026-07-07 14:33:13,265 - gimbal_analyze.analysis.integrator - INFO - Attack segmentation completed: 6 episodes
+2026-07-07 14:33:13,265 - gimbal_analyze.analysis.integrator - INFO - Найдено 6 эпизодов режима attack, запускаем per-episode анализ
+2026-07-07 14:33:13,288 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,288 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:13,288 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,288 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:13,288 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:13,288 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 79.2%). Доступно полей: 5/5
+2026-07-07 14:33:13,289 - gimbal_analyze.analysis.integrator - INFO - Запуск комплексного анализа (парадигма: attack, force_analyze=False)
+2026-07-07 14:33:13,290 - gimbal_analyze.analysis.integrator - INFO - Пропускаем повторную предобработку: входной DataFrame уже нормализован и подготовлен для per-episode анализа
+2026-07-07 14:33:13,290 - gimbal_analyze.analysis.integrator - INFO - Запуск комплексного анализа с ReducedAnalyze (парадигма: attack)
+2026-07-07 14:33:13,290 - gimbal_analyze.analysis.integrator - INFO - Определение доступных уровней анализа (force_analyze=False)
+2026-07-07 14:33:13,290 - gimbal_analyze.analysis.integrator - INFO - Использование стандартного детектора доступности
+2026-07-07 14:33:13,293 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,293 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:13,293 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,293 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:13,293 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:13,293 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 74.6%). Доступно полей: 5/5
+2026-07-07 14:33:13,327 - gimbal_analyze.analysis.quality_validator - ERROR - Качество данных: плохое (оценка: 0.20)
+2026-07-07 14:33:13,327 - gimbal_analyze.analysis.quality_validator - WARNING - Обнаружено 41 проблем с качеством данных
+2026-07-07 14:33:13,327 - gimbal_analyze.analysis.quality_validator - WARNING -   1. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:13,327 - gimbal_analyze.analysis.quality_validator - WARNING -   2. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:13,327 - gimbal_analyze.analysis.quality_validator - WARNING -   3. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:13,327 - gimbal_analyze.analysis.quality_validator - WARNING -   ... и ещё 38 проблем
+2026-07-07 14:33:13,350 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,350 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:13,350 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,350 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:13,350 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:13,350 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 74.6%). Доступно полей: 5/5
+2026-07-07 14:33:13,350 - gimbal_analyze.analysis.integrator - INFO - Сводная пригодность данных требует внимания: average_suitability=0.707
+2026-07-07 14:33:13,350 - gimbal_analyze.analysis.integrator - INFO - Определение доступных уровней завершено. Доступно уровней: 6 из 6
+2026-07-07 14:33:13,350 - gimbal_analyze.analysis.integrator - INFO - Доступные уровни анализа: ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']
+2026-07-07 14:33:13,350 - gimbal_analyze.analysis.integrator - INFO - Использование адаптивных анализаторов: False (analysis_mode=metric_engine)
+2026-07-07 14:33:13,350 - gimbal_analyze.analysis.integrator - INFO - Начинаем анализ 6 уровней (full=6, partial=0)
+2026-07-07 14:33:13,350 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L1...
+2026-07-07 14:33:13,350 - gimbal_analyze.analysis.level1 - INFO - Запуск анализа уровня 1 (САУ)
+2026-07-07 14:33:13,366 - gimbal_analyze.analysis.integrator - INFO - Уровень L1 завершён: 50.00%
+2026-07-07 14:33:13,366 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L2...
+2026-07-07 14:33:13,366 - gimbal_analyze.analysis.level2 - INFO - Запуск анализа уровня 2 (Управление)
+2026-07-07 14:33:13,411 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_pitch не найдена в конфигурации
+2026-07-07 14:33:13,411 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_yaw не найдена в конфигурации
+2026-07-07 14:33:13,411 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_gas не найдена в конфигурации
+2026-07-07 14:33:13,423 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l2_pwm_error_correlation_roll: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,423 - gimbal_analyze.analysis.integrator - INFO - Уровень L2 завершён: 70.00%
+2026-07-07 14:33:13,423 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L3...
+2026-07-07 14:33:13,426 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l3_gyro_stability_roll не найдена в конфигурации
+2026-07-07 14:33:13,429 - gimbal_analyze.analysis.integrator - INFO - Уровень L3 завершён: 80.00%
+2026-07-07 14:33:13,430 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L4...
+2026-07-07 14:33:13,430 - gimbal_analyze.analysis.level4 - INFO - Запуск анализа уровня 4 (Терминальное наведение)
+2026-07-07 14:33:13,430 - gimbal_analyze.analysis.calculations - INFO - Добавлены недостающие поля трекинга и форсинга
+2026-07-07 14:33:13,430 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,430 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,430 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_yaw для вычисления forcing_ratio_yaw
+2026-07-07 14:33:13,430 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,431 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_pitch для вычисления forcing_ratio_pitch
+2026-07-07 14:33:13,463 - gimbal_analyze.preprocessing.angular_jump_corrector - INFO - Угловых полей: 0, скорректировано: 0
+2026-07-07 14:33:13,463 - gimbal_analyze.analysis.level4 - WARNING - Отсутствуют поля уровня 4: ['trs_status', 'trs_state']
+2026-07-07 14:33:13,480 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:13,483 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:13,490 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_stretcher_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,491 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_integral_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,491 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_sum_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,492 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_prop_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,493 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_diff_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,494 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_roll: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,495 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_pitch: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,496 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_yaw: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,496 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_airspeed: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,497 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_alt: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,497 - gimbal_analyze.analysis.integrator - INFO - Уровень L4 завершён: 64.71%
+2026-07-07 14:33:13,497 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L5...
+2026-07-07 14:33:13,497 - gimbal_analyze.analysis.level5 - INFO - Запуск анализа уровня 5 (Баллистическая коррекция)
+2026-07-07 14:33:13,498 - gimbal_analyze.analysis.calculations - INFO - Добавлены недостающие поля трекинга и форсинга
+2026-07-07 14:33:13,498 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,498 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,498 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_yaw для вычисления forcing_ratio_yaw
+2026-07-07 14:33:13,498 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,498 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_pitch для вычисления forcing_ratio_pitch
+2026-07-07 14:33:13,515 - gimbal_analyze.analysis.integrator - INFO - Уровень L5 завершён: 71.43%
+2026-07-07 14:33:13,515 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L6...
+2026-07-07 14:33:13,515 - gimbal_analyze.analysis.level6 - INFO - Запуск анализа уровня 6 (агрегация L1-L5)
+2026-07-07 14:33:13,520 - gimbal_analyze.analysis.integrator - INFO - Уровень L6 завершён: 38.46%
+2026-07-07 14:33:13,544 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:13,567 - gimbal_analyze.analysis.integrator - INFO - Комплексный анализ завершён. Общий скор: 61.67%, Готовность к атаке: False
+2026-07-07 14:33:13,589 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:13,612 - gimbal_analyze.analysis.integrator - INFO - Запуск комплексного анализа (парадигма: attack, force_analyze=False)
+2026-07-07 14:33:13,613 - gimbal_analyze.analysis.integrator - INFO - Пропускаем повторную предобработку: входной DataFrame уже нормализован и подготовлен для per-episode анализа
+2026-07-07 14:33:13,613 - gimbal_analyze.analysis.integrator - INFO - Запуск комплексного анализа с ReducedAnalyze (парадигма: attack)
+2026-07-07 14:33:13,613 - gimbal_analyze.analysis.integrator - INFO - Определение доступных уровней анализа (force_analyze=False)
+2026-07-07 14:33:13,613 - gimbal_analyze.analysis.integrator - INFO - Использование стандартного детектора доступности
+2026-07-07 14:33:13,616 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,616 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:13,616 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,616 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:13,616 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:13,616 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 75.7%). Доступно полей: 5/5
+2026-07-07 14:33:13,651 - gimbal_analyze.analysis.quality_validator - ERROR - Качество данных: плохое (оценка: 0.20)
+2026-07-07 14:33:13,651 - gimbal_analyze.analysis.quality_validator - WARNING - Обнаружено 43 проблем с качеством данных
+2026-07-07 14:33:13,651 - gimbal_analyze.analysis.quality_validator - WARNING -   1. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:13,651 - gimbal_analyze.analysis.quality_validator - WARNING -   2. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:13,651 - gimbal_analyze.analysis.quality_validator - WARNING -   3. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:13,651 - gimbal_analyze.analysis.quality_validator - WARNING -   ... и ещё 40 проблем
+2026-07-07 14:33:13,673 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,673 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:13,673 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,673 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:13,673 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:13,673 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 75.7%). Доступно полей: 5/5
+2026-07-07 14:33:13,673 - gimbal_analyze.analysis.integrator - INFO - Сводная пригодность данных требует внимания: average_suitability=0.708
+2026-07-07 14:33:13,673 - gimbal_analyze.analysis.integrator - INFO - Определение доступных уровней завершено. Доступно уровней: 6 из 6
+2026-07-07 14:33:13,673 - gimbal_analyze.analysis.integrator - INFO - Доступные уровни анализа: ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']
+2026-07-07 14:33:13,674 - gimbal_analyze.analysis.integrator - INFO - Использование адаптивных анализаторов: False (analysis_mode=metric_engine)
+2026-07-07 14:33:13,674 - gimbal_analyze.analysis.integrator - INFO - Начинаем анализ 6 уровней (full=6, partial=0)
+2026-07-07 14:33:13,674 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L1...
+2026-07-07 14:33:13,674 - gimbal_analyze.analysis.level1 - INFO - Запуск анализа уровня 1 (САУ)
+2026-07-07 14:33:13,689 - gimbal_analyze.analysis.integrator - INFO - Уровень L1 завершён: 25.00%
+2026-07-07 14:33:13,689 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L2...
+2026-07-07 14:33:13,689 - gimbal_analyze.analysis.level2 - INFO - Запуск анализа уровня 2 (Управление)
+2026-07-07 14:33:13,735 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_pitch не найдена в конфигурации
+2026-07-07 14:33:13,735 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_yaw не найдена в конфигурации
+2026-07-07 14:33:13,735 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_gas не найдена в конфигурации
+2026-07-07 14:33:13,746 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l2_pwm_error_correlation_roll: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,747 - gimbal_analyze.analysis.integrator - INFO - Уровень L2 завершён: 70.00%
+2026-07-07 14:33:13,747 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L3...
+2026-07-07 14:33:13,749 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l3_gyro_stability_roll не найдена в конфигурации
+2026-07-07 14:33:13,752 - gimbal_analyze.analysis.integrator - INFO - Уровень L3 завершён: 80.00%
+2026-07-07 14:33:13,752 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L4...
+2026-07-07 14:33:13,753 - gimbal_analyze.analysis.level4 - INFO - Запуск анализа уровня 4 (Терминальное наведение)
+2026-07-07 14:33:13,753 - gimbal_analyze.analysis.calculations - INFO - Добавлены недостающие поля трекинга и форсинга
+2026-07-07 14:33:13,753 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,753 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,753 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_yaw для вычисления forcing_ratio_yaw
+2026-07-07 14:33:13,753 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,753 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_pitch для вычисления forcing_ratio_pitch
+2026-07-07 14:33:13,781 - gimbal_analyze.preprocessing.angular_jump_corrector - INFO - Угловых полей: 0, скорректировано: 0
+2026-07-07 14:33:13,781 - gimbal_analyze.analysis.level4 - WARNING - Отсутствуют поля уровня 4: ['trs_status', 'trs_state']
+2026-07-07 14:33:13,793 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:13,796 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:13,801 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_stretcher_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,802 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_integral_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,802 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_sum_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,803 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_prop_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,803 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_diff_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,804 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_roll: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,804 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_pitch: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,805 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_yaw: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,805 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_airspeed: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,806 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_alt: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,806 - gimbal_analyze.analysis.integrator - INFO - Уровень L4 завершён: 70.59%
+2026-07-07 14:33:13,806 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L5...
+2026-07-07 14:33:13,806 - gimbal_analyze.analysis.level5 - INFO - Запуск анализа уровня 5 (Баллистическая коррекция)
+2026-07-07 14:33:13,806 - gimbal_analyze.analysis.calculations - INFO - Добавлены недостающие поля трекинга и форсинга
+2026-07-07 14:33:13,806 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,807 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,807 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_yaw для вычисления forcing_ratio_yaw
+2026-07-07 14:33:13,807 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,807 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_pitch для вычисления forcing_ratio_pitch
+2026-07-07 14:33:13,819 - gimbal_analyze.analysis.integrator - INFO - Уровень L5 завершён: 85.71%
+2026-07-07 14:33:13,819 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L6...
+2026-07-07 14:33:13,819 - gimbal_analyze.analysis.level6 - INFO - Запуск анализа уровня 6 (агрегация L1-L5)
+2026-07-07 14:33:13,822 - gimbal_analyze.analysis.integrator - INFO - Уровень L6 завершён: 46.15%
+2026-07-07 14:33:13,838 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:13,854 - gimbal_analyze.analysis.integrator - INFO - Комплексный анализ завершён. Общий скор: 64.50%, Готовность к атаке: False
+2026-07-07 14:33:13,870 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:13,886 - gimbal_analyze.analysis.integrator - INFO - Запуск комплексного анализа (парадигма: attack, force_analyze=False)
+2026-07-07 14:33:13,886 - gimbal_analyze.analysis.integrator - INFO - Пропускаем повторную предобработку: входной DataFrame уже нормализован и подготовлен для per-episode анализа
+2026-07-07 14:33:13,886 - gimbal_analyze.analysis.integrator - INFO - Запуск комплексного анализа с ReducedAnalyze (парадигма: attack)
+2026-07-07 14:33:13,886 - gimbal_analyze.analysis.integrator - INFO - Определение доступных уровней анализа (force_analyze=False)
+2026-07-07 14:33:13,886 - gimbal_analyze.analysis.integrator - INFO - Использование стандартного детектора доступности
+2026-07-07 14:33:13,889 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,889 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:13,889 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,889 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:13,889 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:13,889 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 68.6%). Доступно полей: 5/5
+2026-07-07 14:33:13,910 - gimbal_analyze.analysis.quality_validator - ERROR - Качество данных: плохое (оценка: 0.20)
+2026-07-07 14:33:13,910 - gimbal_analyze.analysis.quality_validator - WARNING - Обнаружено 42 проблем с качеством данных
+2026-07-07 14:33:13,910 - gimbal_analyze.analysis.quality_validator - WARNING -   1. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:13,910 - gimbal_analyze.analysis.quality_validator - WARNING -   2. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:13,910 - gimbal_analyze.analysis.quality_validator - WARNING -   3. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:13,910 - gimbal_analyze.analysis.quality_validator - WARNING -   ... и ещё 39 проблем
+2026-07-07 14:33:13,926 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,926 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:13,926 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:13,926 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:13,926 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:13,926 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 68.6%). Доступно полей: 5/5
+2026-07-07 14:33:13,926 - gimbal_analyze.analysis.integrator - INFO - Сводная пригодность данных требует внимания: average_suitability=0.704
+2026-07-07 14:33:13,926 - gimbal_analyze.analysis.integrator - INFO - Определение доступных уровней завершено. Доступно уровней: 6 из 6
+2026-07-07 14:33:13,926 - gimbal_analyze.analysis.integrator - INFO - Доступные уровни анализа: ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']
+2026-07-07 14:33:13,926 - gimbal_analyze.analysis.integrator - INFO - Использование адаптивных анализаторов: False (analysis_mode=metric_engine)
+2026-07-07 14:33:13,926 - gimbal_analyze.analysis.integrator - INFO - Начинаем анализ 6 уровней (full=6, partial=0)
+2026-07-07 14:33:13,926 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L1...
+2026-07-07 14:33:13,926 - gimbal_analyze.analysis.level1 - INFO - Запуск анализа уровня 1 (САУ)
+2026-07-07 14:33:13,937 - gimbal_analyze.analysis.integrator - INFO - Уровень L1 завершён: 0.00%
+2026-07-07 14:33:13,938 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L2...
+2026-07-07 14:33:13,938 - gimbal_analyze.analysis.level2 - INFO - Запуск анализа уровня 2 (Управление)
+2026-07-07 14:33:13,969 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_pitch не найдена в конфигурации
+2026-07-07 14:33:13,969 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_yaw не найдена в конфигурации
+2026-07-07 14:33:13,969 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_gas не найдена в конфигурации
+2026-07-07 14:33:13,977 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l2_pwm_error_correlation_roll: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:13,977 - gimbal_analyze.analysis.integrator - INFO - Уровень L2 завершён: 60.00%
+2026-07-07 14:33:13,978 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L3...
+2026-07-07 14:33:13,980 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l3_gyro_stability_roll не найдена в конфигурации
+2026-07-07 14:33:13,982 - gimbal_analyze.analysis.integrator - INFO - Уровень L3 завершён: 80.00%
+2026-07-07 14:33:13,982 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L4...
+2026-07-07 14:33:13,982 - gimbal_analyze.analysis.level4 - INFO - Запуск анализа уровня 4 (Терминальное наведение)
+2026-07-07 14:33:13,982 - gimbal_analyze.analysis.calculations - INFO - Добавлены недостающие поля трекинга и форсинга
+2026-07-07 14:33:13,982 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,982 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,982 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_yaw для вычисления forcing_ratio_yaw
+2026-07-07 14:33:13,983 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:13,983 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_pitch для вычисления forcing_ratio_pitch
+2026-07-07 14:33:14,006 - gimbal_analyze.preprocessing.angular_jump_corrector - INFO - Угловых полей: 0, скорректировано: 0
+2026-07-07 14:33:14,006 - gimbal_analyze.analysis.level4 - WARNING - Отсутствуют поля уровня 4: ['trs_status', 'trs_state']
+2026-07-07 14:33:14,018 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:14,021 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:14,025 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_stretcher_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,026 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_integral_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,026 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_sum_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,027 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_prop_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,027 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_diff_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,028 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_roll: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,029 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_pitch: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,029 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_yaw: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,030 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_airspeed: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,030 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_alt: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,030 - gimbal_analyze.analysis.integrator - INFO - Уровень L4 завершён: 64.71%
+2026-07-07 14:33:14,030 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L5...
+2026-07-07 14:33:14,030 - gimbal_analyze.analysis.level5 - INFO - Запуск анализа уровня 5 (Баллистическая коррекция)
+2026-07-07 14:33:14,031 - gimbal_analyze.analysis.calculations - INFO - Добавлены недостающие поля трекинга и форсинга
+2026-07-07 14:33:14,031 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,031 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,031 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_yaw для вычисления forcing_ratio_yaw
+2026-07-07 14:33:14,031 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,031 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_pitch для вычисления forcing_ratio_pitch
+2026-07-07 14:33:14,043 - gimbal_analyze.analysis.integrator - INFO - Уровень L5 завершён: 85.71%
+2026-07-07 14:33:14,043 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L6...
+2026-07-07 14:33:14,043 - gimbal_analyze.analysis.level6 - INFO - Запуск анализа уровня 6 (агрегация L1-L5)
+2026-07-07 14:33:14,047 - gimbal_analyze.analysis.integrator - INFO - Уровень L6 завершён: 38.46%
+2026-07-07 14:33:14,062 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:14,078 - gimbal_analyze.analysis.integrator - INFO - Комплексный анализ завершён. Общий скор: 57.64%, Готовность к атаке: False
+2026-07-07 14:33:14,094 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:14,110 - gimbal_analyze.analysis.integrator - INFO - Запуск комплексного анализа (парадигма: attack, force_analyze=False)
+2026-07-07 14:33:14,110 - gimbal_analyze.analysis.integrator - INFO - Пропускаем повторную предобработку: входной DataFrame уже нормализован и подготовлен для per-episode анализа
+2026-07-07 14:33:14,110 - gimbal_analyze.analysis.integrator - INFO - Запуск комплексного анализа с ReducedAnalyze (парадигма: attack)
+2026-07-07 14:33:14,110 - gimbal_analyze.analysis.integrator - INFO - Определение доступных уровней анализа (force_analyze=False)
+2026-07-07 14:33:14,110 - gimbal_analyze.analysis.integrator - INFO - Использование стандартного детектора доступности
+2026-07-07 14:33:14,113 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:14,113 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:14,113 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:14,113 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:14,113 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:14,113 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 71.7%). Доступно полей: 5/5
+2026-07-07 14:33:14,134 - gimbal_analyze.analysis.quality_validator - ERROR - Качество данных: плохое (оценка: 0.20)
+2026-07-07 14:33:14,134 - gimbal_analyze.analysis.quality_validator - WARNING - Обнаружено 41 проблем с качеством данных
+2026-07-07 14:33:14,134 - gimbal_analyze.analysis.quality_validator - WARNING -   1. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:14,134 - gimbal_analyze.analysis.quality_validator - WARNING -   2. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:14,134 - gimbal_analyze.analysis.quality_validator - WARNING -   3. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:14,134 - gimbal_analyze.analysis.quality_validator - WARNING -   ... и ещё 38 проблем
+2026-07-07 14:33:14,149 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:14,149 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:14,149 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:14,149 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:14,149 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:14,149 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 71.7%). Доступно полей: 5/5
+2026-07-07 14:33:14,149 - gimbal_analyze.analysis.integrator - INFO - Сводная пригодность данных требует внимания: average_suitability=0.706
+2026-07-07 14:33:14,149 - gimbal_analyze.analysis.integrator - INFO - Определение доступных уровней завершено. Доступно уровней: 6 из 6
+2026-07-07 14:33:14,150 - gimbal_analyze.analysis.integrator - INFO - Доступные уровни анализа: ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']
+2026-07-07 14:33:14,150 - gimbal_analyze.analysis.integrator - INFO - Использование адаптивных анализаторов: False (analysis_mode=metric_engine)
+2026-07-07 14:33:14,150 - gimbal_analyze.analysis.integrator - INFO - Начинаем анализ 6 уровней (full=6, partial=0)
+2026-07-07 14:33:14,150 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L1...
+2026-07-07 14:33:14,150 - gimbal_analyze.analysis.level1 - INFO - Запуск анализа уровня 1 (САУ)
+2026-07-07 14:33:14,160 - gimbal_analyze.analysis.integrator - INFO - Уровень L1 завершён: 62.50%
+2026-07-07 14:33:14,160 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L2...
+2026-07-07 14:33:14,160 - gimbal_analyze.analysis.level2 - INFO - Запуск анализа уровня 2 (Управление)
+2026-07-07 14:33:14,187 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_pitch не найдена в конфигурации
+2026-07-07 14:33:14,187 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_yaw не найдена в конфигурации
+2026-07-07 14:33:14,187 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_gas не найдена в конфигурации
+2026-07-07 14:33:14,195 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l2_pwm_error_correlation_roll: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,195 - gimbal_analyze.analysis.integrator - INFO - Уровень L2 завершён: 63.64%
+2026-07-07 14:33:14,195 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L3...
+2026-07-07 14:33:14,197 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l3_gyro_stability_roll не найдена в конфигурации
+2026-07-07 14:33:14,199 - gimbal_analyze.analysis.integrator - INFO - Уровень L3 завершён: 80.00%
+2026-07-07 14:33:14,199 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L4...
+2026-07-07 14:33:14,199 - gimbal_analyze.analysis.level4 - INFO - Запуск анализа уровня 4 (Терминальное наведение)
+2026-07-07 14:33:14,199 - gimbal_analyze.analysis.calculations - INFO - Добавлены недостающие поля трекинга и форсинга
+2026-07-07 14:33:14,199 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,199 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,200 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_yaw для вычисления forcing_ratio_yaw
+2026-07-07 14:33:14,200 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,200 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_pitch для вычисления forcing_ratio_pitch
+2026-07-07 14:33:14,219 - gimbal_analyze.preprocessing.angular_jump_corrector - INFO - Угловых полей: 0, скорректировано: 0
+2026-07-07 14:33:14,219 - gimbal_analyze.analysis.level4 - WARNING - Отсутствуют поля уровня 4: ['trs_status', 'trs_state']
+2026-07-07 14:33:14,229 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:14,231 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:14,236 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_stretcher_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,237 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_integral_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,237 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_sum_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,238 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_prop_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,238 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_diff_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,239 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_roll: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,239 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_pitch: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,240 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_yaw: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,240 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_airspeed: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,241 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_alt: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,241 - gimbal_analyze.analysis.integrator - INFO - Уровень L4 завершён: 64.71%
+2026-07-07 14:33:14,241 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L5...
+2026-07-07 14:33:14,241 - gimbal_analyze.analysis.level5 - INFO - Запуск анализа уровня 5 (Баллистическая коррекция)
+2026-07-07 14:33:14,241 - gimbal_analyze.analysis.calculations - INFO - Добавлены недостающие поля трекинга и форсинга
+2026-07-07 14:33:14,241 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,241 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,241 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_yaw для вычисления forcing_ratio_yaw
+2026-07-07 14:33:14,241 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,242 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_pitch для вычисления forcing_ratio_pitch
+2026-07-07 14:33:14,252 - gimbal_analyze.analysis.integrator - INFO - Уровень L5 завершён: 85.71%
+2026-07-07 14:33:14,252 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L6...
+2026-07-07 14:33:14,252 - gimbal_analyze.analysis.level6 - INFO - Запуск анализа уровня 6 (агрегация L1-L5)
+2026-07-07 14:33:14,255 - gimbal_analyze.analysis.integrator - INFO - Уровень L6 завершён: 46.15%
+2026-07-07 14:33:14,270 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:14,284 - gimbal_analyze.analysis.integrator - INFO - Комплексный анализ завершён. Общий скор: 66.78%, Готовность к атаке: False
+2026-07-07 14:33:14,299 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:14,315 - gimbal_analyze.analysis.integrator - INFO - Запуск комплексного анализа (парадигма: attack, force_analyze=False)
+2026-07-07 14:33:14,315 - gimbal_analyze.analysis.integrator - INFO - Пропускаем повторную предобработку: входной DataFrame уже нормализован и подготовлен для per-episode анализа
+2026-07-07 14:33:14,315 - gimbal_analyze.analysis.integrator - INFO - Запуск комплексного анализа с ReducedAnalyze (парадигма: attack)
+2026-07-07 14:33:14,315 - gimbal_analyze.analysis.integrator - INFO - Определение доступных уровней анализа (force_analyze=False)
+2026-07-07 14:33:14,315 - gimbal_analyze.analysis.integrator - INFO - Использование стандартного детектора доступности
+2026-07-07 14:33:14,318 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:14,318 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:14,318 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:14,318 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:14,318 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:14,318 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 69.8%). Доступно полей: 5/5
+2026-07-07 14:33:14,340 - gimbal_analyze.analysis.quality_validator - ERROR - Качество данных: плохое (оценка: 0.20)
+2026-07-07 14:33:14,340 - gimbal_analyze.analysis.quality_validator - WARNING - Обнаружено 37 проблем с качеством данных
+2026-07-07 14:33:14,340 - gimbal_analyze.analysis.quality_validator - WARNING -   1. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:14,340 - gimbal_analyze.analysis.quality_validator - WARNING -   2. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:14,340 - gimbal_analyze.analysis.quality_validator - WARNING -   3. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:14,340 - gimbal_analyze.analysis.quality_validator - WARNING -   ... и ещё 34 проблем
+2026-07-07 14:33:14,355 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:14,355 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:14,355 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:14,355 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:14,355 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:14,355 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 69.8%). Доступно полей: 5/5
+2026-07-07 14:33:14,355 - gimbal_analyze.analysis.integrator - INFO - Сводная пригодность данных требует внимания: average_suitability=0.705
+2026-07-07 14:33:14,355 - gimbal_analyze.analysis.integrator - INFO - Определение доступных уровней завершено. Доступно уровней: 6 из 6
+2026-07-07 14:33:14,355 - gimbal_analyze.analysis.integrator - INFO - Доступные уровни анализа: ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']
+2026-07-07 14:33:14,356 - gimbal_analyze.analysis.integrator - INFO - Использование адаптивных анализаторов: False (analysis_mode=metric_engine)
+2026-07-07 14:33:14,356 - gimbal_analyze.analysis.integrator - INFO - Начинаем анализ 6 уровней (full=6, partial=0)
+2026-07-07 14:33:14,356 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L1...
+2026-07-07 14:33:14,356 - gimbal_analyze.analysis.level1 - INFO - Запуск анализа уровня 1 (САУ)
+2026-07-07 14:33:14,366 - gimbal_analyze.analysis.integrator - INFO - Уровень L1 завершён: 37.50%
+2026-07-07 14:33:14,366 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L2...
+2026-07-07 14:33:14,366 - gimbal_analyze.analysis.level2 - INFO - Запуск анализа уровня 2 (Управление)
+2026-07-07 14:33:14,396 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_pitch не найдена в конфигурации
+2026-07-07 14:33:14,396 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_yaw не найдена в конфигурации
+2026-07-07 14:33:14,396 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_gas не найдена в конфигурации
+2026-07-07 14:33:14,404 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l2_pwm_error_correlation_roll: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,404 - gimbal_analyze.analysis.integrator - INFO - Уровень L2 завершён: 72.73%
+2026-07-07 14:33:14,404 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L3...
+2026-07-07 14:33:14,406 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l3_gyro_stability_roll не найдена в конфигурации
+2026-07-07 14:33:14,408 - gimbal_analyze.analysis.integrator - INFO - Уровень L3 завершён: 80.00%
+2026-07-07 14:33:14,408 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L4...
+2026-07-07 14:33:14,408 - gimbal_analyze.analysis.level4 - INFO - Запуск анализа уровня 4 (Терминальное наведение)
+2026-07-07 14:33:14,409 - gimbal_analyze.analysis.calculations - INFO - Добавлены недостающие поля трекинга и форсинга
+2026-07-07 14:33:14,409 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,409 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,409 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_yaw для вычисления forcing_ratio_yaw
+2026-07-07 14:33:14,409 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,409 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_pitch для вычисления forcing_ratio_pitch
+2026-07-07 14:33:14,430 - gimbal_analyze.preprocessing.angular_jump_corrector - INFO - Угловых полей: 0, скорректировано: 0
+2026-07-07 14:33:14,430 - gimbal_analyze.analysis.level4 - WARNING - Отсутствуют поля уровня 4: ['trs_status', 'trs_state']
+2026-07-07 14:33:14,448 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_stretcher_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,449 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_integral_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,449 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_sum_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,450 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_prop_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,450 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_diff_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,451 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_roll: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,451 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_pitch: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,452 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_yaw: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,452 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_airspeed: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,453 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_alt: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,453 - gimbal_analyze.analysis.integrator - INFO - Уровень L4 завершён: 61.11%
+2026-07-07 14:33:14,453 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L5...
+2026-07-07 14:33:14,453 - gimbal_analyze.analysis.level5 - INFO - Запуск анализа уровня 5 (Баллистическая коррекция)
+2026-07-07 14:33:14,453 - gimbal_analyze.analysis.calculations - INFO - Добавлены недостающие поля трекинга и форсинга
+2026-07-07 14:33:14,453 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,453 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,453 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_yaw для вычисления forcing_ratio_yaw
+2026-07-07 14:33:14,454 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,454 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_pitch для вычисления forcing_ratio_pitch
+2026-07-07 14:33:14,465 - gimbal_analyze.analysis.integrator - INFO - Уровень L5 завершён: 85.71%
+2026-07-07 14:33:14,465 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L6...
+2026-07-07 14:33:14,465 - gimbal_analyze.analysis.level6 - INFO - Запуск анализа уровня 6 (агрегация L1-L5)
+2026-07-07 14:33:14,468 - gimbal_analyze.analysis.integrator - INFO - Уровень L6 завершён: 46.15%
+2026-07-07 14:33:14,499 - gimbal_analyze.analysis.integrator - INFO - Комплексный анализ завершён. Общий скор: 64.57%, Готовность к атаке: False
+2026-07-07 14:33:14,530 - gimbal_analyze.analysis.integrator - INFO - Запуск комплексного анализа (парадигма: attack, force_analyze=False)
+2026-07-07 14:33:14,530 - gimbal_analyze.analysis.integrator - INFO - Пропускаем повторную предобработку: входной DataFrame уже нормализован и подготовлен для per-episode анализа
+2026-07-07 14:33:14,530 - gimbal_analyze.analysis.integrator - INFO - Запуск комплексного анализа с ReducedAnalyze (парадигма: attack)
+2026-07-07 14:33:14,530 - gimbal_analyze.analysis.integrator - INFO - Определение доступных уровней анализа (force_analyze=False)
+2026-07-07 14:33:14,530 - gimbal_analyze.analysis.integrator - INFO - Использование стандартного детектора доступности
+2026-07-07 14:33:14,533 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:14,533 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:14,533 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:14,533 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:14,533 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:14,533 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 65.4%). Доступно полей: 5/5
+2026-07-07 14:33:14,555 - gimbal_analyze.analysis.quality_validator - ERROR - Качество данных: плохое (оценка: 0.20)
+2026-07-07 14:33:14,555 - gimbal_analyze.analysis.quality_validator - WARNING - Обнаружено 42 проблем с качеством данных
+2026-07-07 14:33:14,555 - gimbal_analyze.analysis.quality_validator - WARNING -   1. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:14,555 - gimbal_analyze.analysis.quality_validator - WARNING -   2. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:14,555 - gimbal_analyze.analysis.quality_validator - WARNING -   3. Высокая доля пропущенных значений для поля KlinLog: 100.0%
+2026-07-07 14:33:14,555 - gimbal_analyze.analysis.quality_validator - WARNING -   ... и ещё 39 проблем
+2026-07-07 14:33:14,570 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:14,571 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:14,571 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:14,571 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:14,571 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:14,571 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 65.4%). Доступно полей: 5/5
+2026-07-07 14:33:14,571 - gimbal_analyze.analysis.integrator - INFO - Сводная пригодность данных требует внимания: average_suitability=0.702
+2026-07-07 14:33:14,571 - gimbal_analyze.analysis.integrator - INFO - Определение доступных уровней завершено. Доступно уровней: 6 из 6
+2026-07-07 14:33:14,571 - gimbal_analyze.analysis.integrator - INFO - Доступные уровни анализа: ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']
+2026-07-07 14:33:14,571 - gimbal_analyze.analysis.integrator - INFO - Использование адаптивных анализаторов: False (analysis_mode=metric_engine)
+2026-07-07 14:33:14,571 - gimbal_analyze.analysis.integrator - INFO - Начинаем анализ 6 уровней (full=6, partial=0)
+2026-07-07 14:33:14,571 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L1...
+2026-07-07 14:33:14,571 - gimbal_analyze.analysis.level1 - INFO - Запуск анализа уровня 1 (САУ)
+2026-07-07 14:33:14,582 - gimbal_analyze.analysis.integrator - INFO - Уровень L1 завершён: 0.00%
+2026-07-07 14:33:14,582 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L2...
+2026-07-07 14:33:14,582 - gimbal_analyze.analysis.level2 - INFO - Запуск анализа уровня 2 (Управление)
+2026-07-07 14:33:14,612 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_pitch не найдена в конфигурации
+2026-07-07 14:33:14,612 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_yaw не найдена в конфигурации
+2026-07-07 14:33:14,612 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l2_pwm_error_correlation_gas не найдена в конфигурации
+2026-07-07 14:33:14,620 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l2_pwm_error_correlation_roll: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,620 - gimbal_analyze.analysis.integrator - INFO - Уровень L2 завершён: 60.00%
+2026-07-07 14:33:14,620 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L3...
+2026-07-07 14:33:14,622 - gimbal_analyze.analysis.metric_engine - WARNING - Метрика l3_gyro_stability_roll не найдена в конфигурации
+2026-07-07 14:33:14,625 - gimbal_analyze.analysis.integrator - INFO - Уровень L3 завершён: 80.00%
+2026-07-07 14:33:14,625 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L4...
+2026-07-07 14:33:14,625 - gimbal_analyze.analysis.level4 - INFO - Запуск анализа уровня 4 (Терминальное наведение)
+2026-07-07 14:33:14,625 - gimbal_analyze.analysis.calculations - INFO - Добавлены недостающие поля трекинга и форсинга
+2026-07-07 14:33:14,625 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,625 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,625 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_yaw для вычисления forcing_ratio_yaw
+2026-07-07 14:33:14,625 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,625 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_pitch для вычисления forcing_ratio_pitch
+2026-07-07 14:33:14,647 - gimbal_analyze.preprocessing.angular_jump_corrector - INFO - Угловых полей: 0, скорректировано: 0
+2026-07-07 14:33:14,647 - gimbal_analyze.analysis.level4 - WARNING - Отсутствуют поля уровня 4: ['trs_status', 'trs_state']
+2026-07-07 14:33:14,659 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:14,661 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:14,665 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_stretcher_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,666 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_integral_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,666 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_sum_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,667 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_prop_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,667 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_forcing_influence_diff_output: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,668 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_roll: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,668 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_pitch: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,669 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_yaw: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,670 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_airspeed: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,670 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_uav_influence_uav_alt: 'Неизвестный символ в выражении метрики: influence_error'
+2026-07-07 14:33:14,670 - gimbal_analyze.analysis.integrator - INFO - Уровень L4 завершён: 64.71%
+2026-07-07 14:33:14,670 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L5...
+2026-07-07 14:33:14,670 - gimbal_analyze.analysis.level5 - INFO - Запуск анализа уровня 5 (Баллистическая коррекция)
+2026-07-07 14:33:14,670 - gimbal_analyze.analysis.calculations - INFO - Добавлены недостающие поля трекинга и форсинга
+2026-07-07 14:33:14,670 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,670 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,671 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_yaw для вычисления forcing_ratio_yaw
+2026-07-07 14:33:14,671 - gimbal_analyze.analysis.calculations - WARNING - Недостаточно полей для вычисления forcing_total: отсутствуют ['forcing_sum', 'forcing_diff', 'forcing_prop']
+2026-07-07 14:33:14,671 - gimbal_analyze.analysis.calculations - WARNING - Отсутствует поле pid_output_pitch для вычисления forcing_ratio_pitch
+2026-07-07 14:33:14,682 - gimbal_analyze.analysis.integrator - INFO - Уровень L5 завершён: 85.71%
+2026-07-07 14:33:14,682 - gimbal_analyze.analysis.integrator - INFO - Анализ уровня L6...
+2026-07-07 14:33:14,682 - gimbal_analyze.analysis.level6 - INFO - Запуск анализа уровня 6 (агрегация L1-L5)
+2026-07-07 14:33:14,685 - gimbal_analyze.analysis.integrator - INFO - Уровень L6 завершён: 30.77%
+2026-07-07 14:33:14,701 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:14,717 - gimbal_analyze.analysis.integrator - INFO - Комплексный анализ завершён. Общий скор: 55.93%, Готовность к атаке: False
+2026-07-07 14:33:14,732 - gimbal_analyze.analysis.metric_engine - WARNING - Ошибка вычисления метрики l4_control_speed_variation: float division by zero
+2026-07-07 14:33:16,955 - klinlog_gui.analysis_worker - INFO - Анализ завершен, получено 0 уровней, общий скор: 59.20%
+2026-07-07 14:33:16,955 - klinlog_gui.analysis_worker - INFO - Завершение этапа Выполнение анализа: успешно
+2026-07-07 14:33:16,955 - klinlog_gui.analysis_worker - INFO - Начало этапа: Генерация отчета
+2026-07-07 14:33:16,955 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 90% - Формирование отчета...
+2026-07-07 14:33:16,956 - klinlog_gui.analysis_worker - INFO - Генерация отчета анализа
+2026-07-07 14:33:16,956 - klinlog_gui.analysis_worker - INFO - Отчет сгенерирован, длина: 12050 символов
+2026-07-07 14:33:16,957 - klinlog_gui.analysis_worker - INFO - Завершение этапа Генерация отчета: успешно
+2026-07-07 14:33:16,957 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 100% - Анализ успешно завершен
+2026-07-07 14:33:16,957 - klinlog_gui.analysis_worker - INFO - Анализ успешно завершен. Общий скор: 59.20%, Готовность к атаке: False
+2026-07-07 14:33:17,064 - klinlog_gui.analysis_tab - INFO - Анализ успешно завершен
+2026-07-07 14:33:36,524 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - Маппинг полей для источника типа: klin_log
+2026-07-07 14:33:36,555 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - Масштабировано 26 полей
+2026-07-07 14:33:36,555 - gimbal_analyze.data.synchronization.field_mapper_v3 - INFO - KlinLog маппинг завершён: 95 -> 95 полей
+2026-07-07 14:33:36,582 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:36,582 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:36,582 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:36,582 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:36,582 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:36,582 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 79.2%). Доступно полей: 5/5
+2026-07-07 14:33:36,606 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L1: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:36,607 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L2: доступен для анализа (покрытие 66.7%, качество 100.0%). Доступно полей: 4/6
+2026-07-07 14:33:36,607 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L3: доступен для анализа (покрытие 100.0%, качество 100.0%). Доступно полей: 6/6
+2026-07-07 14:33:36,607 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L4: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 3/6
+2026-07-07 14:33:36,607 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L5: доступен для анализа (покрытие 50.0%, качество 100.0%). Доступно полей: 2/4
+2026-07-07 14:33:36,607 - gimbal_analyze.analysis.availability_detector - INFO - Уровень L6: доступен для анализа (покрытие 100.0%, качество 79.2%). Доступно полей: 5/5
+2026-07-07 14:33:36,608 - klinlog_gui.diagnostic_tab - INFO - Проверка доступности данных завершена. Минимальная доля пропущенных значений: 3.5%
+2026-07-07 15:16:13,605 - klinlog_gui - INFO - Завершение работы приложения

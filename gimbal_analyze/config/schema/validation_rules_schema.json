@@ -1,0 +1,294 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Validation Rules Schema",
+  "description": "Схема для конфигурации правил валидации данных",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Версия формата конфигурации",
+      "pattern": "^\\d+\\.\\d+$",
+      "examples": ["1.0", "1.1"]
+    },
+    "data_quality": {
+      "type": "object",
+      "description": "Общие параметры качества данных",
+      "properties": {
+        "min_coverage": {
+          "type": "number",
+          "description": "Минимальное покрытие данных (0.0-1.0)",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.5
+        },
+        "max_gap_duration": {
+          "type": "number",
+          "description": "Максимальная длительность пропуска во времени (секунды)",
+          "minimum": 0.0,
+          "default": 2.0
+        },
+        "allowed_jitter": {
+          "type": "number",
+          "description": "Допустимый джиттер временных меток (секунды)",
+          "minimum": 0.0,
+          "default": 0.1
+        },
+        "zero_threshold": {
+          "type": "number",
+          "description": "Порог для определения нулевых значений",
+          "minimum": 0.0,
+          "default": 1e-10
+        },
+        "outlier_zscore": {
+          "type": "number",
+          "description": "Z-score для определения выбросов",
+          "minimum": 0.0,
+          "default": 3.0
+        },
+        "missing_threshold": {
+          "type": "number",
+          "description": "Допустимая доля пропущенных значений (0.0-1.0)",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.3
+        },
+        "min_sample_rate_hz": {
+          "type": "number",
+          "description": "Минимальная частота дискретизации (Гц)",
+          "minimum": 0.0,
+          "default": 1.0
+        },
+        "max_sample_rate_hz": {
+          "type": "number",
+          "description": "Максимальная частота дискретизации (Гц)",
+          "minimum": 0.0,
+          "default": 1000.0
+        }
+      },
+      "default": {}
+    },
+    "field_validation": {
+      "type": "object",
+      "description": "Правила валидации для конкретных полей",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "required": {
+            "type": "boolean",
+            "description": "Обязательно ли поле",
+            "default": false
+          },
+          "min_value": {
+            "type": "number",
+            "description": "Минимальное допустимое значение"
+          },
+          "max_value": {
+            "type": "number",
+            "description": "Максимальное допустимое значение"
+          },
+          "allowed_values": {
+            "type": "array",
+            "description": "Разрешённые значения",
+            "items": {
+              "type": ["number", "string", "boolean"]
+            }
+          },
+          "data_type": {
+            "type": "string",
+            "description": "Ожидаемый тип данных",
+            "enum": ["numeric", "integer", "string", "boolean", "timestamp"]
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание правила"
+          }
+        }
+      },
+      "default": {}
+    },
+    "cross_validation": {
+      "type": "object",
+      "description": "Правила кросс-валидации между полями",
+      "properties": {
+        "rules": {
+          "type": "array",
+          "description": "Список правил кросс-валидации",
+          "items": {
+            "type": "object",
+            "properties": {
+              "condition": {
+                "type": "string",
+                "description": "Условие на языке выражений"
+              },
+              "action": {
+                "type": "string",
+                "description": "Действие при нарушении условия",
+                "enum": ["warn", "error", "skip", "correct"],
+                "default": "warn"
+              },
+              "message": {
+                "type": "string",
+                "description": "Сообщение при нарушении условия"
+              },
+              "severity": {
+                "type": "string",
+                "description": "Серьёзность нарушения",
+                "enum": ["low", "medium", "high", "critical"],
+                "default": "medium"
+              },
+              "fields": {
+                "type": "array",
+                "description": "Поля, участвующие в правиле",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": []
+        }
+      },
+      "default": {}
+    },
+    "temporal_validation": {
+      "type": "object",
+      "description": "Правила валидации временных рядов",
+      "properties": {
+        "require_monotonic": {
+          "type": "boolean",
+          "description": "Требовать монотонность временных меток",
+          "default": true
+        },
+        "max_time_gap_seconds": {
+          "type": "number",
+          "description": "Максимальный допустимый разрыв во времени (секунды)",
+          "minimum": 0.0,
+          "default": 10.0
+        },
+        "min_sample_rate_hz": {
+          "type": "number",
+          "description": "Минимальная частота дискретизации (Гц)",
+          "minimum": 0.0,
+          "default": 1.0
+        },
+        "max_sample_rate_hz": {
+          "type": "number",
+          "description": "Максимальная частота дискретизации (Гц)",
+          "minimum": 0.0,
+          "default": 1000.0
+        },
+        "allow_duplicate_timestamps": {
+          "type": "boolean",
+          "description": "Разрешить дублирующиеся временные метки",
+          "default": false
+        },
+        "max_jitter_seconds": {
+          "type": "number",
+          "description": "Максимальный допустимый джиттер (секунды)",
+          "minimum": 0.0,
+          "default": 0.1
+        }
+      },
+      "default": {}
+    },
+    "correlation_rules": {
+      "type": "object",
+      "description": "Правила корреляции между полями",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "array",
+            "description": "Поля для проверки корреляции",
+            "items": {
+              "type": "string"
+            }
+          },
+          "min_correlation": {
+            "type": "number",
+            "description": "Минимальная допустимая корреляция (-1.0 до 1.0)",
+            "minimum": -1.0,
+            "maximum": 1.0
+          },
+          "max_correlation": {
+            "type": "number",
+            "description": "Максимальная допустимая корреляция (-1.0 до 1.0)",
+            "minimum": -1.0,
+            "maximum": 1.0
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание правила корреляции"
+          }
+        }
+      },
+      "default": {}
+    },
+    "outlier_detection": {
+      "type": "object",
+      "description": "Настройки обнаружения выбросов",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "Метод обнаружения выбросов",
+          "enum": ["zscore", "iqr", "mad"],
+          "default": "zscore"
+        },
+        "zscore_threshold": {
+          "type": "number",
+          "description": "Порог Z-score для обнаружения выбросов",
+          "minimum": 0.0,
+          "default": 3.0
+        },
+        "iqr_multiplier": {
+          "type": "number",
+          "description": "Множитель IQR для обнаружения выбросов",
+          "minimum": 0.0,
+          "default": 1.5
+        },
+        "window_size": {
+          "type": "integer",
+          "description": "Размер окна для анализа",
+          "minimum": 1,
+          "default": 100
+        },
+        "min_outlier_count": {
+          "type": "integer",
+          "description": "Минимальное количество выбросов для срабатывания",
+          "minimum": 1,
+          "default": 3
+        }
+      },
+      "default": {}
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Метаданные конфигурации",
+      "properties": {
+        "created": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Дата создания конфигурации"
+        },
+        "author": {
+          "type": "string",
+          "description": "Автор конфигурации"
+        },
+        "description": {
+          "type": "string",
+          "description": "Описание конфигурации"
+        },
+        "notes": {
+          "type": "array",
+          "description": "Заметки к конфигурации",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

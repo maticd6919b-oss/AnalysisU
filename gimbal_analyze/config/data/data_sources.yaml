@@ -1,0 +1,102 @@
+version: '1.0'
+sources:
+  klin_logger:
+    priority: 1
+    adapter: KlinLoggerAdapter
+    file_patterns:
+    - '*.log'
+    required_fields:
+    - offsetX
+    - offsetY
+    - isTrack
+    field_mapping:
+      offsetX: target_x
+      offsetY: target_y
+      isTrack: trs_status
+      error: system_error
+      pwm: control_signal
+      state: system_state
+    enabled: true
+    description: Klin Logger - основной источник данных трекера и состояния САУ
+  simplebgc:
+    priority: 2
+    adapter: SimpleBGCAdapter
+    file_patterns:
+    - '*.bin'
+    field_mapping:
+      rc_roll: sbgc_actual_yaw
+      rc_pitch: sbgc_actual_pitch
+      rc_yaw: sbgc_actual_roll
+      imu_roll: gyro_roll_bgc
+      imu_pitch: gyro_pitch_bgc
+      imu_yaw: gyro_yaw_bgc
+      acc_x: accel_x
+      acc_y: accel_y
+      acc_z: accel_z
+    enabled: true
+    description: SimpleBGC - данные подвеса и инерциальных датчиков
+  ardupilot_bin:
+    priority: 3
+    adapter: ArduPilotAdapter
+    file_patterns:
+    - '*.bin'
+    field_mapping:
+      attitude_roll: actual_roll
+      attitude_pitch: actual_pitch
+      attitude_yaw: actual_yaw
+      ctun_roll: target_roll
+      ctun_pitch: target_pitch
+      ctun_yaw: target_yaw
+      gyroX: gyro_roll_ap
+      gyroY: gyro_pitch_ap
+      gyroZ: gyro_yaw_ap
+    enabled: true
+    description: ArduPilot BIN - данные полётного контроллера
+  ardupilot_tlog:
+    priority: 4
+    adapter: ArduPilotAdapter
+    file_patterns:
+    - '*.tlog'
+    field_mapping:
+      ATT.Roll: actual_roll
+      ATT.Pitch: actual_pitch
+      ATT.Yaw: actual_yaw
+      CTUN.Roll: target_roll
+      CTUN.Pitch: target_pitch
+      CTUN.Yaw: target_yaw
+    enabled: true
+    description: ArduPilot TLOG - телеметрические данные
+  csv:
+    priority: 5
+    adapter: CSVAdapter
+    file_patterns:
+    - '*.csv'
+    field_mapping: {}
+    enabled: true
+    description: CSV - универсальный формат данных
+  mock:
+    priority: 6
+    adapter: MockAdapter
+    file_patterns:
+    - mock_*.json
+    - test_*.json
+    field_mapping: {}
+    enabled: true
+    description: Mock - тестовые данные
+integration_strategy:
+  time_sync: linear_interpolation
+  conflict_resolution: priority_based
+  default_fill: linear_interpolation
+  max_time_gap_seconds: 5.0
+metadata:
+  created: '2026-02-19T07:52:00Z'
+  author: ConfigManager
+  description: Конфигурация источников данных для проекта GimbalAnalyze. Определяет
+    приоритеты источников, маппинг полей и стратегии объединения данных.
+  notes:
+  - 'Приоритет 1: Klin Logger (основной источник данных трекера)'
+  - 'Приоритет 2: SimpleBGC (данные подвеса)'
+  - 'Приоритет 3: ArduPilot BIN (полётные данные)'
+  - 'Приоритет 4: ArduPilot TLOG (телеметрия)'
+  - 'Приоритет 5: CSV (универсальный формат)'
+  - 'Приоритет 6: Mock (тестовые данные)'

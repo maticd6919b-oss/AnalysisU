@@ -1,0 +1,66 @@
+{
+  "source": "test_logs/full_test_logset/gimbal_bak_2.bin",
+  "episode_count": 6,
+  "episodes": [
+    {
+      "episode_idx": 1,
+      "start_time": 51.94,
+      "end_time": 86.64,
+      "duration": 34.7,
+      "quality_flags": {
+        "has_timestamp": true,
+        "length": 1736
+      }
+    },
+    {
+      "episode_idx": 2,
+      "start_time": 364.08,
+      "end_time": 399.68,
+      "duration": 35.60000000000002,
+      "quality_flags": {
+        "has_timestamp": true,
+        "length": 1781
+      }
+    },
+    {
+      "episode_idx": 3,
+      "start_time": 636.26,
+      "end_time": 674.0,
+      "duration": 37.74000000000001,
+      "quality_flags": {
+        "has_timestamp": true,
+        "length": 1888
+      }
+    },
+    {
+      "episode_idx": 4,
+      "start_time": 878.56,
+      "end_time": 904.0,
+      "duration": 25.440000000000055,
+      "quality_flags": {
+        "has_timestamp": true,
+        "length": 1273
+      }
+    },
+    {
+      "episode_idx": 5,
+      "start_time": 1058.36,
+      "end_time": 1089.4,
+      "duration": 31.04000000000019,
+      "quality_flags": {
+        "has_timestamp": true,
+        "length": 1553
+      }
+    },
+    {
+      "episode_idx": 6,
+      "start_time": 1368.36,
+      "end_time": 1401.36,
+      "duration": 33.0,
+      "quality_flags": {
+        "has_timestamp": true,
+        "length": 1651
+      }
+    }
+  ]
+}

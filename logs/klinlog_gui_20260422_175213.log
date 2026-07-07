@@ -1,0 +1,11 @@
+2026-04-22 17:52:13,844 - klinlog_gui - INFO - Приложение KlinLog GUI запущено
+2026-04-22 17:52:15,969 - klinlog_gui - INFO - Открытие файла лога
+2026-04-22 17:52:40,792 - klinlog_gui - INFO - Лог загружен: 38710 строк, 94 колонок
+2026-04-22 17:52:40,795 - klinlog_gui.file_list_widget - INFO - Файл добавлен в список: /home/shaban/Work/Klin/Problems/ssss/test_logs/full_test_logset/gimbal_bak_1.bin
+2026-04-22 17:52:40,886 - klinlog_gui.analysis_tab_ui - INFO - 📁 Загружено файлов: 1
+2026-04-22 17:52:40,886 - klinlog_gui.analysis_tab_ui - INFO -    • Klin Log (bin): Загружено из меню
+2026-04-22 17:52:40,886 - klinlog_gui.analysis_tab - INFO - Данные лога установлены во вкладке анализа
+2026-04-22 17:52:40,990 - klinlog_gui.diagnostic_tab - INFO - Проверка доступности данных завершена. Минимальная доля пропущенных значений: 4.9%
+2026-04-22 17:52:41,070 - klinlog_gui - INFO - Данные лога установлены во вкладке визуализации, колонка времени: timestamp
+2026-04-22 17:52:41,071 - klinlog_gui.jump_correction_tab - INFO - Данные установлены во вкладку коррекции: 38710 строк
+2026-04-22 17:52:55,355 - klinlog_gui - INFO - Завершение работы приложения

@@ -1,0 +1,281 @@
+version: '2.0'
+metadata:
+  created: '2026-02-25T13:17:57.449923'
+  author: ConfigManager
+  description: Единая конфигурация GimbalAnalyze (YAML формат)
+  format: yaml
+sources:
+  klin_gimbal:
+    priority: 1
+    adapter: KlinGimbalAdapter
+    command_id: 1
+    file_patterns:
+    - 'gimbal.bin'
+    - '*.bin'
+    fields:
+      gimbal_object.gimbal_frame_yaw: sbgc_actual_yaw
+      gimbal_object.gimbal_frame_pitch: sbgc_actual_pitch
+      gimbal_object.gimbal_frame_roll: sbgc_actual_roll
+      gimbal_object.gimbal_imu_yaw: imu_yaw
+      gimbal_object.gimbal_imu_pitch: imu_pitch
+      gimbal_object.gimbal_imu_roll: imu_roll
+      gimbal_object.uav_yaw: uav_yaw
+      gimbal_object.uav_pitch: uav_pitch
+      gimbal_object.uav_roll: uav_roll
+      gimbal_object.uav_speed: uav_speed
+      gimbal_object.uav_alt: uav_altitude
+      gimbal_object.global_rollAngle: global_roll
+      gimbal_object.global_pitchAngle: global_pitch
+      gimbal_object.global_courseAngle: global_course
+    enabled: true
+    description: Данные ориентации подвеса и БПЛА из gimbal.bin (command_id 1)
+  
+  klin_tracking:
+    priority: 2
+    adapter: KlinTrackingAdapter
+    command_id: 2
+    file_patterns:
+    - 'tracking.bin'
+    - '*.bin'
+    fields:
+      gimbal_object.klinTrackerOffsetX: target_x
+      gimbal_object.klinTrackerOffsetY: target_y
+      gimbal_object.Target_Distance: target_distance
+      gimbal_object.attack_offset: attack_offset
+      gimbal_object.isTrack: trs_status
+      gimbal_object.copterState: system_state
+      gimbal_object.cameraMode: camera_mode
+      gimbal_object.current_camera_zoom: camera_zoom
+      gimbal_object.zoomState: zoom_state
+      gimbal_object.hfow: horizontal_fov
+      gimbal_object.vfow: vertical_fov
+    enabled: true
+    description: Данные трекинга и состояния системы из tracking.bin (command_id 2)
+  
+  klin_log:
+    priority: 1
+    adapter: KlinLogAdapter
+    messages_xml_path: gimbal_analyze/config/custom_log_config/messages.xml
+    file_patterns:
+    - '*.bin'
+    - 'gimbal.bin'
+    fields: {}
+    enabled: true
+    description: Бинарные логи САУ Клин нового формата с messages.xml (комплексные данные)
+  simplebgc:
+    priority: 3
+    adapter: SimpleBGCAdapter
+    file_patterns:
+    - '*.bin'
+    fields:
+      rc_roll: sbgc_actual_yaw
+      rc_pitch: sbgc_actual_pitch
+      rc_yaw: sbgc_actual_roll
+      imu_roll: gyro_roll_bgc
+      imu_pitch: gyro_pitch_bgc
+      imu_yaw: gyro_yaw_bgc
+      acc_x: accel_x
+      acc_y: accel_y
+      acc_z: accel_z
+    enabled: true
+    description: SimpleBGC - данные подвеса и инерциальных датчиков (альтернативный источник)
+  ardupilot_bin:
+    priority: 4
+    adapter: ArduPilotAdapter
+    file_patterns:
+    - '*.bin'
+    fields:
+      attitude_roll: actual_roll_ap
+      attitude_pitch: actual_pitch_ap
+      attitude_yaw: actual_yaw_ap
+      ctun_roll: target_roll_ap
+      ctun_pitch: target_pitch_ap
+      ctun_yaw: target_yaw_ap
+      gyroX: gyro_roll_ap
+      gyroY: gyro_pitch_ap
+      gyroZ: gyro_yaw_ap
+    enabled: true
+    description: ArduPilot BIN - данные полётного контроллера (альтернативный источник)
+  ardupilot_tlog:
+    priority: 5
+    adapter: ArduPilotAdapter
+    file_patterns:
+    - '*.tlog'
+    fields:
+      ATT.Roll: actual_roll_ap
+      ATT.Pitch: actual_pitch_ap
+      ATT.Yaw: actual_yaw_ap
+      CTUN.Roll: target_roll_ap
+      CTUN.Pitch: target_pitch_ap
+      CTUN.Yaw: target_yaw_ap
+    enabled: true
+    description: ArduPilot TLOG - телеметрические данные (альтернативный источник)
+  csv:
+    priority: 6
+    adapter: CSVAdapter
+    file_patterns:
+    - '*.csv'
+    fields: {}
+    enabled: true
+    description: CSV - универсальный формат данных (для тестирования)
+  mock:
+    priority: 7
+    adapter: MockAdapter
+    file_patterns:
+    - mock_*.json
+    - test_*.json
+    fields: {}
+    enabled: true
+    description: Mock - тестовые данные (для разработки)
+metrics:
+  epsilon_raw:
+    level: 1
+    name: Raw Tracking Error
+    description: Сырая ошибка трекинга (разница между целевой и фактической позицией)
+    formula: sqrt((target_x - sbgc_actual_yaw)^2 + (target_y - sbgc_actual_pitch)^2)
+    required_fields:
+    - target_x
+    - target_y
+    - sbgc_actual_yaw
+    - sbgc_actual_pitch
+    units: pixels
+    thresholds:
+      good: 10.0
+      warning: 25.0
+      critical: 50.0
+    visualization:
+      type: line_plot
+      y_label: Error (pixels)
+      color: '#FF6B6B'
+  
+  epsilon_filtered:
+    level: 1
+    name: Filtered Tracking Error
+    description: Отфильтрованная ошибка трекинга (после применения фильтра Калмана)
+    formula: kalman_filter(epsilon_raw)
+    required_fields:
+    - epsilon_raw
+    units: pixels
+    thresholds:
+      good: 5.0
+      warning: 15.0
+      critical: 30.0
+    visualization:
+      type: line_plot
+      y_label: Filtered Error (pixels)
+      color: '#4ECDC4'
+  
+  vibration_rms:
+    level: 2
+    name: Vibration RMS
+    description: RMS уровень вибраций по данным IMU
+    formula: sqrt(mean(imu_yaw^2 + imu_pitch^2 + imu_roll^2))
+    required_fields:
+    - imu_yaw
+    - imu_pitch
+    - imu_roll
+    units: deg/s
+    thresholds:
+      good: 2.0
+      warning: 5.0
+      critical: 10.0
+    visualization:
+      type: line_plot
+      y_label: Vibration (deg/s)
+      color: '#45B7D1'
+  
+  stability_index:
+    level: 2
+    name: Stability Index
+    description: Индекс стабильности системы (0-1, где 1 - идеальная стабильность)
+    formula: 1.0 / (1.0 + vibration_rms)
+    required_fields:
+    - vibration_rms
+    units: dimensionless
+    thresholds:
+      good: 0.8
+      warning: 0.5
+      critical: 0.3
+    visualization:
+      type: line_plot
+      y_label: Stability Index
+      color: '#96CEB4'
+analysis:
+  window_size: 1000
+  levels:
+    - name: Level 1 - Базовая точность
+      level: 1
+      enabled: true
+      metrics:
+        - epsilon_raw
+        - epsilon_filtered
+        - epsilon_rms
+        - tracking_quality
+      description: Базовая точность наведения и трекинга
+      weight: 0.25
+    - name: Level 2 - Качество фильтрации
+      level: 2
+      enabled: true
+      metrics:
+        - vibration_rms
+        - stability_index
+        - control_quality
+      description: Качество фильтрации и управления
+      weight: 0.20
+    - name: Level 3 - Стабильность системы
+      level: 3
+      enabled: true
+      metrics:
+        - vibration_spectrum
+        - resonance_frequency
+        - damping_ratio
+      description: Стабильность системы и вибрации
+      weight: 0.15
+    - name: Level 4 - Энергоэффективность
+      level: 4
+      enabled: true
+      metrics:
+        - power_consumption
+        - efficiency
+        - thermal_stress
+      description: Энергоэффективность и тепловой режим
+      weight: 0.15
+    - name: Level 5 - Адаптивный контроллер
+      level: 5
+      enabled: false
+      metrics:
+        - adaptation_quality
+        - learning_rate
+        - convergence_time
+      description: Адаптивный контроллер и обучение
+      weight: 0.10
+    - name: Level 6 - Диагностика
+      level: 6
+      enabled: true
+      metrics:
+        - overall_score
+        - diagnostic_flags
+        - recommendations
+        - failure_probability
+      description: Диагностика и рекомендации
+      weight: 0.15
+  overlap: 0.5
+  interpolation_method: linear
+  normalization: min_max
+  aggregation: mean
+  smoothing_window: 50
+  confidence_level: 0.95
+
+visualization:
+  figure_size: [12, 8]
+  dpi: 100
+  font_size: 12
+  grid_enabled: true
+  legend_position: upper right
+  color_palette: Set2
+  colors:
+    good: '#4CAF50'
+    warning: '#FFC107'
+    critical: '#F44336'
+  save_format: png
+  interactive_mode: false

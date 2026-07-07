@@ -1,0 +1,476 @@
+version: '1.0'
+metadata:
+  description: KlinLog field mapping configuration for FieldMapperV3
+  source: parser_klin/messages.xml
+  notes: Raw-to-standard mapping, identity fields, calculated fields and display metadata are split by sections.
+
+raw_to_standard:
+  # REALTIME_DATA_4 (message id=1)
+  ACC_DATA_ROLL: acc_roll
+  ACC_DATA_PITCH: acc_pitch
+  ACC_DATA_YAW: acc_yaw
+  GYRO_DATA_ROLL: gyro_roll
+  GYRO_DATA_PITCH: gyro_pitch
+  GYRO_DATA_YAW: gyro_yaw
+  IMU_ANGLE_ROLL: imu_angle_roll
+  IMU_ANGLE_PITCH: imu_angle_pitch
+  IMU_ANGLE_YAW: imu_angle_yaw
+  FRAME_IMU_ANGLE_ROLL: frame_roll
+  FRAME_IMU_ANGLE_PITCH: frame_pitch
+  FRAME_IMU_ANGLE_YAW: frame_yaw
+  TARGET_ANGLE_ROLL: target_angle_roll
+  TARGET_ANGLE_PITCH: target_angle_pitch
+  TARGET_ANGLE_YAW: target_angle_yaw
+  ACTUAL_ANGLE_ROLL: sbgc_actual_roll
+  ACTUAL_ANGLE_PITCH: sbgc_actual_pitch
+  ACTUAL_ANGLE_YAW: sbgc_actual_yaw
+  RC_ROLL: rc_roll
+  RC_PITCH: rc_pitch
+  RC_YAW: rc_yaw
+  RC_CMD: rc_cmd
+  EXT_FC_ROLL: ext_fc_roll
+  EXT_FC_PITCH: ext_fc_pitch
+  CYCLE_TIME: cycle_time
+  I2C_ERROR_COUNT: i2c_error_count
+  ERROR_CODE: error_code
+  BAT_LEVEL: battery_level
+  RT_DATA_FLAGS: rt_data_flags
+  CUR_IMU: cur_imu
+  CUR_PROFILE: cur_profile
+  MOTOR_POWER_ROLL: motor_power_roll
+  MOTOR_POWER_PITCH: motor_power_pitch
+  MOTOR_POWER_YAW: motor_power_yaw
+  FRAME_CAM_ANGLE_ROLL: frame_cam_angle_roll
+  FRAME_CAM_ANGLE_PITCH: frame_cam_angle_pitch
+  FRAME_CAM_ANGLE_YAW: frame_cam_angle_yaw
+  BALANCE_ERROR_ROLL: balance_error_roll
+  BALANCE_ERROR_PITCH: balance_error_pitch
+  BALANCE_ERROR_YAW: balance_error_yaw
+  CURRENT: current
+  MAG_DATA_ROLL: mag_x
+  MAG_DATA_PITCH: mag_y
+  MAG_DATA_YAW: mag_z
+  IMU_TEMPERATURE: imu_temp
+  FRAME_TEMPERATURE: frame_temperature
+  IMU_G_ERR: imu_g_err
+  IMU_H_ERR: imu_h_err
+  MOTOR_OUT_ROLL: motor_out_roll
+  MOTOR_OUT_PITCH: motor_out_pitch
+  MOTOR_OUT_YAW: motor_out_yaw
+  CALIB_MODE: calib_mode
+  CAN_IMU_EXT_SENS_ERR: can_imu_ext_sens_err
+
+  # TRACKER_OFFSET_ANGLES (message id=2)
+  tracker_offset_x: tracker_offset_x
+  tracker_offset_y: tracker_offset_y
+
+  # CLICK (message id=3)
+  click_pitch_angle: click_pitch_angle
+  click_yaw_angle: click_yaw_angle
+
+  # GIMBAL_CONTROL (message id=4)
+  yaw_control_angle: yaw_control_angle
+  pitch_control_angle: pitch_control_angle
+  yaw_control_speed: yaw_control_speed
+  pitch_control_speed: pitch_control_speed
+
+  # KLIN_FORSING_SUM (message id=5)
+  frc_stretcher: forcing_feedforward
+  frc_integral: forcing_integral
+  integral_k: forcing_ki
+  frc_sum: forcing_sum
+
+  # KLIN_FORSING_PROP (message id=6)
+  prop_k: forcing_kp
+  frc_prop: forcing_proportional
+
+  # KLIN_FORSING_DIFF (message id=7)
+  diff_k: forcing_kd
+  frc_diff: forcing_derivative
+
+  # KLIN_ROLL_OUTPUT (message id=8)
+  roll_pid_angle: pid_roll_angle
+  roll_output_angle: roll_control_angle
+
+  # KLIN_PITCH_OUTPUT (message id=9)
+  target_angle: target_angle_pitch
+  pitch_output_angle: pitch_control_angle
+
+  # KLIN_YAW_OUTPUT (message id=10)
+  yaw_output_angle: yaw_control_angle
+
+  # KLIN_PWM_OUTPUT (message id=11)
+  roll_pwm: pwm_roll
+  pitch_pwm: pwm_pitch
+  gas_pwm: pwm_throttle
+  yaw_pwm: pwm_yaw
+
+  # UAV_ATTITUDE (message id=12)
+  uav_roll: uav_roll
+  uav_pitch: uav_pitch
+  uav_yaw: uav_yaw
+  uav_roll_speed: uav_roll_speed
+  uav_pitch_speed: uav_pitch_speed
+  uav_yaw_speed: uav_yaw_speed
+
+  # UAV_VFR (message id=13)
+  uav_airspeed: uav_airspeed
+  uav_alt: uav_alt
+
+  # KLIN_DISTANCE (message id=14)
+  ground_distance_target: distance_filtered
+
+  # KLIN_DELTA_ANGLES (message id=15)
+  target_angle_yaw: error_yaw_raw
+  target_angle_pitch: error_pitch_raw
+
+  # KLIN_ATTACK_STATE (message id=16)
+  att_state: att_state
+
+  # TRACKER_STATE (message id=17)
+  trs_state: trs_status
+
+  # SAU_* legacy aliases
+  SAU_TRACKER_OFFSET_X: tracker_offset_x_deg
+  SAU_TRACKER_OFFSET_Y: tracker_offset_y_deg
+  SAU_TRACKER_STATE: trs_status
+  SAU_FRAME_IMU_ANGLE_ROLL: frame_roll
+  SAU_FRAME_IMU_ANGLE_PITCH: frame_pitch
+  SAU_FRAME_IMU_ANGLE_YAW: frame_yaw
+  SAU_IMU_ANGLE_ROLL: sbgc_actual_roll
+  SAU_IMU_ANGLE_PITCH: sbgc_actual_pitch
+  SAU_IMU_ANGLE_YAW: sbgc_actual_yaw
+  SAU_TARGET_ANGLE_YAW: target_angle_yaw
+  SAU_TARGET_ANGLE_PITCH: target_angle_pitch
+  SAU_TARGET_ANGLE_ROLL: target_angle_roll
+  SAU_GYRO_DATA_YAW: yawspeed
+  SAU_GYRO_DATA_PITCH: pitchspeed
+  SAU_GYRO_DATA_ROLL: rollspeed
+  SAU_GROUND_DISTANCE_TARGET: distance_filtered
+  SAU_YAW_OUTPUT_ANGLE: yaw_control_angle
+  SAU_PITCH_OUTPUT_ANGLE: pitch_control_angle
+  SAU_ROLL_OUTPUT_ANGLE: roll_control_angle
+  SAU_SUM_OUTPUT: forcing_sum
+  SAU_PROP_OUTPUT: forcing_proportional
+  SAU_DIFF_OUTPUT: forcing_derivative
+  SAU_PROP_K: forcing_kp
+  SAU_INTEGRAL_K: forcing_ki
+  SAU_DIFF_K: forcing_kd
+  SAU_ATTACK_STATE: att_state
+  SAU_MESSAGE_ID: message_id
+  SAU_MESSAGE_NAME: message_name
+  SAU_IMU_ACC_X: acc_x
+  SAU_IMU_ACC_Y: acc_y
+  SAU_IMU_ACC_Z: acc_z
+  SAU_IMU_GYRO_X: gyro_x
+  SAU_IMU_GYRO_Y: gyro_y
+  SAU_IMU_GYRO_Z: gyro_z
+  SAU_IMU_TEMP: imu_temp
+
+identity_fields:
+  - timestamp
+  - message_id
+  - message_name
+  - epsilon_raw_yaw
+  - epsilon_raw_pitch
+  - tracker_offset_x_deg
+  - tracker_offset_y_deg
+  - pwm_roll
+  - pwm_pitch
+  - pwm_yaw
+  - pwm_throttle
+  - sbgc_actual_roll
+  - sbgc_actual_pitch
+  - sbgc_actual_yaw
+  - frame_roll
+  - frame_pitch
+  - frame_yaw
+  - target_roll
+  - target_pitch
+  - target_yaw
+  - target_angle_roll
+  - target_angle_pitch
+  - target_angle_yaw
+  - error_yaw_raw
+  - error_pitch_raw
+  - tracking_error_yaw
+  - tracking_error_pitch
+  - tracking_error_roll
+  - yawspeed
+  - pitchspeed
+  - rollspeed
+  - distance_filtered
+  - pid_roll_angle
+  - yaw_control_angle
+  - pitch_control_angle
+  - roll_control_angle
+  - yaw_control_speed
+  - pitch_control_speed
+  - roll_control_speed
+  - forcing_feedforward
+  - forcing_integral
+  - forcing_sum
+  - forcing_proportional
+  - forcing_derivative
+  - forcing_ki
+  - forcing_kp
+  - forcing_kd
+  - forcing_total
+  - forcing_ratio_yaw
+  - forcing_ratio_pitch
+  - att_state
+  - trs_status
+  - acc_x
+  - acc_y
+  - acc_z
+  - gyro_x
+  - gyro_y
+  - gyro_z
+  - mag_x
+  - mag_y
+  - mag_z
+  - imu_temp
+  - uav_roll
+  - uav_pitch
+  - uav_yaw
+  - uav_roll_speed
+  - uav_pitch_speed
+  - uav_yaw_speed
+  - uav_airspeed
+  - uav_alt
+  - uav_altitude
+  - cycle_time
+  - battery_level
+  - frame_temperature
+  - target_x
+  - target_y
+  - target_detected
+  - pid_proportional
+  - pid_integral
+  - epsilon_dot_yaw
+  - epsilon_dot_pitch
+  - error_yaw_filtered
+  - error_pitch_filtered
+  - imu_roll
+  - imu_pitch
+  - imu_yaw
+  - pos_roll
+  - pos_pitch
+  - pos_yaw
+  - vel_roll
+  - vel_pitch
+  - vel_yaw
+  - acc_roll
+  - acc_pitch
+  - acc_yaw
+  - motor_power
+  - motor_current
+  - motor_voltage
+  - motor_temp
+  - pid_roll_p
+  - pid_roll_i
+  - pid_roll_d
+
+calculated_fields:
+  error_yaw_raw:
+    description: Сырая ошибка наведения по рысканью
+    source: KLIN_DELTA_ANGLES.target_angle_yaw
+    fallback: tracker_offset_x
+  error_pitch_raw:
+    description: Сырая ошибка наведения по тангажу
+    source: KLIN_DELTA_ANGLES.target_angle_pitch
+    fallback: tracker_offset_y
+  forcing_total:
+    description: Суммарный форсинг
+    formula: forcing_sum + forcing_proportional + forcing_derivative
+  forcing_ratio_yaw:
+    description: Отношение форсинга к управляющему углу по рысканью
+    formula: forcing_total / yaw_control_angle
+  forcing_ratio_pitch:
+    description: Отношение форсинга к управляющему углу по тангажу
+    formula: forcing_total / pitch_control_angle
+  tracking_error_yaw:
+    description: Ошибка трекинга по рысканью
+    formula: target_yaw - sbgc_actual_yaw
+  tracking_error_pitch:
+    description: Ошибка трекинга по тангажу
+    formula: target_pitch - sbgc_actual_pitch
+  tracking_error_roll:
+    description: Ошибка трекинга по крену
+    formula: target_roll - sbgc_actual_roll
+
+display_metadata:
+  imu_angle_roll:
+    display_name: Угол крена IMU
+    description: Угол крена подвеса
+    unit: градусы
+    range: [-180, 180]
+    category: Углы
+  imu_angle_pitch:
+    display_name: Угол тангажа IMU
+    description: Угол тангажа подвеса
+    unit: градусы
+    range: [-90, 90]
+    category: Углы
+  imu_angle_yaw:
+    display_name: Угол рысканья IMU
+    description: Угол рысканья подвеса
+    unit: градусы
+    range: [-180, 180]
+    category: Углы
+  target_angle_yaw:
+    display_name: Ошибка по рысканью
+    description: Целевая ошибка наведения по рысканью
+    unit: градусы
+    range: [-180, 180]
+    category: Целевые
+  target_angle_pitch:
+    display_name: Ошибка по тангажу
+    description: Целевая ошибка наведения по тангажу
+    unit: градусы
+    range: [-90, 90]
+    category: Целевые
+  target_angle_roll:
+    display_name: Ошибка по крену
+    description: Целевая ошибка наведения по крену
+    unit: градусы
+    range: [-180, 180]
+    category: Целевые
+  yaw_control_angle:
+    display_name: Управляющий угол рысканья
+    description: Управляющий угол подвеса по рысканью
+    unit: градусы
+    range: [-180, 180]
+    category: Управление
+  pitch_control_angle:
+    display_name: Управляющий угол тангажа
+    description: Управляющий угол подвеса по тангажу
+    unit: градусы
+    range: [-90, 90]
+    category: Управление
+  roll_control_angle:
+    display_name: Управляющий угол крена
+    description: Управляющий угол подвеса по крену
+    unit: градусы
+    range: [-180, 180]
+    category: Управление
+  att_state:
+    display_name: Режим атаки
+    description: "Latch-like сигнал: 1=атака, 0=сопровождение"
+    unit: бинарный
+    range: [0, 1]
+    category: Состояния
+  trs_state:
+    display_name: Состояние трекера
+    description: Дискретный флаг состояния трекера
+    unit: бинарный
+    range: [0, 1]
+    category: Состояния
+  pwm_yaw:
+    display_name: PWM рысканья
+    description: Управляющий PWM по рысканью
+    unit: мкс
+    range: [1000, 2000]
+    category: Управление
+  pwm_pitch:
+    display_name: PWM тангажа
+    description: Управляющий PWM по тангажу
+    unit: мкс
+    range: [1000, 2000]
+    category: Управление
+  pwm_roll:
+    display_name: PWM крена
+    description: Управляющий PWM по крену
+    unit: мкс
+    range: [1000, 2000]
+    category: Управление
+  gas_pwm:
+    display_name: PWM газа
+    description: PWM двигателя БПЛА
+    unit: мкс
+    range: [1000, 2000]
+    category: Управление
+
+level_fields:
+  l1_tracking:
+    - tracker_offset_x_deg
+    - tracker_offset_y_deg
+    - trs_status
+    - imu_angle_roll
+    - imu_angle_pitch
+    - imu_angle_yaw
+    - sbgc_actual_roll
+    - sbgc_actual_pitch
+    - sbgc_actual_yaw
+    - target_angle_roll
+    - target_angle_pitch
+    - target_angle_yaw
+    - error_yaw_raw
+    - error_pitch_raw
+  l2_filtering:
+    - error_yaw_filtered
+    - error_pitch_filtered
+    - distance_filtered
+    - yawspeed
+    - pitchspeed
+    - rollspeed
+  l3_pid:
+    - pid_roll_angle
+    - yaw_control_angle
+    - pitch_control_angle
+    - roll_control_angle
+    - yaw_control_speed
+    - pitch_control_speed
+  l4_forcing:
+    - forcing_feedforward
+    - forcing_integral
+    - forcing_sum
+    - forcing_proportional
+    - forcing_derivative
+    - forcing_ki
+    - forcing_kp
+    - forcing_kd
+    - forcing_total
+    - forcing_ratio_yaw
+    - forcing_ratio_pitch
+    - pwm_roll
+    - pwm_pitch
+    - pwm_yaw
+    - pwm_throttle
+  l5_adaptation:
+    - att_state
+    - trs_status
+    - uav_airspeed
+    - uav_alt
+  l6_diagnostic:
+    - uav_roll
+    - uav_pitch
+    - uav_yaw
+    - uav_roll_speed
+    - uav_pitch_speed
+    - uav_yaw_speed
+  sensors:
+    - acc_x
+    - acc_y
+    - acc_z
+    - acc_roll
+    - acc_pitch
+    - acc_yaw
+    - gyro_x
+    - gyro_y
+    - gyro_z
+    - gyro_roll
+    - gyro_pitch
+    - gyro_yaw
+    - mag_x
+    - mag_y
+    - mag_z
+    - imu_temp
+  system:
+    - cycle_time
+    - battery_level
+    - frame_temperature
+    - error_code
+    - i2c_error_count
+    - serial_err_cnt
+    - system_error

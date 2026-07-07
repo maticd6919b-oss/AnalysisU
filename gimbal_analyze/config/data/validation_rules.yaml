@@ -1,0 +1,243 @@
+version: '2.0'
+data_quality:
+  min_coverage: 0.5
+  max_gap_duration: 2.0
+  allowed_jitter: 0.1
+  zero_threshold: 1.0e-10
+  outlier_zscore: 3.0
+  missing_threshold: 0.3
+  min_sample_rate_hz: 1.0
+  max_sample_rate_hz: 1000.0
+adaptive_thresholds:
+  # Контекстно-зависимые пороги для разных условий полета
+  flight_conditions:
+    high_speed:
+      description: "Высокая скорость полета (>15 м/с)"
+      conditions:
+        - field: "airspeed"
+          operator: ">"
+          value: 15.0
+      thresholds:
+        epsilon_raw_rms_max: 0.15
+        epsilon_filtered_rms_max: 0.08
+        pwm_saturation_max: 90.0
+    low_visibility:
+      description: "Низкая видимость (туман, ночь)"
+      conditions:
+        - field: "visibility"
+          operator: "<"
+          value: 1000.0
+      thresholds:
+        epsilon_raw_rms_max: 0.20
+        epsilon_filtered_rms_max: 0.12
+        tracking_stability_min: 0.6
+    turbulent:
+      description: "Турбулентные условия"
+      conditions:
+        - field: "wind_speed"
+          operator: ">"
+          value: 8.0
+      thresholds:
+        epsilon_raw_rms_max: 0.18
+        vibration_rms_max: 2.5
+        stability_index_min: 0.7
+  # Статистические пороги
+  statistical_thresholds:
+    epsilon_raw_rms:
+      method: "percentile"
+      percentile: 95
+      multiplier: 1.2
+      min_value: 0.02
+      max_value: 0.5
+      description: "Автоматическая калибровка на основе 95-го перцентиля"
+    epsilon_filtered_rms:
+      method: "std"
+      multiplier: 2.5
+      min_value: 0.01
+      max_value: 0.3
+      description: "Калибровка на основе 2.5 стандартных отклонений"
+    pwm_saturation:
+      method: "percentile"
+      percentile: 99
+      multiplier: 0.9
+      min_value: 70.0
+      max_value: 95.0
+      description: "Порог насыщения PWM на основе 99-го перцентиля"
+field_validation:
+  tracker_offset_x_deg:
+    required: true
+    data_type: numeric
+    min_value: -1000
+    max_value: 1000
+    description: Целевая координата X (градусы)
+  tracker_offset_y_deg:
+    required: true
+    data_type: numeric
+    min_value: -1000
+    max_value: 1000
+    description: Целевая координата Y (градусы)
+  trs_status:
+    required: true
+    data_type: integer
+    allowed_values:
+    - 0
+    - 1
+    description: Статус трекинга (0=потерян, 1=активен)
+  target_roll:
+    required: false
+    data_type: numeric
+    min_value: -180
+    max_value: 180
+    description: Целевой угол крена (градусы)
+  sbgc_actual_roll:
+    required: false
+    data_type: numeric
+    min_value: -180
+    max_value: 180
+    description: Фактический угол крена (градусы)
+  pwm_roll:
+    required: false
+    data_type: numeric
+    min_value: 1000
+    max_value: 2000
+    description: Сигнал управления PWM крена
+  gyro_x:
+    required: false
+    data_type: numeric
+    min_value: -500
+    max_value: 500
+    description: Угловая скорость по оси X (град/с)
+  gyro_y:
+    required: false
+    data_type: numeric
+    min_value: -500
+    max_value: 500
+    description: Угловая скорость по оси Y (град/с)
+  gyro_z:
+    required: false
+    data_type: numeric
+    min_value: -500
+    max_value: 500
+    description: Угловая скорость по оси Z (град/с)
+  accel_x:
+    required: false
+    data_type: numeric
+    min_value: -16
+    max_value: 16
+    description: Ускорение по оси X (g)
+  accel_y:
+    required: false
+    data_type: numeric
+    min_value: -16
+    max_value: 16
+    description: Ускорение по оси Y (g)
+  accel_z:
+    required: false
+    data_type: numeric
+    min_value: -16
+    max_value: 16
+    description: Ускорение по оси Z (g)
+  system_error:
+    required: false
+    data_type: integer
+    min_value: 0
+    max_value: 255
+    description: Код системной ошибки
+  system_state:
+    required: false
+    data_type: integer
+    min_value: 0
+    max_value: 10
+    description: Код состояния системы
+  adaptive_gain:
+    required: false
+    data_type: numeric
+    min_value: 0
+    max_value: 10
+    description: Коэффициент адаптивного управления
+cross_validation:
+  rules:
+  - condition: trs_status == 1 and (abs(tracker_offset_x_deg) > 5 or abs(tracker_offset_y_deg) > 5)
+    fields:
+    - trs_status
+    - tracker_offset_x_deg
+    - tracker_offset_y_deg
+    action: warn
+    message: Трекинг активен, но ошибка позиционирования слишком велика
+    severity: medium
+  - condition: pwm_roll > 1900 and abs(target_roll - sbgc_actual_roll) > 10
+    fields:
+    - pwm_roll
+    - target_roll
+    - sbgc_actual_roll
+    action: error
+    message: Сигнал управления близок к максимуму, но ошибка управления высока
+    severity: high
+  - condition: sqrt(gyro_x^2 + gyro_y^2 + gyro_z^2) > 100 and sqrt(acc_x^2
+      + acc_y^2 + acc_z^2) > 2
+    fields:
+    - gyro_x
+    - gyro_y
+    - gyro_z
+    - acc_x
+    - acc_y
+    - acc_z
+    action: warn
+    message: Высокие угловые скорости и ускорения - возможна вибрация
+    severity: medium
+  - condition: system_error > 0 and system_state != 1
+    fields:
+    - system_error
+    - system_state
+    action: error
+    message: Системная ошибка при ненормальном состоянии системы
+    severity: high
+temporal_validation:
+  require_monotonic: true
+  max_time_gap_seconds: 10.0
+  min_sample_rate_hz: 1.0
+  max_sample_rate_hz: 1000.0
+  allow_duplicate_timestamps: false
+  max_jitter_seconds: 0.1
+correlation_rules:
+  tracking_control_correlation:
+    fields:
+    - l1_tracking_error
+    - l2_control_error
+    min_correlation: 0.7
+    max_correlation: 1.0
+    description: Корреляция между ошибкой трекинга и ошибкой управления
+  gyro_accel_correlation:
+    fields:
+    - gyro_roll
+    - accel_x
+    - gyro_pitch
+    - accel_y
+    min_correlation: 0.5
+    max_correlation: 0.9
+    description: Корреляция между гироскопами и акселерометрами
+  system_state_error_correlation:
+    fields:
+    - system_state
+    - system_error
+    min_correlation: -0.8
+    max_correlation: -0.3
+    description: Отрицательная корреляция между состоянием системы и ошибками
+outlier_detection:
+  method: zscore
+  zscore_threshold: 3.0
+  iqr_multiplier: 1.5
+  window_size: 100
+  min_outlier_count: 3
+metadata:
+  created: '2026-02-19T07:57:00Z'
+  author: ConfigManager
+  description: Правила валидации данных для проекта GimbalAnalyze. Определяет проверки
+    качества данных, валидацию полей, кросс-валидацию и правила обработки выбросов.
+  notes:
+  - 'Проверка качества данных: минимальное покрытие 50%, максимальный разрыв 2 секунды'
+  - 'Валидация полей: проверка типов, диапазонов и обязательности полей'
+  - 'Кросс-валидация: проверка логических связей между полями'
+  - 'Временная валидация: монотонность временных меток, проверка частоты дискретизации'
+  - 'Корреляционные правила: проверка ожидаемых корреляций между метриками'
+  - 'Обнаружение выбросов: метод Z-score с порогом 3.0'

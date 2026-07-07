@@ -1,0 +1,43 @@
+2026-04-24 16:20:50,799 - klinlog_gui - INFO - Приложение KlinLog GUI запущено
+2026-04-24 16:20:53,369 - klinlog_gui - INFO - Открытие файла лога
+2026-04-24 16:22:10,763 - klinlog_gui - INFO - Лог загружен: 84059 строк, 95 колонок
+2026-04-24 16:22:10,767 - klinlog_gui.file_list_widget - INFO - Файл добавлен в список: /home/shaban/Work/Klin/Problems/klinloganalysis/test_logs/full_test_logset/gimbal_bak_2.bin
+2026-04-24 16:22:10,908 - klinlog_gui.analysis_tab_ui - INFO - 📁 Загружено файлов: 1
+2026-04-24 16:22:10,908 - klinlog_gui.analysis_tab_ui - INFO -    • Klin Log (bin): Загружено из меню
+2026-04-24 16:22:10,913 - klinlog_gui.analysis_tab - INFO - Данные лога установлены во вкладке анализа
+2026-04-24 16:22:11,125 - klinlog_gui.diagnostic_tab - INFO - Проверка доступности данных завершена. Минимальная доля пропущенных значений: 3.5%
+2026-04-24 16:22:11,304 - klinlog_gui - INFO - Данные лога установлены во вкладке визуализации, колонка времени: timestamp
+2026-04-24 16:22:11,304 - klinlog_gui.jump_correction_tab - INFO - Данные установлены во вкладку коррекции: 84059 строк
+2026-04-24 16:22:13,762 - klinlog_gui.analysis_tab - INFO - Запуск анализа с параметрами: парадигма=attack, принудительный анализ=False, ReducedAnalyze доступен=True
+2026-04-24 16:22:13,763 - klinlog_gui.analysis_tab - INFO - Начинаю анализ объединённых данных (1 файлов), runtime_mode=adaptive
+2026-04-24 16:22:13,764 - klinlog_gui.analysis_worker - INFO - Начало этапа: Инициализация анализа
+2026-04-24 16:22:13,764 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 5% - Подготовка к анализу...
+2026-04-24 16:22:13,764 - klinlog_gui.analysis_worker - INFO - Начало анализа. Параметры: парадигма=attack, force_analyze=False, use_klinlog_field_mapper=True, enable_attack_filtering=True, analysis_mode=adaptive
+2026-04-24 16:22:13,764 - klinlog_gui.analysis_worker - INFO - Начало этапа: Загрузка данных
+2026-04-24 16:22:13,764 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 15% - Использование готовых данных...
+2026-04-24 16:22:13,765 - klinlog_gui.analysis_worker - INFO - Анализ готовых данных, размер: 84059 строк, колонок: 95
+2026-04-24 16:22:13,765 - klinlog_gui.analysis_worker - DEBUG - Колонки готовых данных: ['timestamp_ns', 'timestamp', 'ACC_DATA_ROLL', 'GYRO_DATA_ROLL', 'ACC_DATA_PITCH', 'GYRO_DATA_PITCH', 'ACC_DATA_YAW', 'GYRO_DATA_YAW', 'SERIAL_ERR_CNT', 'SYSTEM_ERROR', 'SYSTEM_SUB_ERROR', 'RC_ROLL', 'RC_PITCH', 'RC_YAW', 'RC_CMD', 'EXT_FC_ROLL', 'EXT_FC_PITCH', 'IMU_ANGLE_ROLL', 'IMU_ANGLE_PITCH', 'IMU_ANGLE_YAW']
+2026-04-24 16:22:13,765 - klinlog_gui.analysis_worker - INFO - Завершение этапа Загрузка данных: успешно
+2026-04-24 16:22:13,765 - klinlog_gui.analysis_worker - INFO - Начало этапа: Маппинг полей
+2026-04-24 16:22:13,765 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 25% - Применение маппинга полей...
+2026-04-24 16:22:13,766 - klinlog_gui.analysis_worker - INFO - Применение маппинга полей. use_klinlog_field_mapper=True
+2026-04-24 16:22:13,766 - klinlog_gui.analysis_worker - INFO - Обнаружены данные KlinLog (индикатор: IMU_ANGLE_), используем KlinLogFieldMapper
+2026-04-24 16:22:13,768 - klinlog_gui.analysis_worker - INFO - Определён маппер для анализа: KlinLogFieldMapper
+2026-04-24 16:22:13,768 - klinlog_gui.analysis_worker - INFO - Пропускаем предмаппинг в AnalysisWorker: преобразование выполнит AnalysisIntegrator
+2026-04-24 16:22:13,769 - klinlog_gui.analysis_worker - INFO - Завершение этапа Маппинг полей: успешно
+2026-04-24 16:22:13,769 - klinlog_gui.analysis_worker - INFO - Начало этапа: Выполнение анализа
+2026-04-24 16:22:13,769 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 30% - Инициализация анализатора...
+2026-04-24 16:22:13,769 - klinlog_gui.analysis_worker - INFO - Инициализация интегратора анализа с параметрами: paradigm=attack, use_adaptive_analyzers=True, enable_attack_filtering=True, analysis_mode=adaptive
+2026-04-24 16:22:13,902 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 40% - Запуск комплексного анализа...
+2026-04-24 16:22:13,903 - klinlog_gui.analysis_worker - INFO - Запуск анализа всех уровней (use_reduced_mode=True, force_analyze=False)
+2026-04-24 16:22:18,393 - klinlog_gui.analysis_worker - INFO - Анализ завершен, получено 0 уровней, общий скор: 55.69%
+2026-04-24 16:22:18,393 - klinlog_gui.analysis_worker - INFO - Завершение этапа Выполнение анализа: успешно
+2026-04-24 16:22:18,394 - klinlog_gui.analysis_worker - INFO - Начало этапа: Генерация отчета
+2026-04-24 16:22:18,394 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 90% - Формирование отчета...
+2026-04-24 16:22:18,411 - klinlog_gui.analysis_worker - INFO - Генерация отчета анализа
+2026-04-24 16:22:18,412 - klinlog_gui.analysis_worker - INFO - Отчет сгенерирован, длина: 4118 символов
+2026-04-24 16:22:18,413 - klinlog_gui.analysis_worker - INFO - Завершение этапа Генерация отчета: успешно
+2026-04-24 16:22:18,413 - klinlog_gui.analysis_worker - DEBUG - Прогресс анализа: 100% - Анализ успешно завершен
+2026-04-24 16:22:18,413 - klinlog_gui.analysis_worker - INFO - Анализ успешно завершен. Общий скор: 55.69%, Готовность к атаке: False
+2026-04-24 16:22:18,582 - klinlog_gui.analysis_tab - INFO - Анализ успешно завершен
+2026-04-24 16:23:06,083 - klinlog_gui - INFO - Завершение работы приложения

@@ -1,0 +1,30 @@
+{
+  "analysis_mode": "per_episode",
+  "attack_aggregation": {
+    "episode_count": 2,
+    "episode_scores": [
+      0.9000000000000001,
+      0.6
+    ],
+    "worst_case": 0.6,
+    "median": 0.75,
+    "mean": 0.75,
+    "success_rate": 0.5,
+    "duration_weighted": 0.9000000000000002,
+    "robust_score": 0.705
+  },
+  "episode_results": [
+    {
+      "episode_idx": 1,
+      "overall_score": 0.9000000000000001,
+      "attack_readiness": true,
+      "duration": 0.1
+    },
+    {
+      "episode_idx": 2,
+      "overall_score": 0.6,
+      "attack_readiness": true,
+      "duration": 0.0
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+version: '1.0'
+metadata:
+  name: hardware_config
+  description: Аппаратные параметры и профили конфигурации камеры/трекинга
+  owner: GimbalAnalyze
+  format: yaml
+
+hardware:
+  camera:
+    default:
+      hfov_deg: 50.0
+      vfov_deg: 40.0
+      sensor_width_px: 1920
+      sensor_height_px: 1080
+      notes: "Fallback values used when fov_h/fov_v are absent in data"
+
+    profiles:
+      gimbal_default:
+        hfov_deg: 50.0
+        vfov_deg: 40.0
+        sensor_width_px: 1920
+        sensor_height_px: 1080
+        notes: "Default production profile"
+
+  tracking:
+    image_center:
+      x_px: 960
+      y_px: 540
+      notes: "Nominal image center for 1920x1080 frames"
+
+  normalization:
+    angle_unit: deg
+    distance_unit: px
+
+  warhead:
+    r_kill_m: 15.0
+    notes: "Радиус поражения БЧ для расчёта P_hit (м)"

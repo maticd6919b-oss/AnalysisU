@@ -1,0 +1,33 @@
+2026-03-17 13:40:53,988 - gimbal_analyze.gui.analysis_tab - INFO - AnalysisTab initialized (test mode=0)
+2026-03-17 13:40:54,039 - gimbal_analyze.gui.analysis_tab - INFO - Файл test_gimbal_log.bin: загружено 1000 строк
+2026-03-17 13:40:54,040 - gimbal_analyze.gui.analysis_tab - INFO - Файл test_gimbal_log.bin загружен, колонки: ['timestamp', 'IMU_ANGLE_ROLL', 'IMU_ANGLE_PITCH', 'IMU_ANGLE_YAW']
+2026-03-17 13:40:54,040 - gimbal_analyze.gui.analysis_tab - INFO - Файл test_gimbal_log.bin, временной диапазон (секунды): 0.0 - 10.0 (10.0 с)
+2026-03-17 13:40:54,040 - gimbal_analyze.gui.analysis_tab - INFO -   Min timestamp: 0.0, Max timestamp: 9.99, Duration: 9.99
+2026-03-17 13:40:54,041 - gimbal_analyze.gui.analysis_tab - INFO - Таблица файлов обновлена: 1 файлов
+2026-03-17 13:40:54,041 - gimbal_analyze.gui.analysis_tab - INFO - Файл test_gimbal_log.bin: загружено 1000 строк
+2026-03-17 13:40:54,041 - gimbal_analyze.gui.analysis_tab - INFO - Файл test_gimbal_log.bin загружен, колонки: ['timestamp', 'IMU_ANGLE_ROLL', 'IMU_ANGLE_PITCH', 'IMU_ANGLE_YAW']
+2026-03-17 13:40:54,041 - gimbal_analyze.gui.analysis_tab - INFO - Файл test_gimbal_log.bin, временной диапазон (секунды): 0.0 - 10.0 (10.0 с)
+2026-03-17 13:40:54,042 - gimbal_analyze.gui.analysis_tab - INFO -   Min timestamp: 0.0, Max timestamp: 9.99, Duration: 9.99
+2026-03-17 13:40:54,042 - gimbal_analyze.gui.analysis_tab - INFO - Файл test_no_timestamp.bin: загружено 100 строк
+2026-03-17 13:40:54,042 - gimbal_analyze.gui.analysis_tab - INFO - Файл test_no_timestamp.bin загружен, колонки: ['angle_x', 'angle_y']
+2026-03-17 13:40:54,042 - gimbal_analyze.gui.analysis_tab - WARNING - Файл test_no_timestamp.bin не имеет колонки 'timestamp'
+2026-03-17 13:40:54,042 - gimbal_analyze.gui.analysis_tab - WARNING - Доступные колонки: ['angle_x', 'angle_y']
+2026-03-17 13:40:54,042 - gimbal_analyze.gui.analysis_tab - INFO - Таблица файлов обновлена: 2 файлов
+2026-03-17 13:40:54,043 - gimbal_analyze.gui.analysis_tab - INFO - Файл test_gimbal_log.bin: загружено 1000 строк
+2026-03-17 13:40:54,043 - gimbal_analyze.gui.analysis_tab - INFO - Файл test_gimbal_log.bin загружен, колонки: ['timestamp', 'IMU_ANGLE_ROLL', 'IMU_ANGLE_PITCH', 'IMU_ANGLE_YAW']
+2026-03-17 13:40:54,043 - gimbal_analyze.gui.analysis_tab - INFO - Файл test_gimbal_log.bin, временной диапазон (секунды): 0.0 - 10.0 (10.0 с)
+2026-03-17 13:40:54,043 - gimbal_analyze.gui.analysis_tab - INFO -   Min timestamp: 0.0, Max timestamp: 9.99, Duration: 9.99
+2026-03-17 13:40:54,044 - gimbal_analyze.gui.analysis_tab - INFO - Файл test_no_timestamp.bin: загружено 100 строк
+2026-03-17 13:40:54,044 - gimbal_analyze.gui.analysis_tab - INFO - Файл test_no_timestamp.bin загружен, колонки: ['angle_x', 'angle_y']
+2026-03-17 13:40:54,044 - gimbal_analyze.gui.analysis_tab - WARNING - Файл test_no_timestamp.bin не имеет колонки 'timestamp'
+2026-03-17 13:40:54,044 - gimbal_analyze.gui.analysis_tab - WARNING - Доступные колонки: ['angle_x', 'angle_y']
+2026-03-17 13:40:54,044 - gimbal_analyze.gui.analysis_tab - WARNING - Ошибка загрузки файла test_error.bin для подсчета строк: Тестовая ошибка загрузки
+2026-03-17 13:40:54,044 - gimbal_analyze.gui.analysis_tab - ERROR - Ошибка расчета временного диапазона для test_error.bin: Тестовая ошибка загрузки
+2026-03-17 13:40:54,045 - gimbal_analyze.gui.analysis_tab - ERROR - Трассировка: Traceback (most recent call last):
+  File "/home/shaban/Work/Klin/Problems/GimbalAnalyze/gimbal_analyze/gui/analysis_tab.py", line 371, in _update_files_table
+    df = file_info['adapter'].load(file_info['path'])
+  File "/home/shaban/Work/Klin/Problems/GimbalAnalyze/test_logging_fix.py", line 95, in load
+    raise Exception("Тестовая ошибка загрузки")
+Exception: Тестовая ошибка загрузки
+
+2026-03-17 13:40:54,045 - gimbal_analyze.gui.analysis_tab - INFO - Таблица файлов обновлена: 3 файлов

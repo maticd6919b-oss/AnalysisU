@@ -1,0 +1,27 @@
+{
+  "parser_non_na": 38710,
+  "parser_non_zero": 0,
+  "parser_head": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "adapter_non_na": 38710,
+  "adapter_non_zero": 0,
+  "adapter_head": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "total_rows": 38710
+}

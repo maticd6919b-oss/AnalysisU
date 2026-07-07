@@ -1,0 +1,330 @@
+# Единый конфиг маппера полей KlinLog
+# Заменяет: field_rename_mapping.json, field_scaling_mapping.json, level_mapping.json
+# Версия: 2026-06-17
+
+version: "1.0"
+metadata:
+  description: "Единый конфиг FieldMapperV3 — переименование, масштабирование, identity-поля, уровневые фильтры"
+
+# =============================================================================
+# 1. Коэффициенты масштабирования (из scale_factors.json)
+# =============================================================================
+scale_factors:
+  # Simple BGC — raw int16 → физические единицы
+  angle_simplebgc: 0.02197265625    # 360°/2^14 → градусы
+  gyro_simplebgc: 0.06103701895     # град/с на бит
+  acc_simplebgc: 0.001953125        # 1/512 → g
+  motor_power_simplebgc: 0.39215686 # uint8/255 → доля
+  motor_out_simplebgc: 1.0
+  mag_simplebgc: 1.0
+  temperature_simplebgc: 1.0
+
+  # MAVLink/ArduPilot — уже в градусах/радианах
+  angle_uav: 57.2957795131          # радианы → градусы
+  uav: 1.0                          # уже в правильных единицах
+
+  # KlinLog (САУ) — уже в градусах/правильных единицах
+  angle_klin: 1.0
+  gyro_klin: 1.0
+  acc_klin: 1.0
+  klin: 1.0
+
+  # PWM — микросекунды, не требуют масштабирования
+  pwm: 1.0
+
+# =============================================================================
+# 2. Переименование полей (из field_rename_mapping.json, 67 правил)
+# =============================================================================
+renames:
+  # REALTIME_DATA_4 — IMU углы
+  IMU_ANGLE_ROLL: imu_angle_roll
+  IMU_ANGLE_PITCH: imu_angle_pitch
+  IMU_ANGLE_YAW: imu_angle_yaw
+
+  # REALTIME_DATA_4 — целевые углы (SBGC raw)
+  TARGET_ANGLE_ROLL: sbgc_target_roll
+  TARGET_ANGLE_PITCH: sbgc_target_pitch
+  TARGET_ANGLE_YAW: sbgc_target_yaw
+
+  # REALTIME_DATA_4 — фактические углы (SBGC raw)
+  ACTUAL_ANGLE_ROLL: sbgc_actual_roll
+  ACTUAL_ANGLE_PITCH: sbgc_actual_pitch
+  ACTUAL_ANGLE_YAW: sbgc_actual_yaw
+
+  # REALTIME_DATA_4 — Frame IMU
+  FRAME_IMU_ANGLE_ROLL: frame_roll
+  FRAME_IMU_ANGLE_PITCH: frame_pitch
+  FRAME_IMU_ANGLE_YAW: frame_yaw
+
+  # REALTIME_DATA_4 — Frame Camera
+  FRAME_CAM_ANGLE_ROLL: frame_cam_angle_roll
+  FRAME_CAM_ANGLE_PITCH: frame_cam_angle_pitch
+  FRAME_CAM_ANGLE_YAW: frame_cam_angle_yaw
+
+  # REALTIME_DATA_4 — гироскоп
+  GYRO_DATA_ROLL: gyro_roll
+  GYRO_DATA_PITCH: gyro_pitch
+  GYRO_DATA_YAW: gyro_yaw
+
+  # REALTIME_DATA_4 — акселерометр
+  ACC_DATA_ROLL: acc_roll
+  ACC_DATA_PITCH: acc_pitch
+  ACC_DATA_YAW: acc_yaw
+
+  # REALTIME_DATA_4 — моторы
+  MOTOR_POWER_ROLL: motor_power_roll
+  MOTOR_POWER_PITCH: motor_power_pitch
+  MOTOR_POWER_YAW: motor_power_yaw
+  MOTOR_OUT_ROLL: motor_out_roll
+  MOTOR_OUT_PITCH: motor_out_pitch
+  MOTOR_OUT_YAW: motor_out_yaw
+
+  # REALTIME_DATA_4 — Balance Error
+  BALANCE_ERROR_ROLL: balance_error_roll
+  BALANCE_ERROR_PITCH: balance_error_pitch
+  BALANCE_ERROR_YAW: balance_error_yaw
+
+  # REALTIME_DATA_4 — RC
+  RC_ROLL: rc_roll
+  RC_PITCH: rc_pitch
+  RC_YAW: rc_yaw
+  RC_CMD: rc_cmd
+
+  # UAV — MAVLink (identity, уже с префиксом)
+  uav_roll: uav_roll
+  uav_pitch: uav_pitch
+  uav_yaw: uav_yaw
+  uav_roll_speed: uav_roll_speed
+  uav_pitch_speed: uav_pitch_speed
+  uav_yaw_speed: uav_yaw_speed
+  uav_airspeed: uav_airspeed
+  uav_alt: uav_alt
+
+  # Tracker
+  tracker_offset_x: tracker_offset_x
+  tracker_offset_y: tracker_offset_y
+
+  # GIMBAL_CONTROL
+  yaw_control_angle: yaw_control_angle
+  pitch_control_angle: pitch_control_angle
+  yaw_control_speed: yaw_control_speed
+  pitch_control_speed: pitch_control_speed
+
+  # KLIN_PWM_OUTPUT
+  roll_pwm: pwm_roll
+  pitch_pwm: pwm_pitch
+  yaw_pwm: pwm_yaw
+  gas_pwm: pwm_gas
+
+  # KLIN_FORSING_*
+  sum_output: forcing_sum
+  prop_output: forcing_prop
+  diff_output: forcing_diff
+  prop_k: forcing_kp
+  integral_k: forcing_ki
+  diff_k: forcing_kd
+
+  # KLIN_*_OUTPUT (PID)
+  roll_output_angle: pid_output_roll
+  pitch_output_angle: pid_output_pitch
+  yaw_output_angle: pid_output_yaw
+
+  # KLIN_DISTANCE
+  ground_distance_target: distance_target
+
+  # CLICK
+  click_pitch_angle: click_pitch
+  click_yaw_angle: click_yaw
+
+# =============================================================================
+# 3. Правила масштабирования (из field_scaling_mapping.json, 87 правил)
+#    Группированы по типу scale-фактора
+# =============================================================================
+scaling:
+  # --- angle_simplebgc (×0.02197265625) ---
+  angle_simplebgc:
+    - IMU_ANGLE_ROLL
+    - IMU_ANGLE_PITCH
+    - IMU_ANGLE_YAW
+    - TARGET_ANGLE_ROLL
+    - TARGET_ANGLE_PITCH
+    - TARGET_ANGLE_YAW
+    - ACTUAL_ANGLE_ROLL
+    - ACTUAL_ANGLE_PITCH
+    - ACTUAL_ANGLE_YAW
+    - FRAME_IMU_ANGLE_ROLL
+    - FRAME_IMU_ANGLE_PITCH
+    - FRAME_IMU_ANGLE_YAW
+    - FRAME_CAM_ANGLE_ROLL
+    - FRAME_CAM_ANGLE_PITCH
+    - FRAME_CAM_ANGLE_YAW
+    - BALANCE_ERROR_ROLL
+    - BALANCE_ERROR_PITCH
+    - BALANCE_ERROR_YAW
+
+  # --- gyro_simplebgc (×0.06103701895) ---
+  gyro_simplebgc:
+    - GYRO_DATA_ROLL
+    - GYRO_DATA_PITCH
+    - GYRO_DATA_YAW
+
+  # --- acc_simplebgc (×0.001953125) ---
+  acc_simplebgc:
+    - ACC_DATA_ROLL
+    - ACC_DATA_PITCH
+    - ACC_DATA_YAW
+
+  # --- mag_simplebgc (×1.0) ---
+  mag_simplebgc:
+    - MAG_DATA_ROLL
+    - MAG_DATA_PITCH
+    - MAG_DATA_YAW
+
+  # --- temperature_simplebgc (×1.0) ---
+  temperature_simplebgc:
+    - IMU_TEMPERATURE
+    - FRAME_TEMPERATURE
+
+  # --- motor_power_simplebgc (×0.392) ---
+  motor_power_simplebgc:
+    - MOTOR_POWER_ROLL
+    - MOTOR_POWER_PITCH
+    - MOTOR_POWER_YAW
+
+  # --- motor_out_simplebgc (×1.0) ---
+  motor_out_simplebgc:
+    - MOTOR_OUT_ROLL
+    - MOTOR_OUT_PITCH
+    - MOTOR_OUT_YAW
+
+  # --- uav (×1.0) — MAVLink, уже в правильных единицах ---
+  uav:
+    - uav_roll
+    - uav_pitch
+    - uav_yaw
+    - uav_roll_speed
+    - uav_pitch_speed
+    - uav_yaw_speed
+
+  # --- pwm (×1.0) — микросекунды ---
+  pwm:
+    - roll_pwm
+    - pitch_pwm
+    - yaw_pwm
+    - gas_pwm
+    - RC_ROLL
+    - RC_PITCH
+    - RC_YAW
+    - RC_CMD
+
+  # --- angle_klin (×1.0) — САУ, уже в градусах ---
+  angle_klin:
+    - target_angle_yaw
+    - target_angle_pitch
+    - yaw_control_angle
+    - pitch_control_angle
+    - tracker_offset_x
+    - tracker_offset_y
+    - click_pitch_angle
+    - click_yaw_angle
+    - roll_output_angle
+    - pitch_output_angle
+    - yaw_output_angle
+
+  # --- gyro_klin (×1.0) ---
+  gyro_klin:
+    - yaw_control_speed
+    - pitch_control_speed
+
+  # --- klin (×1.0) — общий KlinLog ---
+  klin:
+    - attack_state
+    - tracker_state
+    - uav_airspeed
+    - uav_alt
+    - sum_output
+    - prop_output
+    - diff_output
+    - prop_k
+    - integral_k
+    - diff_k
+    - ground_distance_target
+
+# =============================================================================
+# 4. Identity-поля — проходят насквозь без изменений
+# =============================================================================
+identity:
+  - timestamp
+  - message_id
+  - message_name
+  - attack_state
+  - tracker_state
+  - tracking_status
+  - tracking_detected
+  - target_x
+  - target_y
+  - target_angle_yaw
+  - target_angle_pitch
+  - error_yaw_raw
+  - error_pitch_raw
+  - imu_angle_roll
+  - imu_angle_pitch
+  - imu_angle_yaw
+  - sbgc_target_roll
+  - sbgc_target_pitch
+  - sbgc_target_yaw
+  - sbgc_actual_roll
+  - sbgc_actual_pitch
+  - sbgc_actual_yaw
+
+# =============================================================================
+# 5. Уровневые фильтры (из level_mapping.json) — опционально
+# =============================================================================
+levels:
+  L1:
+    name: "Уровень 1: IMU углы"
+    expected_fields: [imu_angle_roll, imu_angle_pitch, imu_angle_yaw]
+    source_fields: [IMU_ANGLE_ROLL, IMU_ANGLE_PITCH, IMU_ANGLE_YAW]
+    message_ids: [1]
+    required_coverage: 0.3
+    category: simplebgc
+
+  L2:
+    name: "Уровень 2: Точность наведения"
+    expected_fields: [target_angle_pitch, target_angle_yaw, target_angle_roll, sbgc_actual_roll, sbgc_actual_pitch, sbgc_actual_yaw]
+    source_fields: [TARGET_ANGLE_ROLL, TARGET_ANGLE_PITCH, TARGET_ANGLE_YAW, ACTUAL_ANGLE_ROLL, ACTUAL_ANGLE_PITCH, ACTUAL_ANGLE_YAW]
+    message_ids: [1]
+    required_coverage: 0.3
+    category: simplebgc_klin
+
+  L3:
+    name: "Уровень 3: Гироскоп и акселерометр"
+    expected_fields: [gyro_roll, gyro_pitch, gyro_yaw, acc_roll, acc_pitch, acc_yaw]
+    source_fields: [GYRO_DATA_ROLL, GYRO_DATA_PITCH, GYRO_DATA_YAW, ACC_DATA_ROLL, ACC_DATA_PITCH, ACC_DATA_YAW]
+    message_ids: [1]
+    required_coverage: 0.3
+    category: simplebgc
+
+  L4:
+    name: "Уровень 4: Управляющие сигналы"
+    expected_fields: [yaw_control_angle, pitch_control_angle, yaw_control_speed, pitch_control_speed, pwm_roll, pwm_pitch, pwm_yaw, pid_output_roll, pid_output_pitch, pid_output_yaw]
+    source_fields: [yaw_control_angle, pitch_control_angle, yaw_control_speed, pitch_control_speed, roll_pwm, pitch_pwm, yaw_pwm, roll_output_angle, pitch_output_angle, yaw_output_angle]
+    message_ids: [4, 8, 9, 10, 11]
+    required_coverage: 0.2
+    category: klin
+
+  L5:
+    name: "Уровень 5: Состояние системы"
+    expected_fields: [attack_state, tracker_state, tracker_offset_x, tracker_offset_y, uav_airspeed, uav_alt, uav_roll, uav_pitch, uav_yaw]
+    source_fields: [attack_state, tracker_state, tracker_offset_x, tracker_offset_y, uav_airspeed, uav_alt, uav_roll, uav_pitch, uav_yaw]
+    message_ids: [2, 12, 13, 16, 17]
+    required_coverage: 0.2
+    category: klin
+
+  L6:
+    name: "Уровень 6: Интегральный анализ"
+    expected_fields: [uav_roll, uav_pitch, uav_yaw, uav_airspeed, uav_alt, imu_angle_roll, imu_angle_pitch, imu_angle_yaw, distance_target, forcing_sum, forcing_prop, forcing_diff]
+    source_fields: [uav_roll, uav_pitch, uav_yaw, uav_airspeed, uav_alt, IMU_ANGLE_ROLL, IMU_ANGLE_PITCH, IMU_ANGLE_YAW, ground_distance_target, sum_output, prop_output, diff_output]
+    message_ids: [1, 5, 6, 7, 12, 13, 14]
+    required_coverage: 0.3
+    category: mixed

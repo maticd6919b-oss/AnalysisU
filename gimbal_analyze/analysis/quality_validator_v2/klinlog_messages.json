@@ -1,0 +1,121 @@
+{
+  "1": {
+    "name": "REALTIME_DATA_4",
+    "description": "Данные подвеса SimpleBGC32",
+    "frequency": "100-1000 Гц",
+    "fields": [
+      "ACC_DATA_ROLL", "GYRO_DATA_ROLL", "ACC_DATA_PITCH", "GYRO_DATA_PITCH",
+      "ACC_DATA_YAW", "GYRO_DATA_YAW", "SERIAL_ERR_CNT", "SYSTEM_ERROR",
+      "SYSTEM_SUB_ERROR", "RC_ROLL", "RC_PITCH", "RC_YAW", "RC_CMD",
+      "EXT_FC_ROLL", "EXT_FC_PITCH", "IMU_ANGLE_ROLL", "IMU_ANGLE_PITCH",
+      "IMU_ANGLE_YAW", "FRAME_IMU_ANGLE_ROLL", "FRAME_IMU_ANGLE_PITCH",
+      "FRAME_IMU_ANGLE_YAW", "TARGET_ANGLE_ROLL", "TARGET_ANGLE_PITCH",
+      "TARGET_ANGLE_YAW", "CYCLE_TIME", "I2C_ERROR_COUNT", "ERROR_CODE",
+      "BAT_LEVEL", "RT_DATA_FLAGS", "CUR_IMU", "CUR_PROFILE",
+      "MOTOR_POWER_ROLL", "MOTOR_POWER_PITCH", "MOTOR_POWER_YAW",
+      "FRAME_CAM_ANGLE_ROLL", "FRAME_CAM_ANGLE_PITCH", "FRAME_CAM_ANGLE_YAW",
+      "BALANCE_ERROR_ROLL", "BALANCE_ERROR_PITCH", "BALANCE_ERROR_YAW",
+      "MAG_DATA_ROLL", "MAG_DATA_PITCH", "MAG_DATA_YAW",
+      "IMU_TEMPERATURE", "FRAME_TEMPERATURE", "IMU_G_ERR", "IMU_H_ERR",
+      "MOTOR_OUT_ROLL", "MOTOR_OUT_PITCH", "MOTOR_OUT_YAW", "CALIB_MODE",
+      "CAN_IMU_EXT_SENS_ERR", "ACTUAL_ANGLE_ROLL", "ACTUAL_ANGLE_PITCH",
+      "ACTUAL_ANGLE_YAW"
+    ]
+  },
+  "2": {
+    "name": "TRACKER_OFFSET_ANGLES",
+    "description": "Смещение цели в кадре",
+    "frequency": "25 Гц",
+    "fields": ["tracker_offset_x", "tracker_offset_y"]
+  },
+  "3": {
+    "name": "CLICK",
+    "description": "Углы кликов (управление)",
+    "frequency": "25 Гц",
+    "fields": ["click_pitch_angle", "click_yaw_angle"]
+  },
+  "4": {
+    "name": "GIMBAL_CONTROL",
+    "description": "Управление подвесом",
+    "frequency": "25 Гц",
+    "fields": ["yaw_control_angle", "pitch_control_angle", "yaw_control_speed", "pitch_control_speed"]
+  },
+  "5": {
+    "name": "KLIN_FORSING_SUM",
+    "description": "Интегральный форсинг",
+    "frequency": "25 Гц",
+    "fields": ["stretcher_output", "integral_output", "integral_k", "sum_output"]
+  },
+  "6": {
+    "name": "KLIN_FORSING_PROP",
+    "description": "Пропорциональный форсинг",
+    "frequency": "25 Гц",
+    "fields": ["prop_k", "prop_output"]
+  },
+  "7": {
+    "name": "KLIN_FORSING_DIFF",
+    "description": "Дифференциальный форсинг",
+    "frequency": "25 Гц",
+    "fields": ["diff_k", "diff_output"]
+  },
+  "8": {
+    "name": "KLIN_ROLL_OUTPUT",
+    "description": "Выход по крену",
+    "frequency": "25 Гц",
+    "fields": ["roll_pid_angle", "roll_output_angle"]
+  },
+  "9": {
+    "name": "KLIN_PITCH_OUTPUT",
+    "description": "Выход по тангажу",
+    "frequency": "25 Гц",
+    "fields": ["target_angle", "pitch_output_angle"]
+  },
+  "10": {
+    "name": "KLIN_YAW_OUTPUT",
+    "description": "Выход по рысканью",
+    "frequency": "25 Гц",
+    "fields": ["yaw_output_angle"]
+  },
+  "11": {
+    "name": "KLIN_PWM_OUTPUT",
+    "description": "PWM команды",
+    "frequency": "25 Гц",
+    "fields": ["roll_pwm", "pitch_pwm", "gas_pwm", "yaw_pwm"]
+  },
+  "12": {
+    "name": "UAV_ATTITUDE",
+    "description": "Ориентация БПЛА",
+    "frequency": "10-25 Гц",
+    "fields": ["uav_roll", "uav_pitch", "uav_yaw", "uav_roll_speed", "uav_pitch_speed", "uav_yaw_speed"]
+  },
+  "13": {
+    "name": "UAV_VFR",
+    "description": "Скорость и высота БПЛА",
+    "frequency": "10 Гц",
+    "fields": ["uav_airspeed", "uav_alt"]
+  },
+  "14": {
+    "name": "KLIN_DISTANCE",
+    "description": "Расстояние до цели",
+    "frequency": "25 Гц",
+    "fields": ["ground_distance_target"]
+  },
+  "15": {
+    "name": "KLIN_DELTA_ANGLES",
+    "description": "Угловые ошибки",
+    "frequency": "25 Гц",
+    "fields": ["target_angle_yaw", "target_angle_pitch"]
+  },
+  "16": {
+    "name": "KLIN_ATTACK_STATE",
+    "description": "Состояние атаки",
+    "frequency": "1 Гц",
+    "fields": ["attack_state"]
+  },
+  "17": {
+    "name": "TRACKER_STATE",
+    "description": "Состояние трекера",
+    "frequency": "25 Гц",
+    "fields": ["tracker_state"]
+  }
+}

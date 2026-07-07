@@ -1,0 +1,159 @@
+<?xml version="1.0"?>
+<MessagesStructs>
+    <message>
+        <field name="start_character" type="uint8" value="0x3E"/>
+        <field name="id" type="uint8"/>
+        <field name="payload_size" type="uint16"/>
+        <field name="timestamp" type="uint64" unit="ns" epoch="unix"/>
+        <field name="payload" type="bytes" length_from="payload_size"/>
+    </message>
+    
+    <message id="1" name="REALTIME_DATA_4">
+        <field name="ACC_DATA_ROLL" type="int16" value="0"/>
+        <field name="GYRO_DATA_ROLL" type="int16" value="0"/>
+        <field name="ACC_DATA_PITCH" type="int16" value="0"/>
+        <field name="GYRO_DATA_PITCH" type="int16" value="0"/>
+        <field name="ACC_DATA_YAW" type="int16" value="0"/>
+        <field name="GYRO_DATA_YAW" type="int16" value="0"/>
+        <field name="SERIAL_ERR_CNT" type="uint16" value="0"/>
+        <field name="SYSTEM_ERROR" type="uint16" value="0"/>
+        <field name="SYSTEM_SUB_ERROR" type="uint8" value="0"/>
+        <field name="RESERVED" type="bytes" length="3" value="0"/>
+        <field name="RC_ROLL" type="int16" value="0"/>
+        <field name="RC_PITCH" type="int16" value="0"/>
+        <field name="RC_YAW" type="int16" value="0"/>
+        <field name="RC_CMD" type="int16" value="0"/>
+        <field name="EXT_FC_ROLL" type="int16" value="0"/>
+        <field name="EXT_FC_PITCH" type="int16" value="0"/>
+        <field name="IMU_ANGLE_ROLL" type="int16" value="0"/>
+        <field name="IMU_ANGLE_PITCH" type="int16" value="0"/>
+        <field name="IMU_ANGLE_YAW" type="int16" value="0"/>
+        <field name="FRAME_IMU_ANGLE_ROLL" type="int16" value="0"/>
+        <field name="FRAME_IMU_ANGLE_PITCH" type="int16" value="0"/>
+        <field name="FRAME_IMU_ANGLE_YAW" type="int16" value="0"/>
+        <field name="TARGET_ANGLE_ROLL" type="int16" value="0"/>
+        <field name="TARGET_ANGLE_PITCH" type="int16" value="0"/>
+        <field name="TARGET_ANGLE_YAW" type="int16" value="0"/>
+        <field name="CYCLE_TIME" type="uint16" value="0"/>
+        <field name="I2C_ERROR_COUNT" type="uint16" value="0"/>
+        <field name="ERROR_CODE" type="uint8" value="0"/>
+        <field name="BAT_LEVEL" type="uint16" value="0"/>
+        <field name="RT_DATA_FLAGS" type="uint8" value="0"/>
+        <field name="CUR_IMU" type="uint8" value="0"/>
+        <field name="CUR_PROFILE" type="uint8" value="0"/>
+        <field name="MOTOR_POWER_ROLL" type="uint8" value="0"/>
+        <field name="MOTOR_POWER_PITCH" type="uint8" value="0"/>
+        <field name="MOTOR_POWER_YAW" type="uint8" value="0"/>
+        <field name="FRAME_CAM_ANGLE_ROLL" type="int16" value="0"/>
+        <field name="FRAME_CAM_ANGLE_PITCH" type="int16" value="0"/>
+        <field name="FRAME_CAM_ANGLE_YAW" type="int16" value="0"/>
+        <field name="RESERVED2" type="bytes" length="1" value="0"/>
+        <field name="BALANCE_ERROR_ROLL" type="int16" value="0"/>
+        <field name="BALANCE_ERROR_PITCH" type="int16" value="0"/>
+        <field name="BALANCE_ERROR_YAW" type="int16" value="0"/>
+        <field name="CURRENT" type="uint16" value="0"/>
+        <field name="MAG_DATA_ROLL" type="int16" value="0"/>
+        <field name="MAG_DATA_PITCH" type="int16" value="0"/>
+        <field name="MAG_DATA_YAW" type="int16" value="0"/>
+        <field name="IMU_TEMPERATURE" type="int8" value="0"/>
+        <field name="FRAME_TEMPERATURE" type="int8" value="0"/>
+        <field name="IMU_G_ERR" type="uint8" value="0"/>
+        <field name="IMU_H_ERR" type="uint8" value="0"/>
+        <field name="MOTOR_OUT_ROLL" type="int16" value="0"/>
+        <field name="MOTOR_OUT_PITCH" type="int16" value="0"/>
+        <field name="MOTOR_OUT_YAW" type="int16" value="0"/>
+        <field name="CALIB_MODE" type="uint8" value="0"/>
+        <field name="CAN_IMU_EXT_SENS_ERR" type="uint8" value="0"/>
+        <field name="ACTUAL_ANGLE_ROLL" type="int16" value="0"/>
+        <field name="ACTUAL_ANGLE_PITCH" type="int16" value="0"/>
+        <field name="ACTUAL_ANGLE_YAW" type="int16" value="0"/>
+        <field name="RESERVED3" type="bytes" length="22" value="0"/>
+    </message>
+
+    <message id="2" name="TRACKER_OFFSET_ANGLES">
+        <field name="tracker_offset_x" type="float" value="0"/>
+        <field name="tracker_offset_y" type="float" value="0"/>
+    </message>
+
+    <message id="3" name="CLICK">
+        <field name="click_pitch_angle" type="float" value="0"/>
+        <field name="click_yaw_angle" type="float" value="0"/>
+    </message>
+    
+    <message id="4" name="GIMBAL_CONTROL">
+        <field name="yaw_control_angle" type="float" value="0"/>
+        <field name="pitch_control_angle" type="float" value="0"/>
+        <field name="yaw_control_speed" type="float" value="0"/>
+        <field name="pitch_control_speed" type="float" value="0"/>
+    </message>
+
+    <message id="5" name="KLIN_FORSING_SUM">
+        <field name="stretcher_output" type="float" value="0"/>
+        <field name="integral_output" type="float" value="0"/>
+        <field name="integral_k" type="float" value="0"/>
+        <field name="sum_output" type="float" value="0"/>
+    </message>
+
+    <message id="6" name="KLIN_FORSING_PROP">
+        <field name="prop_k" type="float" value="0"/>
+        <field name="prop_output" type="float" value="0"/>
+    </message>
+
+    <message id="7" name="KLIN_FORSING_DIFF">
+        <field name="diff_k" type="float" value="0"/>
+        <field name="diff_output" type="float" value="0"/>
+    </message>
+
+    <message id="8" name="KLIN_ROLL_OUTPUT">
+        <field name="roll_pid_angle" type="float" value="0"/>
+        <field name="roll_output_angle" type="float" value="0"/>
+    </message>
+
+    <message id="9" name="KLIN_PITCH_OUTPUT">
+        <field name="target_angle" type="float" value="0"/>
+        <field name="pitch_output_angle" type="float" value="0"/>
+    </message>
+
+    <message id="10" name="KLIN_YAW_OUTPUT">
+        <field name="yaw_output_angle" type="float" value="0"/>
+    </message>
+
+    <message id="11" name="KLIN_PWM_OUTPUT">
+        <field name="roll_pwm" type="float" value="0"/>
+        <field name="pitch_pwm" type="float" value="0"/>
+        <field name="gas_pwm" type="float" value="0"/>
+        <field name="yaw_pwm" type="float" value="0"/>
+    </message>
+
+    <message id="12" name="UAV_ATTITUDE">
+        <field name="uav_roll" type="float" value="0"/>
+        <field name="uav_pitch" type="float" value="0"/>
+        <field name="uav_yaw" type="float" value="0"/>
+        <field name="uav_roll_speed" type="float" value="0"/>
+        <field name="uav_pitch_speed" type="float" value="0"/>
+        <field name="uav_yaw_speed" type="float" value="0"/>
+    </message>
+
+    <message id="13" name="UAV_VFR">
+        <field name="uav_airspeed" type="float" value="0"/>
+        <field name="uav_alt" type="float" value="0"/>
+    </message>
+
+    <message id="14" name="KLIN_DISTANCE">
+        <field name="ground_distance_target" type="float" value="0"/>
+    </message>
+
+    <message id="15" name="KLIN_DELTA_ANGLES">
+        <field name="target_angle_yaw" type="float" value="0"/>
+        <field name="target_angle_pitch" type="float" value="0"/>
+    </message>
+
+    <message id="16" name="KLIN_ATTACK_STATE">
+        <field name="attack_state" type="bool" value="0"/>
+    </message>
+
+    <message id="17" name="TRACKER_STATE">
+        <field name="tracker_state" type="bool" value="0"/>
+    </message>
+
+</MessagesStructs>

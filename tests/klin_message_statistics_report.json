@@ -1,0 +1,1396 @@
+{
+  "timestamp": "2026-03-26T10:14:16.543027",
+  "messages_xml_path": "test_logs/full_test_logset/messages.xml",
+  "total_message_types": 17,
+  "message_statistics": {
+    "1": {
+      "message_id": 1,
+      "message_name": "REALTIME_DATA_4",
+      "total_count": 108900,
+      "field_count": 59,
+      "nan_counts": {
+        "ACC_DATA_ROLL": 0,
+        "GYRO_DATA_ROLL": 0,
+        "ACC_DATA_PITCH": 0,
+        "GYRO_DATA_PITCH": 0,
+        "ACC_DATA_YAW": 0,
+        "GYRO_DATA_YAW": 0,
+        "SERIAL_ERR_CNT": 0,
+        "SYSTEM_ERROR": 0,
+        "SYSTEM_SUB_ERROR": 0,
+        "RESERVED": 0,
+        "RC_ROLL": 0,
+        "RC_PITCH": 0,
+        "RC_YAW": 0,
+        "RC_CMD": 0,
+        "EXT_FC_ROLL": 0,
+        "EXT_FC_PITCH": 0,
+        "IMU_ANGLE_ROLL": 0,
+        "IMU_ANGLE_PITCH": 0,
+        "IMU_ANGLE_YAW": 0,
+        "FRAME_IMU_ANGLE_ROLL": 0,
+        "FRAME_IMU_ANGLE_PITCH": 0,
+        "FRAME_IMU_ANGLE_YAW": 0,
+        "TARGET_ANGLE_ROLL": 0,
+        "TARGET_ANGLE_PITCH": 0,
+        "TARGET_ANGLE_YAW": 0,
+        "CYCLE_TIME": 0,
+        "I2C_ERROR_COUNT": 0,
+        "ERROR_CODE": 0,
+        "BAT_LEVEL": 0,
+        "RT_DATA_FLAGS": 0,
+        "CUR_IMU": 0,
+        "CUR_PROFILE": 0,
+        "MOTOR_POWER_ROLL": 0,
+        "MOTOR_POWER_PITCH": 0,
+        "MOTOR_POWER_YAW": 0,
+        "FRAME_CAM_ANGLE_ROLL": 0,
+        "FRAME_CAM_ANGLE_PITCH": 0,
+        "FRAME_CAM_ANGLE_YAW": 0,
+        "RESERVED2": 0,
+        "BALANCE_ERROR_ROLL": 0,
+        "BALANCE_ERROR_PITCH": 0,
+        "BALANCE_ERROR_YAW": 0,
+        "CURRENT": 0,
+        "MAG_DATA_ROLL": 0,
+        "MAG_DATA_PITCH": 0,
+        "MAG_DATA_YAW": 0,
+        "IMU_TEMPERATURE": 0,
+        "FRAME_TEMPERATURE": 0,
+        "IMU_G_ERR": 0,
+        "IMU_H_ERR": 0,
+        "MOTOR_OUT_ROLL": 0,
+        "MOTOR_OUT_PITCH": 0,
+        "MOTOR_OUT_YAW": 0,
+        "CALIB_MODE": 0,
+        "CAN_IMU_EXT_SENS_ERR": 0,
+        "ACTUAL_ANGLE_ROLL": 0,
+        "ACTUAL_ANGLE_PITCH": 0,
+        "ACTUAL_ANGLE_YAW": 0,
+        "RESERVED3": 0
+      },
+      "nan_percentages": {
+        "ACC_DATA_ROLL": 0.0,
+        "GYRO_DATA_ROLL": 0.0,
+        "ACC_DATA_PITCH": 0.0,
+        "GYRO_DATA_PITCH": 0.0,
+        "ACC_DATA_YAW": 0.0,
+        "GYRO_DATA_YAW": 0.0,
+        "SERIAL_ERR_CNT": 0.0,
+        "SYSTEM_ERROR": 0.0,
+        "SYSTEM_SUB_ERROR": 0.0,
+        "RESERVED": 0.0,
+        "RC_ROLL": 0.0,
+        "RC_PITCH": 0.0,
+        "RC_YAW": 0.0,
+        "RC_CMD": 0.0,
+        "EXT_FC_ROLL": 0.0,
+        "EXT_FC_PITCH": 0.0,
+        "IMU_ANGLE_ROLL": 0.0,
+        "IMU_ANGLE_PITCH": 0.0,
+        "IMU_ANGLE_YAW": 0.0,
+        "FRAME_IMU_ANGLE_ROLL": 0.0,
+        "FRAME_IMU_ANGLE_PITCH": 0.0,
+        "FRAME_IMU_ANGLE_YAW": 0.0,
+        "TARGET_ANGLE_ROLL": 0.0,
+        "TARGET_ANGLE_PITCH": 0.0,
+        "TARGET_ANGLE_YAW": 0.0,
+        "CYCLE_TIME": 0.0,
+        "I2C_ERROR_COUNT": 0.0,
+        "ERROR_CODE": 0.0,
+        "BAT_LEVEL": 0.0,
+        "RT_DATA_FLAGS": 0.0,
+        "CUR_IMU": 0.0,
+        "CUR_PROFILE": 0.0,
+        "MOTOR_POWER_ROLL": 0.0,
+        "MOTOR_POWER_PITCH": 0.0,
+        "MOTOR_POWER_YAW": 0.0,
+        "FRAME_CAM_ANGLE_ROLL": 0.0,
+        "FRAME_CAM_ANGLE_PITCH": 0.0,
+        "FRAME_CAM_ANGLE_YAW": 0.0,
+        "RESERVED2": 0.0,
+        "BALANCE_ERROR_ROLL": 0.0,
+        "BALANCE_ERROR_PITCH": 0.0,
+        "BALANCE_ERROR_YAW": 0.0,
+        "CURRENT": 0.0,
+        "MAG_DATA_ROLL": 0.0,
+        "MAG_DATA_PITCH": 0.0,
+        "MAG_DATA_YAW": 0.0,
+        "IMU_TEMPERATURE": 0.0,
+        "FRAME_TEMPERATURE": 0.0,
+        "IMU_G_ERR": 0.0,
+        "IMU_H_ERR": 0.0,
+        "MOTOR_OUT_ROLL": 0.0,
+        "MOTOR_OUT_PITCH": 0.0,
+        "MOTOR_OUT_YAW": 0.0,
+        "CALIB_MODE": 0.0,
+        "CAN_IMU_EXT_SENS_ERR": 0.0,
+        "ACTUAL_ANGLE_ROLL": 0.0,
+        "ACTUAL_ANGLE_PITCH": 0.0,
+        "ACTUAL_ANGLE_YAW": 0.0,
+        "RESERVED3": 0.0
+      },
+      "value_ranges": {
+        "ACC_DATA_ROLL": [
+          -3141.0,
+          1148.0
+        ],
+        "GYRO_DATA_ROLL": [
+          -3528.0,
+          3080.0
+        ],
+        "ACC_DATA_PITCH": [
+          -3658.0,
+          5817.0
+        ],
+        "GYRO_DATA_PITCH": [
+          -5179.0,
+          2492.0
+        ],
+        "ACC_DATA_YAW": [
+          -4045.0,
+          8192.0
+        ],
+        "GYRO_DATA_YAW": [
+          -4469.0,
+          3140.0
+        ],
+        "SERIAL_ERR_CNT": [
+          0.0,
+          0.0
+        ],
+        "SYSTEM_ERROR": [
+          0.0,
+          0.0
+        ],
+        "SYSTEM_SUB_ERROR": [
+          0.0,
+          0.0
+        ],
+        "RC_ROLL": [
+          0.0,
+          0.0
+        ],
+        "RC_PITCH": [
+          -4096.0,
+          -4096.0
+        ],
+        "RC_YAW": [
+          -3880.0,
+          -3880.0
+        ],
+        "RC_CMD": [
+          -3880.0,
+          -3880.0
+        ],
+        "EXT_FC_ROLL": [
+          -3880.0,
+          -3880.0
+        ],
+        "EXT_FC_PITCH": [
+          -3880.0,
+          -3880.0
+        ],
+        "IMU_ANGLE_ROLL": [
+          -3880.0,
+          -3880.0
+        ],
+        "IMU_ANGLE_PITCH": [
+          -32552.0,
+          32728.0
+        ],
+        "IMU_ANGLE_YAW": [
+          -32768.0,
+          32767.0
+        ],
+        "FRAME_IMU_ANGLE_ROLL": [
+          -32768.0,
+          32767.0
+        ],
+        "FRAME_IMU_ANGLE_PITCH": [
+          0.0,
+          255.0
+        ],
+        "FRAME_IMU_ANGLE_YAW": [
+          0.0,
+          0.0
+        ],
+        "TARGET_ANGLE_ROLL": [
+          0.0,
+          0.0
+        ],
+        "TARGET_ANGLE_PITCH": [
+          -32768.0,
+          32512.0
+        ],
+        "TARGET_ANGLE_YAW": [
+          -32768.0,
+          32514.0
+        ],
+        "CYCLE_TIME": [
+          0.0,
+          65535.0
+        ],
+        "I2C_ERROR_COUNT": [
+          1791.0,
+          58368.0
+        ],
+        "ERROR_CODE": [
+          2.0,
+          4.0
+        ],
+        "BAT_LEVEL": [
+          0.0,
+          0.0
+        ],
+        "RT_DATA_FLAGS": [
+          0.0,
+          0.0
+        ],
+        "CUR_IMU": [
+          0.0,
+          255.0
+        ],
+        "CUR_PROFILE": [
+          3.0,
+          8.0
+        ],
+        "MOTOR_POWER_ROLL": [
+          1.0,
+          1.0
+        ],
+        "MOTOR_POWER_PITCH": [
+          1.0,
+          1.0
+        ],
+        "MOTOR_POWER_YAW": [
+          0.0,
+          1.0
+        ],
+        "FRAME_CAM_ANGLE_ROLL": [
+          -31488.0,
+          32000.0
+        ],
+        "FRAME_CAM_ANGLE_PITCH": [
+          0.0,
+          146.0
+        ],
+        "FRAME_CAM_ANGLE_YAW": [
+          -32768.0,
+          32512.0
+        ],
+        "BALANCE_ERROR_ROLL": [
+          -32768.0,
+          32767.0
+        ],
+        "BALANCE_ERROR_PITCH": [
+          0.0,
+          7935.0
+        ],
+        "BALANCE_ERROR_YAW": [
+          0.0,
+          0.0
+        ],
+        "CURRENT": [
+          0.0,
+          65535.0
+        ],
+        "MAG_DATA_ROLL": [
+          -110.0,
+          512.0
+        ],
+        "MAG_DATA_PITCH": [
+          88.0,
+          784.0
+        ],
+        "MAG_DATA_YAW": [
+          0.0,
+          0.0
+        ],
+        "IMU_TEMPERATURE": [
+          0.0,
+          0.0
+        ],
+        "FRAME_TEMPERATURE": [
+          0.0,
+          0.0
+        ],
+        "IMU_G_ERR": [
+          0.0,
+          0.0
+        ],
+        "IMU_H_ERR": [
+          0.0,
+          0.0
+        ],
+        "MOTOR_OUT_ROLL": [
+          10.0,
+          13.0
+        ],
+        "MOTOR_OUT_PITCH": [
+          0.0,
+          255.0
+        ],
+        "MOTOR_OUT_YAW": [
+          0.0,
+          0.0
+        ],
+        "CALIB_MODE": [
+          0.0,
+          255.0
+        ],
+        "CAN_IMU_EXT_SENS_ERR": [
+          0.0,
+          255.0
+        ],
+        "ACTUAL_ANGLE_ROLL": [
+          -5642.0,
+          5733.0
+        ],
+        "ACTUAL_ANGLE_PITCH": [
+          0.0,
+          16.0
+        ],
+        "ACTUAL_ANGLE_YAW": [
+          -2854.0,
+          3592.0
+        ]
+      },
+      "mean_values": {
+        "ACC_DATA_ROLL": 22.20912764003673,
+        "GYRO_DATA_ROLL": 4.197217630853994,
+        "ACC_DATA_PITCH": 157.4978787878788,
+        "GYRO_DATA_PITCH": -5.1927823691460055,
+        "ACC_DATA_YAW": 493.20050505050506,
+        "GYRO_DATA_YAW": 4.486363636363636,
+        "SERIAL_ERR_CNT": 0.0,
+        "SYSTEM_ERROR": 0.0,
+        "SYSTEM_SUB_ERROR": 0.0,
+        "RC_ROLL": 0.0,
+        "RC_PITCH": -4096.0,
+        "RC_YAW": -3880.0,
+        "RC_CMD": -3880.0,
+        "EXT_FC_ROLL": -3880.0,
+        "EXT_FC_PITCH": -3880.0,
+        "IMU_ANGLE_ROLL": -3880.0,
+        "IMU_ANGLE_PITCH": -57.25002754820937,
+        "IMU_ANGLE_YAW": 368.0047015610652,
+        "FRAME_IMU_ANGLE_ROLL": 75.71585858585858,
+        "FRAME_IMU_ANGLE_PITCH": 90.26885215794307,
+        "FRAME_IMU_ANGLE_YAW": 0.0,
+        "TARGET_ANGLE_ROLL": 0.0,
+        "TARGET_ANGLE_PITCH": 135.8892194674013,
+        "TARGET_ANGLE_YAW": -245.00118457300275,
+        "CYCLE_TIME": 29777.46678604224,
+        "I2C_ERROR_COUNT": 8185.933415977962,
+        "ERROR_CODE": 3.0000275482093666,
+        "BAT_LEVEL": 0.0,
+        "RT_DATA_FLAGS": 0.0,
+        "CUR_IMU": 126.78879706152433,
+        "CUR_PROFILE": 7.895252525252525,
+        "MOTOR_POWER_ROLL": 1.0,
+        "MOTOR_POWER_PITCH": 1.0,
+        "MOTOR_POWER_YAW": 0.925307621671258,
+        "FRAME_CAM_ANGLE_ROLL": 2692.4312213039484,
+        "FRAME_CAM_ANGLE_PITCH": 6.49315886134068,
+        "FRAME_CAM_ANGLE_YAW": -126.04179981634528,
+        "BALANCE_ERROR_ROLL": 388.7928282828283,
+        "BALANCE_ERROR_PITCH": 91.16426997245179,
+        "BALANCE_ERROR_YAW": 0.0,
+        "CURRENT": 3344.346629935721,
+        "MAG_DATA_ROLL": -15.023599632690543,
+        "MAG_DATA_PITCH": 218.18215794306704,
+        "MAG_DATA_YAW": 0.0,
+        "IMU_TEMPERATURE": 0.0,
+        "FRAME_TEMPERATURE": 0.0,
+        "IMU_G_ERR": 0.0,
+        "IMU_H_ERR": 0.0,
+        "MOTOR_OUT_ROLL": 11.26534435261708,
+        "MOTOR_OUT_PITCH": 153.0206978879706,
+        "MOTOR_OUT_YAW": 0.0,
+        "CALIB_MODE": 127.4979797979798,
+        "CAN_IMU_EXT_SENS_ERR": 16.03384756657484,
+        "ACTUAL_ANGLE_ROLL": -157.25886134067952,
+        "ACTUAL_ANGLE_PITCH": 0.017777777777777778,
+        "ACTUAL_ANGLE_YAW": 135.0028466483012
+      },
+      "std_values": {
+        "ACC_DATA_ROLL": 43.684186508630496,
+        "GYRO_DATA_ROLL": 106.3770286582736,
+        "ACC_DATA_PITCH": 132.99128437206787,
+        "GYRO_DATA_PITCH": 235.71894655383758,
+        "ACC_DATA_YAW": 131.90180465150613,
+        "GYRO_DATA_YAW": 187.93870192541826,
+        "SERIAL_ERR_CNT": 0.0,
+        "SYSTEM_ERROR": 0.0,
+        "SYSTEM_SUB_ERROR": 0.0,
+        "RC_ROLL": 0.0,
+        "RC_PITCH": 0.0,
+        "RC_YAW": 0.0,
+        "RC_CMD": 0.0,
+        "EXT_FC_ROLL": 0.0,
+        "EXT_FC_PITCH": 0.0,
+        "IMU_ANGLE_ROLL": 0.0,
+        "IMU_ANGLE_PITCH": 18731.946207479315,
+        "IMU_ANGLE_YAW": 18116.09399252695,
+        "FRAME_IMU_ANGLE_ROLL": 18300.644925630077,
+        "FRAME_IMU_ANGLE_PITCH": 77.07061842430195,
+        "FRAME_IMU_ANGLE_YAW": 0.0,
+        "TARGET_ANGLE_ROLL": 0.0,
+        "TARGET_ANGLE_PITCH": 2234.459209913396,
+        "TARGET_ANGLE_YAW": 18084.30990963824,
+        "CYCLE_TIME": 20572.620086257837,
+        "I2C_ERROR_COUNT": 343.94989314809555,
+        "ERROR_CODE": 0.00677593867915185,
+        "BAT_LEVEL": 0.0,
+        "RT_DATA_FLAGS": 0.0,
+        "CUR_IMU": 86.40115758524432,
+        "CUR_PROFILE": 0.30694800504639086,
+        "MOTOR_POWER_ROLL": 0.0,
+        "MOTOR_POWER_PITCH": 0.0,
+        "MOTOR_POWER_YAW": 0.26289553363370616,
+        "FRAME_CAM_ANGLE_ROLL": 1471.9470925449468,
+        "FRAME_CAM_ANGLE_PITCH": 7.134569552154544,
+        "FRAME_CAM_ANGLE_YAW": 19224.27983745667,
+        "BALANCE_ERROR_ROLL": 17685.312844303728,
+        "BALANCE_ERROR_PITCH": 254.13467176674882,
+        "BALANCE_ERROR_YAW": 0.0,
+        "CURRENT": 14333.931570351631,
+        "MAG_DATA_ROLL": 29.226923755243597,
+        "MAG_DATA_PITCH": 22.413098352894067,
+        "MAG_DATA_YAW": 0.0,
+        "IMU_TEMPERATURE": 0.0,
+        "FRAME_TEMPERATURE": 0.0,
+        "IMU_G_ERR": 0.0,
+        "IMU_H_ERR": 0.0,
+        "MOTOR_OUT_ROLL": 0.5296783346170318,
+        "MOTOR_OUT_PITCH": 74.79890863508598,
+        "MOTOR_OUT_YAW": 0.0,
+        "CALIB_MODE": 72.76104119602077,
+        "CAN_IMU_EXT_SENS_ERR": 59.39169094467195,
+        "ACTUAL_ANGLE_ROLL": 356.61206243612736,
+        "ACTUAL_ANGLE_PITCH": 0.533039402072547,
+        "ACTUAL_ANGLE_YAW": 705.6066286255085
+      },
+      "zero_counts": {
+        "ACC_DATA_ROLL": 1644,
+        "GYRO_DATA_ROLL": 3105,
+        "ACC_DATA_PITCH": 242,
+        "GYRO_DATA_PITCH": 576,
+        "ACC_DATA_YAW": 5,
+        "GYRO_DATA_YAW": 1453,
+        "SERIAL_ERR_CNT": 108900,
+        "SYSTEM_ERROR": 108900,
+        "SYSTEM_SUB_ERROR": 108900,
+        "RC_ROLL": 108900,
+        "RC_PITCH": 0,
+        "RC_YAW": 0,
+        "RC_CMD": 0,
+        "EXT_FC_ROLL": 0,
+        "EXT_FC_PITCH": 0,
+        "IMU_ANGLE_ROLL": 0,
+        "IMU_ANGLE_PITCH": 0,
+        "IMU_ANGLE_YAW": 142,
+        "FRAME_IMU_ANGLE_ROLL": 23,
+        "FRAME_IMU_ANGLE_PITCH": 700,
+        "FRAME_IMU_ANGLE_YAW": 108900,
+        "TARGET_ANGLE_ROLL": 108900,
+        "TARGET_ANGLE_PITCH": 104966,
+        "TARGET_ANGLE_YAW": 4979,
+        "CYCLE_TIME": 30,
+        "I2C_ERROR_COUNT": 0,
+        "ERROR_CODE": 0,
+        "BAT_LEVEL": 108900,
+        "RT_DATA_FLAGS": 108900,
+        "CUR_IMU": 668,
+        "CUR_PROFILE": 0,
+        "MOTOR_POWER_ROLL": 0,
+        "MOTOR_POWER_PITCH": 0,
+        "MOTOR_POWER_YAW": 8134,
+        "FRAME_CAM_ANGLE_ROLL": 2744,
+        "FRAME_CAM_ANGLE_PITCH": 8596,
+        "FRAME_CAM_ANGLE_YAW": 509,
+        "BALANCE_ERROR_ROLL": 79,
+        "BALANCE_ERROR_PITCH": 15943,
+        "BALANCE_ERROR_YAW": 108900,
+        "CURRENT": 415,
+        "MAG_DATA_ROLL": 1217,
+        "MAG_DATA_PITCH": 0,
+        "MAG_DATA_YAW": 108900,
+        "IMU_TEMPERATURE": 108900,
+        "FRAME_TEMPERATURE": 108900,
+        "IMU_G_ERR": 108900,
+        "IMU_H_ERR": 108900,
+        "MOTOR_OUT_ROLL": 0,
+        "MOTOR_OUT_PITCH": 2,
+        "MOTOR_OUT_YAW": 108900,
+        "CALIB_MODE": 478,
+        "CAN_IMU_EXT_SENS_ERR": 21314,
+        "ACTUAL_ANGLE_ROLL": 270,
+        "ACTUAL_ANGLE_PITCH": 108779,
+        "ACTUAL_ANGLE_YAW": 79
+      },
+      "zero_percentages": {
+        "ACC_DATA_ROLL": 1.509641873278237,
+        "GYRO_DATA_ROLL": 2.8512396694214877,
+        "ACC_DATA_PITCH": 0.2222222222222222,
+        "GYRO_DATA_PITCH": 0.5289256198347108,
+        "ACC_DATA_YAW": 0.004591368227731864,
+        "GYRO_DATA_YAW": 1.3342516069788797,
+        "SERIAL_ERR_CNT": 100.0,
+        "SYSTEM_ERROR": 100.0,
+        "SYSTEM_SUB_ERROR": 100.0,
+        "RC_ROLL": 100.0,
+        "RC_PITCH": 0.0,
+        "RC_YAW": 0.0,
+        "RC_CMD": 0.0,
+        "EXT_FC_ROLL": 0.0,
+        "EXT_FC_PITCH": 0.0,
+        "IMU_ANGLE_ROLL": 0.0,
+        "IMU_ANGLE_PITCH": 0.0,
+        "IMU_ANGLE_YAW": 0.13039485766758493,
+        "FRAME_IMU_ANGLE_ROLL": 0.021120293847566574,
+        "FRAME_IMU_ANGLE_PITCH": 0.642791551882461,
+        "FRAME_IMU_ANGLE_YAW": 100.0,
+        "TARGET_ANGLE_ROLL": 100.0,
+        "TARGET_ANGLE_PITCH": 96.38751147842058,
+        "TARGET_ANGLE_YAW": 4.5720844811753905,
+        "CYCLE_TIME": 0.027548209366391182,
+        "I2C_ERROR_COUNT": 0.0,
+        "ERROR_CODE": 0.0,
+        "BAT_LEVEL": 100.0,
+        "RT_DATA_FLAGS": 100.0,
+        "CUR_IMU": 0.613406795224977,
+        "CUR_PROFILE": 0.0,
+        "MOTOR_POWER_ROLL": 0.0,
+        "MOTOR_POWER_PITCH": 0.0,
+        "MOTOR_POWER_YAW": 7.469237832874197,
+        "FRAME_CAM_ANGLE_ROLL": 2.519742883379247,
+        "FRAME_CAM_ANGLE_PITCH": 7.893480257116621,
+        "FRAME_CAM_ANGLE_YAW": 0.4674012855831038,
+        "BALANCE_ERROR_ROLL": 0.07254361799816345,
+        "BALANCE_ERROR_PITCH": 14.640036730945821,
+        "BALANCE_ERROR_YAW": 100.0,
+        "CURRENT": 0.3810835629017447,
+        "MAG_DATA_ROLL": 1.1175390266299359,
+        "MAG_DATA_PITCH": 0.0,
+        "MAG_DATA_YAW": 100.0,
+        "IMU_TEMPERATURE": 100.0,
+        "FRAME_TEMPERATURE": 100.0,
+        "IMU_G_ERR": 100.0,
+        "IMU_H_ERR": 100.0,
+        "MOTOR_OUT_ROLL": 0.0,
+        "MOTOR_OUT_PITCH": 0.0018365472910927456,
+        "MOTOR_OUT_YAW": 100.0,
+        "CALIB_MODE": 0.43893480257116624,
+        "CAN_IMU_EXT_SENS_ERR": 19.572084481175388,
+        "ACTUAL_ANGLE_ROLL": 0.24793388429752067,
+        "ACTUAL_ANGLE_PITCH": 99.8888888888889,
+        "ACTUAL_ANGLE_YAW": 0.07254361799816345
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 31.493375311557124,
+      "data_quality_score": 70.0
+    },
+    "2": {
+      "message_id": 2,
+      "message_name": "TRACKER_OFFSET_ANGLES",
+      "total_count": 22273,
+      "field_count": 2,
+      "nan_counts": {
+        "tracker_offset_x": 0,
+        "tracker_offset_y": 0
+      },
+      "nan_percentages": {
+        "tracker_offset_x": 0.0,
+        "tracker_offset_y": 0.0
+      },
+      "value_ranges": {
+        "tracker_offset_x": [
+          -24.17741584777832,
+          26.274436950683594
+        ],
+        "tracker_offset_y": [
+          -11.746519088745117,
+          12.590019226074219
+        ]
+      },
+      "mean_values": {
+        "tracker_offset_x": 0.5845313297912224,
+        "tracker_offset_y": 0.07795888776207066
+      },
+      "std_values": {
+        "tracker_offset_x": 3.967730606870574,
+        "tracker_offset_y": 0.9832125188490782
+      },
+      "zero_counts": {
+        "tracker_offset_x": 1988,
+        "tracker_offset_y": 1797
+      },
+      "zero_percentages": {
+        "tracker_offset_x": 8.925604992591927,
+        "tracker_offset_y": 8.068064472679927
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 8.496834732635927,
+      "data_quality_score": 70.0
+    },
+    "3": {
+      "message_id": 3,
+      "message_name": "CLICK",
+      "total_count": 1260,
+      "field_count": 2,
+      "nan_counts": {
+        "click_pitch_angle": 0,
+        "click_yaw_angle": 0
+      },
+      "nan_percentages": {
+        "click_pitch_angle": 0.0,
+        "click_yaw_angle": 0.0
+      },
+      "value_ranges": {
+        "click_pitch_angle": [
+          157.0,
+          983.0
+        ],
+        "click_yaw_angle": [
+          176.0,
+          1812.0
+        ]
+      },
+      "mean_values": {
+        "click_pitch_angle": 536.2746031746032,
+        "click_yaw_angle": 1341.0007936507936
+      },
+      "std_values": {
+        "click_pitch_angle": 139.23428689080194,
+        "click_yaw_angle": 441.4758760854033
+      },
+      "zero_counts": {
+        "click_pitch_angle": 0,
+        "click_yaw_angle": 0
+      },
+      "zero_percentages": {
+        "click_pitch_angle": 0.0,
+        "click_yaw_angle": 0.0
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 0.0,
+      "data_quality_score": 100.0
+    },
+    "4": {
+      "message_id": 4,
+      "message_name": "GIMBAL_CONTROL",
+      "total_count": 24826,
+      "field_count": 4,
+      "nan_counts": {
+        "yaw_control_angle": 0,
+        "pitch_control_angle": 0,
+        "yaw_control_speed": 0,
+        "pitch_control_speed": 0
+      },
+      "nan_percentages": {
+        "yaw_control_angle": 0.0,
+        "pitch_control_angle": 0.0,
+        "yaw_control_speed": 0.0,
+        "pitch_control_speed": 0.0
+      },
+      "value_ranges": {
+        "yaw_control_angle": [
+          -261.88165283203125,
+          719.681396484375
+        ],
+        "pitch_control_angle": [
+          -36.10284423828125,
+          76.66374206542969
+        ],
+        "yaw_control_speed": [
+          -2015.0,
+          3206.0
+        ],
+        "pitch_control_speed": [
+          -938.0,
+          1000.0
+        ]
+      },
+      "mean_values": {
+        "yaw_control_angle": 190.75555979467396,
+        "pitch_control_angle": 18.34159073540504,
+        "yaw_control_speed": -5.014098122935632,
+        "pitch_control_speed": 52.31112543301378
+      },
+      "std_values": {
+        "yaw_control_angle": 236.9979568793883,
+        "pitch_control_angle": 12.363468658035236,
+        "yaw_control_speed": 222.61627578941918,
+        "pitch_control_speed": 122.29407360027905
+      },
+      "zero_counts": {
+        "yaw_control_angle": 2551,
+        "pitch_control_angle": 2551,
+        "yaw_control_speed": 5674,
+        "pitch_control_speed": 5650
+      },
+      "zero_percentages": {
+        "yaw_control_angle": 10.275517602513494,
+        "pitch_control_angle": 10.275517602513494,
+        "yaw_control_speed": 22.855071296221702,
+        "pitch_control_speed": 22.758398453234513
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 16.541126238620798,
+      "data_quality_score": 70.0
+    },
+    "5": {
+      "message_id": 5,
+      "message_name": "KLIN_FORSING_SUM",
+      "total_count": 4881,
+      "field_count": 4,
+      "nan_counts": {
+        "stretcher_output": 0,
+        "integral_output": 0,
+        "integral_k": 0,
+        "sum_output": 0
+      },
+      "nan_percentages": {
+        "stretcher_output": 0.0,
+        "integral_output": 0.0,
+        "integral_k": 0.0,
+        "sum_output": 0.0
+      },
+      "value_ranges": {
+        "stretcher_output": [
+          -35.0,
+          35.0
+        ],
+        "integral_output": [
+          -35.0,
+          35.0
+        ],
+        "integral_k": [
+          0.0,
+          3.2799999713897705
+        ],
+        "sum_output": [
+          -35.0,
+          35.0
+        ]
+      },
+      "mean_values": {
+        "stretcher_output": 0.29565895436515643,
+        "integral_output": 0.43076458647676286,
+        "integral_k": 1.0654431503018813,
+        "sum_output": 0.3613129168266785
+      },
+      "std_values": {
+        "stretcher_output": 15.334875305230572,
+        "integral_output": 18.49964516796725,
+        "integral_k": 0.7959523857464211,
+        "sum_output": 18.499949084300866
+      },
+      "zero_counts": {
+        "stretcher_output": 6,
+        "integral_output": 446,
+        "integral_k": 480,
+        "sum_output": 6
+      },
+      "zero_percentages": {
+        "stretcher_output": 0.1229256299938537,
+        "integral_output": 9.137471829543127,
+        "integral_k": 9.834050399508296,
+        "sum_output": 0.1229256299938537
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 4.804343372259782,
+      "data_quality_score": 70.0
+    },
+    "6": {
+      "message_id": 6,
+      "message_name": "KLIN_FORSING_PROP",
+      "total_count": 4881,
+      "field_count": 2,
+      "nan_counts": {
+        "prop_k": 0,
+        "prop_output": 0
+      },
+      "nan_percentages": {
+        "prop_k": 0.0,
+        "prop_output": 0.0
+      },
+      "value_ranges": {
+        "prop_k": [
+          0.15993140637874603,
+          0.2799053490161896
+        ],
+        "prop_output": [
+          -7.0,
+          7.0
+        ]
+      },
+      "mean_values": {
+        "prop_k": 0.2512480623682755,
+        "prop_output": 0.4243101020690433
+      },
+      "std_values": {
+        "prop_k": 0.026048426330389583,
+        "prop_output": 4.618357398551687
+      },
+      "zero_counts": {
+        "prop_k": 0,
+        "prop_output": 6
+      },
+      "zero_percentages": {
+        "prop_k": 0.0,
+        "prop_output": 0.1229256299938537
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 0.06146281499692685,
+      "data_quality_score": 99.07805777504609
+    },
+    "7": {
+      "message_id": 7,
+      "message_name": "KLIN_FORSING_DIFF",
+      "total_count": 4881,
+      "field_count": 2,
+      "nan_counts": {
+        "diff_k": 0,
+        "diff_output": 0
+      },
+      "nan_percentages": {
+        "diff_k": 0.0,
+        "diff_output": 0.0
+      },
+      "value_ranges": {
+        "diff_k": [
+          0.019991425797343254,
+          0.0349881686270237
+        ],
+        "diff_output": [
+          -0.16830439865589142,
+          0.23674917221069336
+        ]
+      },
+      "mean_values": {
+        "diff_k": 0.03140600779603444,
+        "diff_output": 0.023252585401894278
+      },
+      "std_values": {
+        "diff_k": 0.003256053291298698,
+        "diff_output": 0.04188341564744715
+      },
+      "zero_counts": {
+        "diff_k": 0,
+        "diff_output": 6
+      },
+      "zero_percentages": {
+        "diff_k": 0.0,
+        "diff_output": 0.1229256299938537
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 0.06146281499692685,
+      "data_quality_score": 99.07805777504609
+    },
+    "8": {
+      "message_id": 8,
+      "message_name": "KLIN_ROLL_OUTPUT",
+      "total_count": 4881,
+      "field_count": 2,
+      "nan_counts": {
+        "roll_pid_angle": 0,
+        "roll_output_angle": 0
+      },
+      "nan_percentages": {
+        "roll_pid_angle": 0.0,
+        "roll_output_angle": 0.0
+      },
+      "value_ranges": {
+        "roll_pid_angle": [
+          -32.52457809448242,
+          35.16563415527344
+        ],
+        "roll_output_angle": [
+          -72.4914321899414,
+          74.47252655029297
+        ]
+      },
+      "mean_values": {
+        "roll_pid_angle": 1.413900184334404,
+        "roll_output_angle": 2.2227757903201795
+      },
+      "std_values": {
+        "roll_pid_angle": 11.817090865668625,
+        "roll_output_angle": 32.63333168775949
+      },
+      "zero_counts": {
+        "roll_pid_angle": 6,
+        "roll_output_angle": 6
+      },
+      "zero_percentages": {
+        "roll_pid_angle": 0.1229256299938537,
+        "roll_output_angle": 0.1229256299938537
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 0.1229256299938537,
+      "data_quality_score": 98.1561155500922
+    },
+    "9": {
+      "message_id": 9,
+      "message_name": "KLIN_PITCH_OUTPUT",
+      "total_count": 875,
+      "field_count": 2,
+      "nan_counts": {
+        "target_angle": 0,
+        "pitch_output_angle": 0
+      },
+      "nan_percentages": {
+        "target_angle": 0.0,
+        "pitch_output_angle": 0.0
+      },
+      "value_ranges": {
+        "target_angle": [
+          -8.047411918640137,
+          -0.6493667960166931
+        ],
+        "pitch_output_angle": [
+          -41.46268844604492,
+          -1.8922499418258667
+        ]
+      },
+      "mean_values": {
+        "target_angle": -1.5935174920218331,
+        "pitch_output_angle": -16.835202247074672
+      },
+      "std_values": {
+        "target_angle": 1.2141542612058474,
+        "pitch_output_angle": 8.3734642309222
+      },
+      "zero_counts": {
+        "target_angle": 0,
+        "pitch_output_angle": 0
+      },
+      "zero_percentages": {
+        "target_angle": 0.0,
+        "pitch_output_angle": 0.0
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 0.0,
+      "data_quality_score": 100.0
+    },
+    "10": {
+      "message_id": 10,
+      "message_name": "KLIN_YAW_OUTPUT",
+      "total_count": 727,
+      "field_count": 1,
+      "nan_counts": {
+        "yaw_output_angle": 0
+      },
+      "nan_percentages": {
+        "yaw_output_angle": 0.0
+      },
+      "value_ranges": {
+        "yaw_output_angle": [
+          -20.88104248046875,
+          27.838573455810547
+        ]
+      },
+      "mean_values": {
+        "yaw_output_angle": 0.5755459251243523
+      },
+      "std_values": {
+        "yaw_output_angle": 9.99287485602343
+      },
+      "zero_counts": {
+        "yaw_output_angle": 3
+      },
+      "zero_percentages": {
+        "yaw_output_angle": 0.41265474552957354
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 0.41265474552957354,
+      "data_quality_score": 93.8101788170564
+    },
+    "11": {
+      "message_id": 11,
+      "message_name": "KLIN_PWM_OUTPUT",
+      "total_count": 4881,
+      "field_count": 4,
+      "nan_counts": {
+        "roll_pwm": 0,
+        "pitch_pwm": 0,
+        "gas_pwm": 0,
+        "yaw_pwm": 0
+      },
+      "nan_percentages": {
+        "roll_pwm": 0.0,
+        "pitch_pwm": 0.0,
+        "gas_pwm": 0.0,
+        "yaw_pwm": 0.0
+      },
+      "value_ranges": {
+        "roll_pwm": [
+          1000.0,
+          2000.0
+        ],
+        "pitch_pwm": [
+          1203.0,
+          1496.0
+        ],
+        "gas_pwm": [
+          1000.0,
+          1000.0
+        ],
+        "yaw_pwm": [
+          0.0,
+          1897.0
+        ]
+      },
+      "mean_values": {
+        "roll_pwm": 1527.7437000614627,
+        "pitch_pwm": 1379.99856586765,
+        "gas_pwm": 1000.0,
+        "yaw_pwm": 224.5658676500717
+      },
+      "std_values": {
+        "roll_pwm": 343.5161581283203,
+        "pitch_pwm": 60.09302043083056,
+        "gas_pwm": 0.0,
+        "yaw_pwm": 539.6682327592556
+      },
+      "zero_counts": {
+        "roll_pwm": 0,
+        "pitch_pwm": 0,
+        "gas_pwm": 0,
+        "yaw_pwm": 4154
+      },
+      "zero_percentages": {
+        "roll_pwm": 0.0,
+        "pitch_pwm": 0.0,
+        "gas_pwm": 0.0,
+        "yaw_pwm": 85.10551116574473
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 21.276377791436182,
+      "data_quality_score": 70.0
+    },
+    "12": {
+      "message_id": 12,
+      "message_name": "UAV_ATTITUDE",
+      "total_count": 32991,
+      "field_count": 6,
+      "nan_counts": {
+        "uav_roll": 0,
+        "uav_pitch": 0,
+        "uav_yaw": 0,
+        "uav_roll_speed": 0,
+        "uav_pitch_speed": 0,
+        "uav_yaw_speed": 0
+      },
+      "nan_percentages": {
+        "uav_roll": 0.0,
+        "uav_pitch": 0.0,
+        "uav_yaw": 0.0,
+        "uav_roll_speed": 0.0,
+        "uav_pitch_speed": 0.0,
+        "uav_yaw_speed": 0.0
+      },
+      "value_ranges": {
+        "uav_roll": [
+          -36.62812042236328,
+          39.91584777832031
+        ],
+        "uav_pitch": [
+          -74.99524688720703,
+          55.93649673461914
+        ],
+        "uav_yaw": [
+          -179.9958953857422,
+          179.99383544921875
+        ],
+        "uav_roll_speed": [
+          -3.0830981731414795,
+          1.438884973526001
+        ],
+        "uav_pitch_speed": [
+          -2.827782392501831,
+          4.303404331207275
+        ],
+        "uav_yaw_speed": [
+          -2.9338254928588867,
+          0.6987441182136536
+        ]
+      },
+      "mean_values": {
+        "uav_roll": 7.475527841318804,
+        "uav_pitch": -0.8072419463830657,
+        "uav_yaw": 24.00379008598345,
+        "uav_roll_speed": -0.003887619965505138,
+        "uav_pitch_speed": 0.020440515865038287,
+        "uav_yaw_speed": 0.012570406394042206
+      },
+      "std_values": {
+        "uav_roll": 14.025966601281347,
+        "uav_pitch": 8.16255745521153,
+        "uav_yaw": 95.01668959569928,
+        "uav_roll_speed": 0.18008521041720782,
+        "uav_pitch_speed": 0.11935243899565091,
+        "uav_yaw_speed": 0.16015953307535252
+      },
+      "zero_counts": {
+        "uav_roll": 0,
+        "uav_pitch": 0,
+        "uav_yaw": 0,
+        "uav_roll_speed": 0,
+        "uav_pitch_speed": 0,
+        "uav_yaw_speed": 0
+      },
+      "zero_percentages": {
+        "uav_roll": 0.0,
+        "uav_pitch": 0.0,
+        "uav_yaw": 0.0,
+        "uav_roll_speed": 0.0,
+        "uav_pitch_speed": 0.0,
+        "uav_yaw_speed": 0.0
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 0.0,
+      "data_quality_score": 100.0
+    },
+    "13": {
+      "message_id": 13,
+      "message_name": "UAV_VFR",
+      "total_count": 16495,
+      "field_count": 2,
+      "nan_counts": {
+        "uav_airspeed": 0,
+        "uav_alt": 0
+      },
+      "nan_percentages": {
+        "uav_airspeed": 0.0,
+        "uav_alt": 0.0
+      },
+      "value_ranges": {
+        "uav_airspeed": [
+          0.15620340406894684,
+          60.22642135620117
+        ],
+        "uav_alt": [
+          81.08000183105469,
+          1005.4299926757812
+        ]
+      },
+      "mean_values": {
+        "uav_airspeed": 31.38893005331291,
+        "uav_alt": 798.0973330402635
+      },
+      "std_values": {
+        "uav_airspeed": 8.997729319257141,
+        "uav_alt": 286.10766257555116
+      },
+      "zero_counts": {
+        "uav_airspeed": 0,
+        "uav_alt": 0
+      },
+      "zero_percentages": {
+        "uav_airspeed": 0.0,
+        "uav_alt": 0.0
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 0.0,
+      "data_quality_score": 100.0
+    },
+    "14": {
+      "message_id": 14,
+      "message_name": "KLIN_DISTANCE",
+      "total_count": 17131,
+      "field_count": 1,
+      "nan_counts": {
+        "ground_distance_target": 0
+      },
+      "nan_percentages": {
+        "ground_distance_target": 0.0
+      },
+      "value_ranges": {
+        "ground_distance_target": [
+          133.20091247558594,
+          36101.48828125
+        ]
+      },
+      "mean_values": {
+        "ground_distance_target": 2682.3500366308917
+      },
+      "std_values": {
+        "ground_distance_target": 4117.005942816514
+      },
+      "zero_counts": {
+        "ground_distance_target": 0
+      },
+      "zero_percentages": {
+        "ground_distance_target": 0.0
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 0.0,
+      "data_quality_score": 100.0
+    },
+    "15": {
+      "message_id": 15,
+      "message_name": "KLIN_DELTA_ANGLES",
+      "total_count": 108900,
+      "field_count": 2,
+      "nan_counts": {
+        "target_angle_yaw": 0,
+        "target_angle_pitch": 0
+      },
+      "nan_percentages": {
+        "target_angle_yaw": 0.0,
+        "target_angle_pitch": 0.0
+      },
+      "value_ranges": {
+        "target_angle_yaw": [
+          -128.2482452392578,
+          79.77627563476562
+        ],
+        "target_angle_pitch": [
+          -90.0,
+          36.67234420776367
+        ]
+      },
+      "mean_values": {
+        "target_angle_yaw": -8.863024923031237,
+        "target_angle_pitch": -22.234153867954994
+      },
+      "std_values": {
+        "target_angle_yaw": 22.957161234340354,
+        "target_angle_pitch": 12.132054770458568
+      },
+      "zero_counts": {
+        "target_angle_yaw": 0,
+        "target_angle_pitch": 0
+      },
+      "zero_percentages": {
+        "target_angle_yaw": 0.0,
+        "target_angle_pitch": 0.0
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 0.0,
+      "data_quality_score": 100.0
+    },
+    "16": {
+      "message_id": 16,
+      "message_name": "KLIN_ATTACK_STATE",
+      "total_count": 64,
+      "field_count": 1,
+      "nan_counts": {
+        "attack_state": 0
+      },
+      "nan_percentages": {
+        "attack_state": 0.0
+      },
+      "value_ranges": {
+        "attack_state": [
+          0.0,
+          1.0
+        ]
+      },
+      "mean_values": {
+        "attack_state": 0.09375
+      },
+      "std_values": {
+        "attack_state": 0.29378482569650155
+      },
+      "zero_counts": {
+        "attack_state": 58
+      },
+      "zero_percentages": {
+        "attack_state": 90.625
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 90.625,
+      "data_quality_score": 70.0
+    },
+    "17": {
+      "message_id": 17,
+      "message_name": "TRACKER_STATE",
+      "total_count": 2948,
+      "field_count": 1,
+      "nan_counts": {
+        "tracker_state": 0
+      },
+      "nan_percentages": {
+        "tracker_state": 0.0
+      },
+      "value_ranges": {
+        "tracker_state": [
+          0.0,
+          1.0
+        ]
+      },
+      "mean_values": {
+        "tracker_state": 0.1451831750339213
+      },
+      "std_values": {
+        "tracker_state": 0.35234519018376487
+      },
+      "zero_counts": {
+        "tracker_state": 2520
+      },
+      "zero_percentages": {
+        "tracker_state": 85.48168249660787
+      },
+      "overall_nan_percentage": 0.0,
+      "overall_zero_percentage": 85.48168249660787,
+      "data_quality_score": 70.0
+    }
+  },
+  "summary": {
+    "total_messages_analyzed": 361795,
+    "messages_with_data": 17,
+    "messages_without_data": 0,
+    "overall_data_quality_score": 87.06602411277886,
+    "worst_quality_messages": [
+      {
+        "message_id": 1,
+        "message_name": "REALTIME_DATA_4",
+        "quality_score": 70.0,
+        "nan_percentage": 0.0,
+        "zero_percentage": 31.493375311557124
+      },
+      {
+        "message_id": 2,
+        "message_name": "TRACKER_OFFSET_ANGLES",
+        "quality_score": 70.0,
+        "nan_percentage": 0.0,
+        "zero_percentage": 8.496834732635927
+      },
+      {
+        "message_id": 4,
+        "message_name": "GIMBAL_CONTROL",
+        "quality_score": 70.0,
+        "nan_percentage": 0.0,
+        "zero_percentage": 16.541126238620798
+      }
+    ],
+    "best_quality_messages": [
+      {
+        "message_id": 15,
+        "message_name": "KLIN_DELTA_ANGLES",
+        "quality_score": 100.0,
+        "nan_percentage": 0.0,
+        "zero_percentage": 0.0
+      },
+      {
+        "message_id": 14,
+        "message_name": "KLIN_DISTANCE",
+        "quality_score": 100.0,
+        "nan_percentage": 0.0,
+        "zero_percentage": 0.0
+      },
+      {
+        "message_id": 13,
+        "message_name": "UAV_VFR",
+        "quality_score": 100.0,
+        "nan_percentage": 0.0,
+        "zero_percentage": 0.0
+      }
+    ]
+  }
+}

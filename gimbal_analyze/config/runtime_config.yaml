@@ -1,0 +1,10 @@
+version: '1.0'
+analysis:
+  mode: adaptive
+  description: 'Канонический режим анализа: standard или adaptive'
+gui:
+  analysis_mode_lock: true
+  show_analysis_mode_selector: true
+metadata:
+  author: RuntimeConfig
+  description: Runtime-настройки приложения

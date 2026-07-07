@@ -1,0 +1,281 @@
+{
+  "source": "/home/stan/Work/Robo/Analysis/klinloganalysis/test_logs/full_test_logset/gimbal_bak_2.bin",
+  "episodes": 6,
+  "analysis_mode": "per_episode",
+  "overall_score": 0.5920296672870748,
+  "attack_readiness": false,
+  "suitability": {
+    "average_suitability": 0.71,
+    "suitability_label": "warning",
+    "critical_missing_fields": [
+      "att_state",
+      "trs_state"
+    ],
+    "analysis_recommendation": "restricted"
+  },
+  "summary": {
+    "total_levels": 6,
+    "available_levels": 6,
+    "partially_available_levels": 0,
+    "unavailable_levels": 0,
+    "average_coverage": 0.778,
+    "average_quality": 0.965,
+    "average_suitability": 0.71,
+    "suitability_label": "warning",
+    "analysis_recommendation": "restricted",
+    "critical_missing_fields": [
+      "att_state",
+      "trs_state"
+    ],
+    "critical_available_fields": [
+      "timestamp"
+    ],
+    "total_required_fields": 33,
+    "total_available_fields": 26,
+    "field_coverage_percent": 78.8,
+    "detection_details": {
+      "L1": {
+        "available": true,
+        "coverage": 1.0,
+        "quality": 1.0,
+        "can_analyze": true,
+        "suitability_score": 0.8,
+        "suitability_label": "warning",
+        "analysis_recommendation": "warning",
+        "available_fields": [
+          "imu_angle_roll",
+          "imu_angle_pitch",
+          "imu_angle_yaw",
+          "sbgc_actual_roll",
+          "sbgc_actual_pitch",
+          "sbgc_actual_yaw"
+        ],
+        "missing_fields": [],
+        "critical_available": [
+          "timestamp"
+        ],
+        "critical_missing": [
+          "att_state",
+          "trs_state"
+        ],
+        "optional_available": [
+          "timestamp"
+        ],
+        "optional_missing": [
+          "flight_mode",
+          "battery_voltage"
+        ],
+        "total_required": 6,
+        "total_optional": 3,
+        "field_quality": {
+          "imu_angle_roll": 1.0,
+          "imu_angle_pitch": 1.0,
+          "imu_angle_yaw": 1.0,
+          "sbgc_actual_roll": 1.0,
+          "sbgc_actual_pitch": 1.0,
+          "sbgc_actual_yaw": 1.0
+        }
+      },
+      "L2": {
+        "available": true,
+        "coverage": 0.667,
+        "quality": 1.0,
+        "can_analyze": true,
+        "suitability_score": 0.683,
+        "suitability_label": "warning",
+        "analysis_recommendation": "warning",
+        "available_fields": [
+          "target_angle_roll",
+          "sbgc_actual_roll",
+          "sbgc_actual_pitch",
+          "sbgc_actual_yaw"
+        ],
+        "missing_fields": [
+          "target_angle_pitch",
+          "target_angle_yaw"
+        ],
+        "critical_available": [
+          "timestamp"
+        ],
+        "critical_missing": [
+          "att_state",
+          "trs_state"
+        ],
+        "optional_available": [
+          "timestamp"
+        ],
+        "optional_missing": [
+          "flight_mode",
+          "airspeed"
+        ],
+        "total_required": 6,
+        "total_optional": 3,
+        "field_quality": {
+          "target_angle_roll": 1.0,
+          "sbgc_actual_roll": 1.0,
+          "sbgc_actual_pitch": 1.0,
+          "sbgc_actual_yaw": 1.0
+        }
+      },
+      "L3": {
+        "available": true,
+        "coverage": 1.0,
+        "quality": 1.0,
+        "can_analyze": true,
+        "suitability_score": 0.8,
+        "suitability_label": "warning",
+        "analysis_recommendation": "warning",
+        "available_fields": [
+          "gyro_roll",
+          "gyro_pitch",
+          "gyro_yaw",
+          "acc_roll",
+          "acc_pitch",
+          "acc_yaw"
+        ],
+        "missing_fields": [],
+        "critical_available": [
+          "timestamp"
+        ],
+        "critical_missing": [
+          "att_state",
+          "trs_state"
+        ],
+        "optional_available": [
+          "timestamp"
+        ],
+        "optional_missing": [
+          "temperature",
+          "humidity"
+        ],
+        "total_required": 6,
+        "total_optional": 3,
+        "field_quality": {
+          "gyro_roll": 1.0,
+          "gyro_pitch": 1.0,
+          "gyro_yaw": 1.0,
+          "acc_roll": 1.0,
+          "acc_pitch": 1.0,
+          "acc_yaw": 1.0
+        }
+      },
+      "L4": {
+        "available": true,
+        "coverage": 0.5,
+        "quality": 1.0,
+        "can_analyze": true,
+        "suitability_score": 0.625,
+        "suitability_label": "warning",
+        "analysis_recommendation": "warning",
+        "available_fields": [
+          "pwm_roll",
+          "pwm_pitch",
+          "pwm_yaw"
+        ],
+        "missing_fields": [
+          "forcing_sum",
+          "forcing_prop",
+          "forcing_diff"
+        ],
+        "critical_available": [
+          "timestamp"
+        ],
+        "critical_missing": [
+          "att_state",
+          "trs_state"
+        ],
+        "optional_available": [
+          "timestamp"
+        ],
+        "optional_missing": [
+          "camera_fps",
+          "exposure_time"
+        ],
+        "total_required": 6,
+        "total_optional": 3,
+        "field_quality": {
+          "pwm_roll": 1.0,
+          "pwm_pitch": 1.0,
+          "pwm_yaw": 1.0
+        }
+      },
+      "L5": {
+        "available": true,
+        "coverage": 0.5,
+        "quality": 1.0,
+        "can_analyze": true,
+        "suitability_score": 0.625,
+        "suitability_label": "warning",
+        "analysis_recommendation": "warning",
+        "available_fields": [
+          "uav_airspeed",
+          "uav_alt"
+        ],
+        "missing_fields": [
+          "att_state",
+          "trs_state"
+        ],
+        "critical_available": [
+          "timestamp"
+        ],
+        "critical_missing": [
+          "att_state",
+          "trs_state"
+        ],
+        "optional_available": [
+          "timestamp"
+        ],
+        "optional_missing": [
+          "altitude",
+          "wind_speed"
+        ],
+        "total_required": 4,
+        "total_optional": 3,
+        "field_quality": {
+          "uav_airspeed": 1.0,
+          "uav_alt": 1.0
+        }
+      },
+      "L6": {
+        "available": true,
+        "coverage": 1.0,
+        "quality": 0.792,
+        "can_analyze": true,
+        "suitability_score": 0.727,
+        "suitability_label": "warning",
+        "analysis_recommendation": "warning",
+        "available_fields": [
+          "uav_roll",
+          "uav_pitch",
+          "uav_yaw",
+          "uav_airspeed",
+          "uav_alt"
+        ],
+        "missing_fields": [],
+        "critical_available": [
+          "timestamp"
+        ],
+        "critical_missing": [
+          "att_state",
+          "trs_state"
+        ],
+        "optional_available": [
+          "timestamp"
+        ],
+        "optional_missing": [
+          "gps_lat",
+          "gps_lon"
+        ],
+        "total_required": 5,
+        "total_optional": 3,
+        "field_quality": {
+          "uav_roll": 0.658,
+          "uav_pitch": 0.539,
+          "uav_yaw": 0.763,
+          "uav_airspeed": 1.0,
+          "uav_alt": 1.0
+        }
+      }
+    }
+  }
+}

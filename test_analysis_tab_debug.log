@@ -1,0 +1,5 @@
+2026-07-06 16:22:52,393 - gimbal_analyze.gui.analysis_tab - INFO - AnalysisTab initialized (test mode=0)
+2026-07-06 16:22:52,398 - gimbal_analyze.gui.analysis_tab - INFO - 🔄 Начинаю обновление таблицы файлов
+2026-07-06 16:22:52,398 - gimbal_analyze.gui.analysis_tab - DEBUG - Текущее число загруженных файлов: 1
+2026-07-06 16:22:52,398 - gimbal_analyze.gui.analysis_tab - DEBUG - Список файлов: ['test_logs/full_test_logset/gimbal_bak_2.bin']
+2026-07-06 16:22:52,398 - gimbal_analyze.gui.analysis_tab - INFO - 📋 Отображаю таблицу с 1 файлами

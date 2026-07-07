@@ -1,0 +1,1837 @@
+version: '3.0'
+metadata:
+  created: '2026-04-03T08:48:00Z'
+  author: 'STAN'
+  notes: 'Обновлено для KlinLogFieldMapper_v2 с расширенным маппингом полей'
+  description: Конфигурация метрик для анализа данных KlinLog с правильным маппингом и масштабированием
+
+metrics:
+  # Уровень L1: IMU углы (стабильность подвеса)
+  l1_imu_stability_roll:
+    level: 1
+    description: Стабильность угла IMU по крену (circular-aware std)
+    calculation: circular_std(imu_angle_roll * 0.02197265625)
+    required_fields:
+    - imu_angle_roll
+    units: градусы
+    provenance_type: native
+    source_fields:
+    - imu_angle_roll
+    thresholds:
+      good: 0.5
+      warning: 1.0
+      critical: 2.0
+    enabled: true
+    score_metric: false
+  l1_imu_stability_yaw:
+    level: 1
+    description: Стабильность угла IMU по рысканью (circular-aware std с unwrap)
+    calculation: circular_std(imu_angle_yaw * 0.02197265625)
+    required_fields:
+    - imu_angle_yaw
+    units: градусы
+    provenance_type: native
+    source_fields:
+    - imu_angle_yaw
+    thresholds:
+      good: 0.5
+      warning: 1.0
+      critical: 2.0
+    enabled: true
+
+  l1_error_yaw_raw:
+    level: 1
+    description: Сырая ошибка наведения по рысканью, вычисленная из tracker_offset_x и FOV (derived)
+    calculation: abs(tracker_offset_x) * fov_h / 2
+    required_fields:
+    - tracker_offset_x
+    - fov_h
+    units: градусы
+    provenance_type: derived
+    source_fields:
+    - tracker_offset_x
+    - fov_h
+    thresholds:
+      good: 1.0
+      warning: 2.0
+      critical: 4.0
+    enabled: true
+
+  l1_error_pitch_raw:
+    level: 1
+    description: Сырая ошибка наведения по тангажу, вычисленная из tracker_offset_y и FOV (derived)
+    calculation: abs(tracker_offset_y) * fov_v / 2
+    required_fields:
+    - tracker_offset_y
+    - fov_v
+    units: градусы
+    provenance_type: derived
+    source_fields:
+    - tracker_offset_y
+    - fov_v
+    thresholds:
+      good: 1.0
+      warning: 2.0
+      critical: 4.0
+    enabled: true
+
+  l1_loss_rate:
+    level: 1
+    description: Доля потери цели, нормализованная по latch-like tracker_state (derived)
+    calculation: mean(1 - tracker_state) * 100
+    required_fields:
+    - tracker_state
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - tracker_state
+    thresholds:
+      good: 5
+      warning: 15
+      critical: 30
+    enabled: true
+
+  l1_stability_index:
+    level: 1
+    description: Индекс стабильности по raw error (1 - std / (mean(abs(raw)) + 1); derived)
+    calculation: 1 - (std(error_yaw_raw) / (mean(abs(error_yaw_raw)) + 1))
+    required_fields:
+    - error_yaw_raw
+    units: безразмерный
+    provenance_type: derived
+    source_fields:
+    - error_yaw_raw
+    thresholds:
+      good: 0.7
+      warning: 0.5
+      critical: 0.3
+    enabled: true
+
+  l1_tracking_error_yaw_mean:
+    level: 1
+    description: Средняя ошибка наведения по рысканью, вычисленная из tracker_offset_x и FOV
+    calculation: mean(abs(tracker_offset_x) * fov_h / 2)
+    required_fields:
+    - tracker_offset_x
+    units: градусы
+    provenance_type: derived
+    source_fields:
+    - tracker_offset_x
+    - fov_h
+    thresholds:
+      good: 2.0
+      warning: 4.0
+      critical: 8.0
+    enabled: true
+
+  l1_tracking_error_yaw_std:
+    level: 1
+    description: СКО ошибки наведения по рысканью, вычисленной из tracker_offset_x и FOV
+    calculation: std(abs(tracker_offset_x) * fov_h / 2)
+    required_fields:
+    - tracker_offset_x
+    units: градусы
+    provenance_type: derived
+    source_fields:
+    - tracker_offset_x
+    - fov_h
+    thresholds:
+      good: 2.0
+      warning: 4.0
+      critical: 8.0
+    enabled: true
+
+  l1_tracking_error_pitch_mean:
+    level: 1
+    description: Средняя ошибка наведения по тангажу, вычисленная из tracker_offset_y и FOV
+    calculation: mean(abs(tracker_offset_y) * fov_v / 2)
+    required_fields:
+    - tracker_offset_y
+    units: градусы
+    provenance_type: derived
+    source_fields:
+    - tracker_offset_y
+    - fov_v
+    thresholds:
+      good: 2.0
+      warning: 4.0
+      critical: 8.0
+    enabled: true
+
+  l1_tracking_error_pitch_std:
+    level: 1
+    description: СКО ошибки наведения по тангажу, вычисленной из tracker_offset_y и FOV
+    calculation: std(abs(tracker_offset_y) * fov_v / 2)
+    required_fields:
+    - tracker_offset_y
+    units: градусы
+    provenance_type: derived
+    source_fields:
+    - tracker_offset_y
+    - fov_v
+    thresholds:
+      good: 2.0
+      warning: 4.0
+      critical: 8.0
+    enabled: true
+
+  l1_tracking_error_combined_mean:
+    level: 1
+    description: Полная ошибка наведения по рысканью и тангажу
+    calculation: mean(sqrt((tracker_offset_x * fov_h / 2)^2 + (tracker_offset_y * fov_v / 2)^2))
+    required_fields:
+    - tracker_offset_x
+    - tracker_offset_y
+    units: градусы
+    provenance_type: derived
+    source_fields:
+    - tracker_offset_x
+    - tracker_offset_y
+    - fov_h
+    - fov_v
+    thresholds:
+      good: 2.5
+      warning: 4.0
+      critical: 6.0
+    enabled: true
+
+  l1_tracking_error_combined_std:
+    level: 1
+    description: СКО полной ошибки наведения по рысканью и тангажу
+    calculation: std(sqrt((tracker_offset_x * fov_h / 2)^2 + (tracker_offset_y * fov_v / 2)^2))
+    required_fields:
+    - tracker_offset_x
+    - tracker_offset_y
+    units: градусы
+    provenance_type: derived
+    source_fields:
+    - tracker_offset_x
+    - tracker_offset_y
+    - fov_h
+    - fov_v
+    thresholds:
+      good: 2.0
+      warning: 4.0
+      critical: 6.0
+    enabled: true
+
+  l1_tracking_stability_index:
+    level: 1
+    description: Индекс стабильности трекинга по полной ошибке
+    calculation: 1 - (std(sqrt((tracker_offset_x * fov_h / 2)^2 + (tracker_offset_y * fov_v / 2)^2)) / (mean(abs(sqrt((tracker_offset_x * fov_h / 2)^2 + (tracker_offset_y * fov_v / 2)^2))) + 1))
+    required_fields:
+    - tracker_offset_x
+    - tracker_offset_y
+    units: безразмерный
+    provenance_type: derived
+    source_fields:
+    - tracker_offset_x
+    - tracker_offset_y
+    - fov_h
+    - fov_v
+    thresholds:
+      good: 0.7
+      warning: 0.5
+      critical: 0.3
+    enabled: true
+
+  l1_tracking_loss_rate:
+    level: 1
+    description: Частота потерь цели по tracker_state
+    calculation: mean(1 - tracker_state) * 100
+    required_fields:
+    - tracker_state
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - tracker_state
+    thresholds:
+      good: 5.0
+      warning: 15.0
+      critical: 30.0
+    enabled: true
+
+  # Уровень L2: Точность наведения (угловые ошибки)
+  l2_tracking_error_pitch:
+    level: 2
+    description: Ошибка трекинга по тангажу (RMSE, включает circular-aware обработку)
+    calculation: sqrt(mean(target_angle_pitch^2))
+    required_fields:
+    - target_angle_pitch
+    units: градусы
+    provenance_type: derived
+    source_fields:
+    - target_angle_pitch
+    thresholds:
+      good: 2.0
+      warning: 5.0
+      critical: 10.0
+    enabled: true
+
+  l2_tracking_error_yaw:
+    level: 2
+    description: Ошибка трекинга по рысканью (RMSE, circular-aware; derived)
+    calculation: circular_rmse(target_angle_yaw)
+    required_fields:
+    - target_angle_yaw
+    units: градусы
+    provenance_type: derived
+    source_fields:
+    - target_angle_yaw
+    thresholds:
+      good: 2.0
+      warning: 5.0
+      critical: 10.0
+    enabled: true
+
+  l2_tracking_error_combined:
+    level: 2
+    description: Комбинированная ошибка трекинга (derived, deterministic fields)
+    calculation: sqrt(mean(target_angle_pitch^2 + target_angle_yaw^2))
+    required_fields:
+    - target_angle_pitch
+    - target_angle_yaw
+    units: градусы
+    provenance_type: derived
+    source_fields:
+    - target_angle_pitch
+    - target_angle_yaw
+    fallback_provenance_type: derived
+    fallback_note: Используется детерминированная комбинация доступных угловых ошибок без промежуточных alias-полей
+    thresholds:
+      good: 1.5
+      warning: 4.0
+      critical: 7.0
+    enabled: true
+
+  l2_control_error_roll:
+    level: 2
+    description: Ошибка управления по крену (среднее абсолютное отклонение целевого угла от фактического)
+    calculation: mean(abs(angle_residual(sbgc_target_roll * 0.02197265625, sbgc_actual_roll * 0.02197265625)))
+    required_fields:
+    - sbgc_target_roll
+    - sbgc_actual_roll
+    units: градусы
+    provenance_type: native
+    source_fields:
+    - sbgc_target_roll
+    - sbgc_actual_roll
+    thresholds:
+      good: 0.5
+      warning: 1.0
+      critical: 2.0
+    enabled: true
+
+  l2_control_error_pitch:
+    level: 2
+    description: Ошибка управления по тангажу (среднее абсолютное отклонение target_angle от actual_angle)
+    calculation: mean(abs(angle_residual(target_angle_pitch, sbgc_actual_pitch * 0.02197265625)))
+    required_fields:
+    - target_angle_pitch
+    - sbgc_actual_pitch
+    units: градусы
+    provenance_type: native
+    source_fields:
+    - target_angle_pitch
+    - sbgc_actual_pitch
+    thresholds:
+      good: 0.5
+      warning: 1.0
+      critical: 2.0
+    enabled: true
+
+  l2_control_error_yaw:
+    level: 2
+    description: Ошибка управления по рысканью (среднее абсолютное отклонение target_angle от actual_angle)
+    calculation: mean(abs(angle_residual(target_angle_yaw, sbgc_actual_yaw * 0.02197265625)))
+    required_fields:
+    - target_angle_yaw
+    - sbgc_actual_yaw
+    units: градусы
+    provenance_type: native
+    source_fields:
+    - target_angle_yaw
+    - sbgc_actual_yaw
+    thresholds:
+      good: 0.5
+      warning: 1.0
+      critical: 2.0
+    enabled: true
+
+  l2_pwm_saturation_roll:
+    level: 2
+    description: Насыщение PWM по крену
+    calculation: saturation_ratio(roll_pwm, 1050, 1950)
+    required_fields:
+    - roll_pwm
+    units: доля
+    provenance_type: native
+    source_fields:
+    - roll_pwm
+    thresholds:
+      good: 0.02
+      warning: 0.10
+      critical: 0.20
+    enabled: true
+
+  l2_pwm_saturation_pitch:
+    level: 2
+    description: Насыщение PWM по тангажу
+    calculation: saturation_ratio(pitch_pwm, 1050, 1950)
+    required_fields:
+    - pitch_pwm
+    units: доля
+    provenance_type: native
+    source_fields:
+    - pitch_pwm
+    thresholds:
+      good: 0.02
+      warning: 0.1
+      critical: 0.2
+    enabled: true
+
+  l2_pwm_saturation_yaw:
+    level: 2
+    description: Насыщение PWM по рысканью
+    calculation: saturation_ratio(yaw_pwm, 1050, 1950)
+    required_fields:
+    - yaw_pwm
+    units: доля
+    provenance_type: native
+    source_fields:
+    - yaw_pwm
+    thresholds:
+      good: 0.02
+      warning: 0.1
+      critical: 0.2
+    enabled: true
+
+  l2_pwm_saturation_gas:
+    level: 2
+    description: Насыщение PWM газа
+    calculation: saturation_ratio(gas_pwm, 1050, 1950)
+    required_fields:
+    - gas_pwm
+    units: доля
+    provenance_type: native
+    source_fields:
+    - gas_pwm
+    thresholds:
+      good: 0.02
+      warning: 0.1
+      critical: 0.2
+    enabled: true
+
+  l2_pwm_saturation_mean:
+    level: 2
+    description: Среднее насыщение PWM по всем каналам
+    calculation: mean(saturation_ratio(roll_pwm, 1050, 1950) + saturation_ratio(pitch_pwm, 1050, 1950) + saturation_ratio(yaw_pwm, 1050, 1950) + saturation_ratio(gas_pwm, 1050, 1950)) / 4
+    required_fields:
+    - roll_pwm
+    units: доля
+    provenance_type: derived
+    source_fields:
+    - roll_pwm
+    - pitch_pwm
+    - yaw_pwm
+    - gas_pwm
+    thresholds:
+      good: 0.02
+      warning: 0.1
+      critical: 0.2
+    enabled: true
+
+  l2_pwm_jitter_roll:
+    level: 2
+    description: Джиттер PWM по крену
+    calculation: derivative_std(roll_pwm, timestamp)
+    required_fields:
+    - roll_pwm
+    - timestamp
+    units: мкс/с
+    provenance_type: native
+    source_fields:
+    - roll_pwm
+    thresholds:
+      good: 5
+      warning: 20
+      critical: 50
+    enabled: true
+    score_metric: false
+
+  l2_pwm_jitter_pitch:
+    level: 2
+    description: Джиттер PWM по тангажу
+    calculation: derivative_std(pitch_pwm, timestamp)
+    required_fields:
+    - pitch_pwm
+    - timestamp
+    units: мкс/с
+    provenance_type: native
+    source_fields:
+    - pitch_pwm
+    thresholds:
+      good: 5
+      warning: 20
+      critical: 50
+    enabled: true
+    score_metric: false
+
+  l2_pwm_jitter_yaw:
+    level: 2
+    description: Джиттер PWM по рысканью
+    calculation: derivative_std(yaw_pwm, timestamp)
+    required_fields:
+    - yaw_pwm
+    - timestamp
+    units: мкс/с
+    provenance_type: native
+    source_fields:
+    - yaw_pwm
+    thresholds:
+      good: 5
+      warning: 20
+      critical: 50
+    enabled: true
+    score_metric: false
+
+  l2_pwm_jitter_gas:
+    level: 2
+    description: Джиттер PWM газа
+    calculation: derivative_std(gas_pwm, timestamp)
+    required_fields:
+    - gas_pwm
+    - timestamp
+    units: мкс/с
+    provenance_type: native
+    source_fields:
+    - gas_pwm
+    thresholds:
+      good: 5
+      warning: 20
+      critical: 50
+    enabled: true
+    score_metric: false
+
+  l2_pwm_jitter_mean:
+    level: 2
+    description: Средний джиттер PWM по всем каналам
+    calculation: mean(derivative_std(roll_pwm, timestamp) + derivative_std(pitch_pwm, timestamp) + derivative_std(yaw_pwm, timestamp) + derivative_std(gas_pwm, timestamp)) / 4
+    required_fields:
+    - roll_pwm
+    units: мкс/с
+    provenance_type: derived
+    source_fields:
+    - roll_pwm
+    - pitch_pwm
+    - yaw_pwm
+    - gas_pwm
+    thresholds:
+      good: 5
+      warning: 20
+      critical: 50
+    enabled: true
+    score_metric: false
+
+  l2_pwm_stability_roll:
+    level: 2
+    description: Стабильность PWM по крену
+    calculation: rolling_std_mean(roll_pwm, 50)
+    required_fields:
+    - roll_pwm
+    units: мкс
+    provenance_type: native
+    source_fields:
+    - roll_pwm
+    thresholds:
+      good: 50
+      warning: 100
+      critical: 200
+    enabled: true
+
+  l2_pwm_stability_pitch:
+    level: 2
+    description: Стабильность PWM по тангажу
+    calculation: rolling_std_mean(pitch_pwm, 50)
+    required_fields:
+    - pitch_pwm
+    units: мкс
+    provenance_type: native
+    source_fields:
+    - pitch_pwm
+    thresholds:
+      good: 50
+      warning: 100
+      critical: 200
+    enabled: true
+
+  l2_pwm_stability_yaw:
+    level: 2
+    description: Стабильность PWM по рысканью
+    calculation: rolling_std_mean(yaw_pwm, 50)
+    required_fields:
+    - yaw_pwm
+    units: мкс
+    provenance_type: native
+    source_fields:
+    - yaw_pwm
+    thresholds:
+      good: 50
+      warning: 100
+      critical: 200
+    enabled: true
+
+  l2_pwm_stability_gas:
+    level: 2
+    description: Стабильность PWM газа
+    calculation: rolling_std_mean(gas_pwm, 50)
+    required_fields:
+    - gas_pwm
+    units: мкс
+    provenance_type: native
+    source_fields:
+    - gas_pwm
+    thresholds:
+      good: 50
+      warning: 100
+      critical: 200
+    enabled: true
+
+  l2_control_stability_overall:
+    level: 2
+    description: Общая стабильность управления по PWM каналам
+    calculation: (rolling_std_mean(roll_pwm, 50) + rolling_std_mean(pitch_pwm, 50) + rolling_std_mean(yaw_pwm, 50) + rolling_std_mean(gas_pwm, 50)) / 4
+    required_fields:
+    - roll_pwm
+    units: мкс
+    provenance_type: derived
+    source_fields:
+    - roll_pwm
+    - pitch_pwm
+    - yaw_pwm
+    - gas_pwm
+    thresholds:
+      good: 50
+      warning: 100
+      critical: 200
+    enabled: true
+
+  l2_pwm_error_correlation_roll:
+    level: 2
+    description: Корреляция PWM по крену с ошибкой слежения
+    calculation: pairwise_abs_correlation(roll_pwm, influence_error)
+    required_fields:
+    - roll_pwm
+    min_points: 10
+    units: безразмерный
+    provenance_type: derived
+    source_fields:
+    - roll_pwm
+    thresholds:
+      good: 0.4
+      warning: 0.55
+      critical: 1.0
+    enabled: true
+
+  l3_gyro_stability_pitch:
+    level: 3
+    description: Стабильность гироскопа по тангажу (стандартное отклонение; native)
+    calculation: std(gyro_pitch * 0.06103701895)
+    required_fields:
+    - gyro_pitch
+    units: град/с
+    provenance_type: native
+    source_fields:
+    - gyro_pitch
+    thresholds:
+      good: 0.3
+      warning: 0.5
+      critical: 1.0
+    enabled: true
+
+  l3_gyro_stability_yaw:
+    level: 3
+    description: Стабильность гироскопа по рысканью (стандартное отклонение; native)
+    calculation: std(gyro_yaw * 0.06103701895)
+    required_fields:
+    - gyro_yaw
+    units: град/с
+    provenance_type: native
+    source_fields:
+    - gyro_yaw
+    thresholds:
+      good: 0.3
+      warning: 0.5
+      critical: 1.0
+    enabled: true
+
+  l3_accel_vibration_roll:
+    level: 3
+    description: Вибрация акселерометра по крену (стандартное отклонение; native, ×0.001953→g)
+    calculation: std(acc_roll)
+    required_fields:
+    - acc_roll
+    units: g
+    provenance_type: native
+    source_fields:
+    - acc_roll
+    thresholds:
+      good: 0.5
+      warning: 1.0
+      critical: 2.0
+    enabled: true
+
+  l3_accel_vibration_pitch:
+    level: 3
+    description: Вибрация акселерометра по тангажу (стандартное отклонение; native, ×0.001953→g)
+    calculation: std(acc_pitch)
+    required_fields:
+    - acc_pitch
+    units: g
+    provenance_type: native
+    source_fields:
+    - acc_pitch
+    thresholds:
+      good: 0.5
+      warning: 1.0
+      critical: 2.0
+    enabled: true
+
+  l3_accel_vibration_yaw:
+    level: 3
+    description: Вибрация акселерометра по рысканью (стандартное отклонение; native, ×0.001953→g)
+    calculation: std(acc_yaw)
+    required_fields:
+    - acc_yaw
+    units: g
+    provenance_type: native
+    source_fields:
+    - acc_yaw
+    thresholds:
+      good: 0.5
+      warning: 1.0
+      critical: 2.0
+    enabled: true
+
+  l4_control_smoothness_yaw:
+    level: 4
+    description: Плавность управляющего сигнала по рысканью (circular-aware; native)
+    calculation: circular_std(yaw_pwm)
+    required_fields:
+    - yaw_pwm
+    units: мкс
+    provenance_type: native
+    source_fields:
+    - yaw_pwm
+    thresholds:
+      good: 100
+      warning: 200
+      critical: 500
+    enabled: true
+
+  l4_control_smoothness_pitch:
+    level: 4
+    description: Плавность управляющего сигнала по тангажу (circular-aware; native)
+    calculation: circular_std(pitch_pwm)
+    required_fields:
+    - pitch_pwm
+    units: мкс
+    provenance_type: native
+    source_fields:
+    - pitch_pwm
+    thresholds:
+      good: 100
+      warning: 200
+      critical: 500
+    enabled: true
+
+  l4_control_speed_variation:
+    level: 4
+    description: Вариация управляющих скоростей
+    calculation: mean(abs(diff(yaw_pwm) / diff(timestamp))) / mean(abs(yaw_pwm))
+    required_fields:
+    - yaw_pwm
+    - timestamp
+    units: безразмерный
+    provenance_type: native
+    source_fields:
+    - yaw_pwm
+    thresholds:
+      good: 0.5
+      warning: 1.0
+      critical: 2.0
+    enabled: true
+
+  l4_pwm_variation_roll:
+    level: 4
+    description: Вариация PWM сигнала по крену (стандартное отклонение; native)
+    calculation: std(roll_pwm)
+    required_fields:
+    - roll_pwm
+    units: микросекунды
+    provenance_type: native
+    source_fields:
+    - roll_pwm
+    thresholds:
+      good: 50
+      warning: 100
+      critical: 200
+    enabled: true
+
+  l4_pwm_variation_pitch:
+    level: 4
+    description: Вариация PWM сигнала по тангажу (стандартное отклонение; native)
+    calculation: std(pitch_pwm)
+    required_fields:
+    - pitch_pwm
+    units: микросекунды
+    provenance_type: native
+    source_fields:
+    - pitch_pwm
+    thresholds:
+      good: 50
+      warning: 100
+      critical: 200
+    enabled: true
+
+  l4_pwm_variation_yaw:
+    level: 4
+    description: Вариация PWM сигнала по рысканью (стандартное отклонение; native)
+    calculation: std(yaw_pwm)
+    required_fields:
+    - yaw_pwm
+    units: микросекунды
+    provenance_type: native
+    source_fields:
+    - yaw_pwm
+    thresholds:
+      good: 50
+      warning: 100
+      critical: 200
+    enabled: true
+
+  l4_los_rate_max:
+    level: 4
+    description: Максимальная скорость LOS
+    calculation: max(abs(los_rate))
+    required_fields:
+    - los_rate
+    units: град/с
+    provenance_type: native
+    source_fields:
+    - los_rate
+    thresholds:
+      good: 5
+      warning: 10
+      critical: 20
+    enabled: true
+
+  l4_los_rate_mean:
+    level: 4
+    description: Средняя скорость LOS
+    calculation: mean(abs(los_rate))
+    required_fields:
+    - los_rate
+    units: град/с
+    provenance_type: native
+    source_fields:
+    - los_rate
+    thresholds:
+      good: 3
+      warning: 5
+      critical: 10
+    enabled: true
+
+  l4_los_rate_rms:
+    level: 4
+    description: RMS скорости LOS
+    calculation: sqrt(mean(los_rate^2))
+    required_fields:
+    - los_rate
+    units: град/с
+    provenance_type: native
+    source_fields:
+    - los_rate
+    thresholds:
+      good: 3
+      warning: 5
+      critical: 10
+    enabled: true
+
+  l4_tracking_correlation_mean:
+    level: 4
+    description: Средний коэффициент корреляции трекинга
+    calculation: mean(tracking_correlation_score)
+    required_fields:
+    - tracking_correlation_score
+    units: безразмерный
+    provenance_type: native
+    source_fields:
+    - tracking_correlation_score
+    thresholds:
+      good: 0.7
+      warning: 0.5
+      critical: 0.3
+    enabled: true
+
+  l4_tracking_correlation_min:
+    level: 4
+    description: Минимальный коэффициент корреляции трекинга
+    calculation: min(tracking_correlation_score)
+    required_fields:
+    - tracking_correlation_score
+    units: безразмерный
+    provenance_type: native
+    source_fields:
+    - tracking_correlation_score
+    thresholds:
+      good: 0.5
+      warning: 0.3
+      critical: 0.1
+    enabled: true
+
+  l4_tracking_detection_rate:
+    level: 4
+    description: Доля обнаружения цели
+    calculation: mean(tracking_detected) * 100
+    required_fields:
+    - tracking_detected
+    units: процент
+    provenance_type: native
+    source_fields:
+    - tracking_detected
+    thresholds:
+      good: 90
+      warning: 70
+      critical: 50
+    enabled: true
+
+  l4_geometry_max_radius:
+    level: 4
+    description: Максимальное отклонение от центра
+    calculation: max(sqrt(tracker_offset_x^2 + tracker_offset_y^2) * fov_h / 2)
+    required_fields:
+    - tracker_offset_x
+    - tracker_offset_y
+    - fov_h
+    min_points: 10
+    units: град
+    provenance_type: native
+    source_fields:
+    - tracker_offset_x
+    - tracker_offset_y
+    thresholds:
+      good: 2
+      warning: 5
+      critical: 10
+    enabled: true
+
+  l4_geometry_mean_radius:
+    level: 4
+    description: Среднее отклонение от центра
+    calculation: mean(sqrt(tracker_offset_x^2 + tracker_offset_y^2) * fov_h / 2)
+    required_fields:
+    - tracker_offset_x
+    - tracker_offset_y
+    - fov_h
+    min_points: 10
+    units: град
+    provenance_type: native
+    source_fields:
+    - tracker_offset_x
+    - tracker_offset_y
+    thresholds:
+      good: 1
+      warning: 2
+      critical: 5
+    enabled: true
+
+  l4_geometry_radius_std:
+    level: 4
+    description: Амплитуда колебаний цели
+    calculation: std(sqrt(tracker_offset_x^2 + tracker_offset_y^2) * fov_h / 2)
+    required_fields:
+    - tracker_offset_x
+    - tracker_offset_y
+    - fov_h
+    min_points: 10
+    units: град
+    provenance_type: native
+    source_fields:
+    - tracker_offset_x
+    - tracker_offset_y
+    thresholds:
+      good: 1
+      warning: 2
+      critical: 5
+    enabled: true
+
+  l4_forcing_influence_stretcher_output:
+    level: 4
+    description: Влияние форсинга stretcher_output на ошибку слежения
+    calculation: pairwise_abs_correlation(stretcher_output, influence_error) * 100
+    required_fields:
+    - stretcher_output
+    min_points: 10
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - stretcher_output
+    thresholds:
+      good: 30
+      warning: 50
+      critical: 70
+    enabled: true
+    score_metric: false
+
+  l4_forcing_influence_integral_output:
+    level: 4
+    description: Влияние форсинга integral_output на ошибку слежения
+    calculation: pairwise_abs_correlation(integral_output, influence_error) * 100
+    required_fields:
+    - integral_output
+    min_points: 10
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - integral_output
+    thresholds:
+      good: 30
+      warning: 50
+      critical: 70
+    enabled: true
+    score_metric: false
+
+  l4_forcing_influence_sum_output:
+    level: 4
+    description: Влияние форсинга sum_output на ошибку слежения
+    calculation: pairwise_abs_correlation(sum_output, influence_error) * 100
+    required_fields:
+    - sum_output
+    min_points: 10
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - sum_output
+    thresholds:
+      good: 30
+      warning: 50
+      critical: 70
+    enabled: true
+    score_metric: false
+
+  l4_forcing_influence_prop_output:
+    level: 4
+    description: Влияние форсинга prop_output на ошибку слежения
+    calculation: pairwise_abs_correlation(prop_output, influence_error) * 100
+    required_fields:
+    - prop_output
+    min_points: 10
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - prop_output
+    thresholds:
+      good: 30
+      warning: 50
+      critical: 70
+    enabled: true
+    score_metric: false
+
+  l4_forcing_influence_diff_output:
+    level: 4
+    description: Влияние форсинга diff_output на ошибку слежения
+    calculation: pairwise_abs_correlation(diff_output, influence_error) * 100
+    required_fields:
+    - diff_output
+    min_points: 10
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - diff_output
+    thresholds:
+      good: 30
+      warning: 50
+      critical: 70
+    enabled: true
+    score_metric: false
+
+  l4_forcing_total:
+    level: 4
+    description: Суммарный форсинг (среднее абсолютное значение; derived)
+    calculation: mean(abs(forcing_sum) + abs(forcing_proportional) + abs(forcing_derivative))
+    required_fields:
+    - forcing_sum
+    - forcing_proportional
+    - forcing_derivative
+    units: безразмерный
+    provenance_type: derived
+    source_fields:
+    - forcing_sum
+    - forcing_proportional
+    - forcing_derivative
+    thresholds:
+      good: 50
+      warning: 100
+      critical: 200
+    enabled: true
+
+  l4_uav_influence_uav_roll:
+    level: 4
+    description: Влияние uav_roll на ошибку слежения
+    calculation: pairwise_abs_correlation(uav_roll, influence_error) * 100
+    required_fields:
+    - uav_roll
+    min_points: 10
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - uav_roll
+    thresholds:
+      good: 30
+      warning: 50
+      critical: 70
+    enabled: true
+    score_metric: false
+
+  l4_uav_influence_uav_pitch:
+    level: 4
+    description: Влияние uav_pitch на ошибку слежения
+    calculation: pairwise_abs_correlation(uav_pitch, influence_error) * 100
+    required_fields:
+    - uav_pitch
+    min_points: 10
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - uav_pitch
+    thresholds:
+      good: 30
+      warning: 50
+      critical: 70
+    enabled: true
+    score_metric: false
+
+  l4_uav_influence_uav_yaw:
+    level: 4
+    description: Влияние uav_yaw на ошибку слежения
+    calculation: pairwise_abs_correlation(uav_yaw, influence_error) * 100
+    required_fields:
+    - uav_yaw
+    min_points: 10
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - uav_yaw
+    thresholds:
+      good: 30
+      warning: 50
+      critical: 70
+    enabled: true
+    score_metric: false
+
+  l4_uav_influence_uav_airspeed:
+    level: 4
+    description: Влияние uav_airspeed на ошибку слежения
+    calculation: pairwise_abs_correlation(uav_airspeed, influence_error) * 100
+    required_fields:
+    - uav_airspeed
+    min_points: 10
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - uav_airspeed
+    thresholds:
+      good: 30
+      warning: 50
+      critical: 70
+    enabled: true
+    score_metric: false
+
+  l4_uav_influence_uav_alt:
+    level: 4
+    description: Влияние uav_alt на ошибку слежения
+    calculation: pairwise_abs_correlation(uav_alt, influence_error) * 100
+    required_fields:
+    - uav_alt
+    min_points: 10
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - uav_alt
+    thresholds:
+      good: 30
+      warning: 50
+      critical: 70
+    enabled: true
+    score_metric: false
+
+  l5_attack_percentage:
+    level: 5
+    description: Процент времени в режиме атаки
+    calculation: mean(attack_state) * 100
+    required_fields:
+    - attack_state
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - attack_state
+    thresholds:
+      good: 90
+      warning: 70
+      critical: 30
+    enabled: true
+
+  l5_tracker_percentage:
+    level: 5
+    description: Процент времени с активным трекером
+    calculation: mean(tracker_state) * 100
+    required_fields:
+    - tracker_state
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - tracker_state
+    thresholds:
+      good: 90
+      warning: 70
+      critical: 50
+    enabled: true
+
+  l5_attack_transitions:
+    level: 5
+    description: Частота переходов в режим атаки
+    calculation: count_transitions(attack_state)
+    required_fields:
+    - attack_state
+    units: безразмерный
+    provenance_type: derived
+    source_fields:
+    - attack_state
+    thresholds:
+      good: 5
+      warning: 10
+      critical: 20
+    enabled: true
+
+  l5_uav_speed_variation:
+    level: 5
+    description: Вариация скорости БПЛА
+    calculation: std(uav_airspeed) / (mean(uav_airspeed) + 1e-6) * 100
+    required_fields:
+    - uav_airspeed
+    units: процент
+    provenance_type: native
+    source_fields:
+    - uav_airspeed
+    thresholds:
+      good: 20
+      warning: 50
+      critical: 100
+    enabled: true
+
+  l5_uav_altitude_variation:
+    level: 5
+    description: Отклонение от линейного профиля высоты (СКО остатков; native)
+    calculation: residual_std(uav_alt, timestamp)
+    required_fields:
+    - uav_alt
+    - timestamp
+    units: метры
+    provenance_type: derived
+    source_fields:
+    - uav_alt
+    - timestamp
+    thresholds:
+      good: 10
+      warning: 25
+      critical: 50
+
+  Доля времени с применённой коррекцией:
+    level: 5
+    description: Доля времени с активной баллистической коррекцией
+    calculation: mean(ballistic_correction_applied) * 100
+    min_points: 10
+    required_fields:
+    - ballistic_correction_applied
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - ballistic_correction_applied
+    thresholds:
+      good: 90.0
+      warning: 70.0
+      critical: 50.0
+    enabled: true
+    score_metric: false
+
+  Средняя компенсация ветра:
+    level: 5
+    description: Средняя абсолютная величина компенсации ветра
+    calculation: mean(abs(wind_compensation))
+    min_points: 10
+    required_fields:
+    - wind_compensation
+    units: м/с
+    provenance_type: native
+    source_fields:
+    - wind_compensation
+    thresholds:
+      good: 5.0
+      warning: 10.0
+      critical: 15.0
+    enabled: true
+    score_metric: false
+
+  Стабильность компенсации ветра:
+    level: 5
+    description: Стандартное отклонение компенсации ветра (стабильность)
+    calculation: std(wind_compensation)
+    min_points: 10
+    required_fields:
+    - wind_compensation
+    units: м/с
+    provenance_type: native
+    source_fields:
+    - wind_compensation
+    thresholds:
+      good: 1.0
+      warning: 2.0
+      critical: 3.0
+    enabled: true
+    score_metric: false
+
+  Средняя компенсация температуры:
+    level: 5
+    description: Средняя величина компенсации температуры
+    calculation: mean(abs(temperature_compensation))
+    min_points: 10
+    required_fields:
+    - temperature_compensation
+    units: °C
+    provenance_type: native
+    source_fields:
+    - temperature_compensation
+    thresholds:
+      good: 15.0
+      warning: 30.0
+      critical: 45.0
+    enabled: true
+    score_metric: false
+
+  Средняя компенсация высоты:
+    level: 5
+    description: Средняя абсолютная величина компенсации высоты
+    calculation: mean(abs(altitude_compensation))
+    min_points: 10
+    required_fields:
+    - altitude_compensation
+    units: м
+    provenance_type: native
+    source_fields:
+    - altitude_compensation
+    thresholds:
+      good: 1000.0
+      warning: 1500.0
+      critical: 2000.0
+    enabled: true
+    score_metric: false
+
+  Средний угол упреждения:
+    level: 5
+    description: Средний угол упреждения
+    calculation: mean(abs(lead_angle))
+    min_points: 10
+    required_fields:
+    - lead_angle
+    units: град
+    provenance_type: native
+    source_fields:
+    - lead_angle
+    thresholds:
+      good: 2.5
+      warning: 5.0
+      critical: 10.0
+    enabled: true
+    score_metric: false
+
+  Стабильность угла упреждения:
+    level: 5
+    description: Стандартное отклонение угла упреждения (стабильность расчёта)
+    calculation: std(lead_angle)
+    min_points: 10
+    required_fields:
+    - lead_angle
+    units: град
+    provenance_type: native
+    source_fields:
+    - lead_angle
+    thresholds:
+      good: 0.5
+      warning: 1.0
+      critical: 2.0
+    enabled: true
+    score_metric: false
+
+  Максимальный угол упреждения:
+    level: 5
+    description: Максимальный угол упреждения
+    calculation: max(abs(lead_angle))
+    min_points: 10
+    required_fields:
+    - lead_angle
+    units: град
+    provenance_type: native
+    source_fields:
+    - lead_angle
+    thresholds:
+      good: 5.0
+      warning: 10.0
+      critical: 15.0
+    enabled: true
+
+  Точность баллистической коррекции:
+    level: 5
+    description: Средняя точность баллистической коррекции
+    calculation: mean(correction_accuracy)
+    min_points: 10
+    required_fields:
+    - correction_accuracy
+    units: процент
+    provenance_type: native
+    source_fields:
+    - correction_accuracy
+    thresholds:
+      good: 90.0
+      warning: 85.0
+      critical: 70.0
+    enabled: true
+
+  Минимальная точность коррекции:
+    level: 5
+    description: Минимальное значение точности коррекции
+    calculation: min(correction_accuracy)
+    min_points: 10
+    required_fields:
+    - correction_accuracy
+    units: процент
+    provenance_type: native
+    source_fields:
+    - correction_accuracy
+    thresholds:
+      good: 90.0
+      warning: 70.0
+      critical: 50.0
+    enabled: true
+
+  Доля времени с высокой точностью:
+    level: 5
+    description: Доля времени с точностью коррекции > 90%
+    calculation: ratio_above(correction_accuracy, 90.0) * 100
+    min_points: 10
+    required_fields:
+    - correction_accuracy
+    units: процент
+    provenance_type: native
+    source_fields:
+    - correction_accuracy
+    thresholds:
+      good: 80.0
+      warning: 60.0
+      critical: 40.0
+    enabled: true
+
+  Частота переключений коррекции:
+    level: 5
+    description: Частота включения/выключения баллистической коррекции (чем меньше, тем стабильнее)
+    calculation: transition_rate(ballistic_correction_applied, sample_rate)
+    min_points: 10
+    required_fields:
+    - ballistic_correction_applied
+    units: перекл/сек
+    provenance_type: native
+    source_fields:
+    - ballistic_correction_applied
+    thresholds:
+      good: 0.5
+      warning: 1.0
+      critical: 2.0
+    enabled: true
+
+  Скорость изменения угла упреждения:
+    level: 5
+    description: Средняя скорость изменения угла упреждения
+    calculation: mean_abs_diff(lead_angle) * sample_rate
+    min_points: 20
+    required_fields:
+    - lead_angle
+    units: град/с
+    provenance_type: native
+    source_fields:
+    - lead_angle
+    thresholds:
+      good: 5.0
+      warning: 10.0
+      critical: 15.0
+    enabled: true
+    score_metric: false
+
+  Средняя корреляция компенсаций:
+    level: 5
+    description: Средняя корреляция между различными видами компенсации (низкая корреляция - хорошая независимость)
+    calculation: mean_pairwise_abs_correlation(wind_compensation, temperature_compensation, altitude_compensation, lead_angle) * 100
+    min_points: 10
+    required_fields:
+    - wind_compensation
+    - temperature_compensation
+    - altitude_compensation
+    - lead_angle
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - wind_compensation
+    - temperature_compensation
+    - altitude_compensation
+    - lead_angle
+    thresholds:
+      good: 30.0
+      warning: 50.0
+      critical: 70.0
+    enabled: true
+    score_metric: false
+
+  Влияние uav_airspeed на lead_angle:
+    level: 5
+    description: Корреляция между скоростью БПЛА и углом упреждения
+    calculation: pairwise_abs_correlation(uav_airspeed, lead_angle) * 100
+    min_points: 10
+    required_fields:
+    - uav_airspeed
+    - lead_angle
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - uav_airspeed
+    - lead_angle
+    thresholds:
+      good: 40.0
+      warning: 60.0
+      critical: 80.0
+    enabled: true
+    score_metric: false
+
+  Влияние uav_alt на wind_compensation:
+    level: 5
+    description: Корреляция между высотой БПЛА и компенсацией ветра
+    calculation: pairwise_abs_correlation(uav_alt, wind_compensation) * 100
+    min_points: 10
+    required_fields:
+    - uav_alt
+    - wind_compensation
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - uav_alt
+    - wind_compensation
+    thresholds:
+      good: 40.0
+      warning: 60.0
+      critical: 80.0
+    enabled: true
+    score_metric: false
+
+  Влияние error_yaw_raw на точность:
+    level: 5
+    description: Корреляция между ошибкой слежения по рысканью и точностью коррекции
+    calculation: pairwise_abs_correlation(error_yaw_raw, correction_accuracy) * 100
+    min_points: 10
+    required_fields:
+    - error_yaw_raw
+    - correction_accuracy
+    units: процент
+    provenance_type: derived
+    source_fields:
+    - error_yaw_raw
+    - correction_accuracy
+    thresholds:
+      good: 50.0
+      warning: 70.0
+      critical: 90.0
+    enabled: true
+    score_metric: false
+
+  # Уровень L6: Интегральный анализ
+  l6_uav_stability_roll:
+    level: 6
+    description: Стабильность БПЛА по крену (стандартное отклонение; native)
+    calculation: std(uav_roll)
+    required_fields:
+    - uav_roll
+    units: градусы
+    provenance_type: native
+    source_fields:
+    - uav_roll
+    thresholds:
+      good: 2.0
+      warning: 5.0
+      critical: 10.0
+    enabled: true
+
+  l6_uav_stability_pitch:
+    level: 6
+    description: Стабильность БПЛА по тангажу (стандартное отклонение; native)
+    calculation: std(uav_pitch)
+    required_fields:
+    - uav_pitch
+    units: градусы
+    provenance_type: native
+    source_fields:
+    - uav_pitch
+    thresholds:
+      good: 2.0
+      warning: 5.0
+      critical: 10.0
+    enabled: true
+
+  l6_uav_stability_yaw:
+    level: 6
+    description: Стабильность БПЛА по рысканью (стандартное отклонение; native)
+    calculation: std(uav_yaw)
+    required_fields:
+    - uav_yaw
+    units: градусы
+    provenance_type: native
+    source_fields:
+    - uav_yaw
+    thresholds:
+      good: 2.0
+      warning: 5.0
+      critical: 10.0
+    enabled: true
+
+  l6_cep:
+    level: 6
+    description: Круговое вероятное отклонение (CEP) в метрах. Устарело — заменено на l6_cep_tail.
+    enabled: false
+
+  l6_hit_probability:
+    level: 6
+    description: Вероятность поражения цели (вычисляется в level6.py:_compute_cep_from_tail)
+    enabled: false
+
+  l6_cep_tail:
+    level: 6
+    description: Круговое вероятное отклонение по хвосту (финальная фаза атаки, взвешенное СКО w=1/R)
+    calculation: cep
+    required_fields: []
+    units: метры
+    provenance_type: derived
+    source_fields:
+    - distance_target
+    - tracker_offset_x
+    - tracker_offset_y
+    thresholds:
+      good: 20.0
+      warning: 50.0
+      critical: 100.0
+    enabled: true
+    score_metric: true
+    params:
+      cep: 0.0
+
+  l6_hit_probability_tail:
+    level: 6
+    description: Вероятность поражения по хвосту (Rayleigh, P_hit = 1 - exp(-r_kill²/(2σ²)))
+    calculation: 1 - exp(-(r_kill^2) / (2 * sigma^2))
+    required_fields: []
+    units: безразмерный
+    provenance_type: derived
+    source_fields:
+    - distance_target
+    - tracker_offset_x
+    - tracker_offset_y
+    thresholds:
+      good: 0.8
+      warning: 0.6
+      critical: 0.4
+    enabled: true
+    score_metric: true
+    params:
+      r_kill: 15.0
+      sigma: 1.0
+
+  l6_airspeed_variation:
+    level: 6
+    description: Вариация воздушной скорости (коэффициент вариации; derived)
+    calculation: std(uav_airspeed) / (mean(uav_airspeed) + 1e-6)
+    required_fields:
+    - uav_airspeed
+    units: безразмерный
+    provenance_type: derived
+    source_fields:
+    - uav_airspeed
+    thresholds:
+      good: 0.1
+      warning: 0.2
+      critical: 0.3
+    enabled: true
+
+  l6_altitude_variation:
+    level: 6
+    description: Вариация высоты (стандартное отклонение; native, дублирует L5)
+    calculation: std(uav_alt)
+    required_fields:
+    - uav_alt
+    units: метры
+    provenance_type: native
+    source_fields:
+    - uav_alt
+    thresholds:
+      good: 50
+      warning: 200
+      critical: 500
+    enabled: true
+    score_metric: false
+
+  l6_integrated_stability:
+    level: 6
+    description: Интегральная стабильность (комбинированная метрика; агрегатор)
+    calculation: weighted_score(imu_angle_roll * 0.02197265625, imu_angle_pitch * 0.02197265625, uav_roll, uav_pitch)
+    required_fields:
+    - imu_angle_roll
+    - imu_angle_pitch
+    - uav_roll
+    - uav_pitch
+    units: градусы
+    provenance_type: derived
+    source_fields:
+    - imu_angle_roll
+    - imu_angle_pitch
+    - uav_roll
+    - uav_pitch
+    fallback_provenance_type: derived
+    fallback_note: Интегральный скор считается только из детерминированных полей без ссылок на уровни
+    thresholds:
+      good: 1.0
+      warning: 2.0
+      critical: 3.0
+    enabled: true
+
+level_configuration:
+  level1:
+    name: Стабильность IMU подвеса
+    description: Анализ стабильности углов IMU подвеса
+    metrics:
+    - l1_imu_stability_roll
+    - l1_imu_stability_pitch
+    - l1_imu_stability_yaw
+    weight: 0.20
+
+  level2:
+    name: Точность наведения
+    description: Анализ точности наведения по угловым ошибкам
+    metrics:
+    - l2_tracking_error_pitch
+    - l2_tracking_error_yaw
+    - l2_tracking_error_combined
+    - l2_control_error_roll
+    - l2_control_error_pitch
+    - l2_control_error_yaw
+    weight: 0.20
+
+  level3:
+    name: Гироскоп и акселерометр
+    description: Анализ стабильности гироскопа и вибраций
+    metrics:
+    - l3_gyro_stability_roll
+    - l3_gyro_stability_pitch
+    - l3_gyro_stability_yaw
+    - l3_accel_vibration_roll
+    - l3_accel_vibration_pitch
+    - l3_accel_vibration_yaw
+    weight: 0.15
+
+  level4:
+    name: Управляющие сигналы
+    description: Анализ плавности управляющих сигналов
+    metrics:
+    - l4_control_smoothness_yaw
+    - l4_control_smoothness_pitch
+    - l4_control_speed_variation
+    - l4_pwm_variation_roll
+    - l4_pwm_variation_pitch
+    - l4_pwm_variation_yaw
+    - l4_forcing_total
+    weight: 0.15
+
+  level5:
+    name: Состояние системы
+    description: Анализ состояния системы и режимов работы
+    metrics:
+    - l5_attack_percentage
+    - l5_tracker_percentage
+    - l5_attack_transitions
+    - l5_uav_speed_variation
+    - l5_uav_altitude_variation
+    weight: 0.15
+
+  level6:
+    name: Интегральный анализ
+    description: Интегральный анализ готовности к атаке на основе эпизодов
+    metrics:
+    - l6_uav_stability_roll
+    - l6_uav_stability_pitch
+    - l6_uav_stability_yaw
+    - l6_cep
+    - l6_hit_probability
+    - l6_cep_tail
+    - l6_hit_probability_tail
+    - l6_airspeed_variation
+    - l6_altitude_variation
+    - l6_integrated_stability
+    weight: 0.15
+
+calculation_settings:
+  attack_state_filtering:
+    enabled: true
+    threshold: 0
+    description: Фильтрация данных по режиму атаки (attack_state > 0)
+    notes: Используется для анализа только в режиме атаки
+
+  time_window:
+    default: 60
+    min: 10
+    max: 300
+    units: секунды
+    description: Временное окно для расчёта метрик
+
+  resampling:
+    enabled: true
+    frequency: 10
+    units: Гц
+    method: linear
+    description: Ресемплинг данных для единообразной частоты дискретизации
+
+  outlier_removal:
+    enabled: true
+    method: iqr
+    multiplier: 1.5
+    description: Удаление выбросов перед расчётом метрик
+
+  metric_calculation:
+    engine: pandas
+    parallel: true
+    chunk_size: 10000
+    description: Настройки движка расчёта метрик
+
+  validation:
+    required_coverage: 0.8
+    min_samples: 100
+    description: Валидация данных перед расчётом метрик
+
+logging:
+  level: INFO
+  file: logs/metric_calculation.log
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  max_size_mb: 10
+  backup_count: 5

@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Data Sources Configuration Schema",
+  "description": "Схема для конфигурации источников данных и маппинга полей",
+  "type": "object",
+  "required": ["version", "sources"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Версия формата конфигурации",
+      "pattern": "^\\d+\\.\\d+$",
+      "examples": ["1.0", "1.1"]
+    },
+    "sources": {
+      "type": "object",
+      "description": "Конфигурация источников данных",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["priority", "adapter"],
+        "properties": {
+          "priority": {
+            "type": "integer",
+            "description": "Приоритет источника (1 - высший)",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "adapter": {
+            "type": "string",
+            "description": "Имя класса адаптера",
+            "examples": ["KlinLoggerAdapter", "SimpleBGCAdapter", "ArduPilotAdapter", "CSVAdapter", "MockAdapter"]
+          },
+          "file_patterns": {
+            "type": "array",
+            "description": "Шаблоны файлов для автоматического определения источника",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "required_fields": {
+            "type": "array",
+            "description": "Обязательные поля для этого источника",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "field_mapping": {
+            "type": "object",
+            "description": "Маппинг полей источника на стандартные имена",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {}
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Включен ли источник",
+            "default": true
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание источника",
+            "default": ""
+          }
+        }
+      }
+    },
+    "integration_strategy": {
+      "type": "object",
+      "description": "Стратегия объединения данных из нескольких источников",
+      "properties": {
+        "time_sync": {
+          "type": "string",
+          "description": "Метод синхронизации по времени",
+          "enum": ["linear_interpolation", "nearest", "forward_fill", "backward_fill"],
+          "default": "linear_interpolation"
+        },
+        "conflict_resolution": {
+          "type": "string",
+          "description": "Стратегия разрешения конфликтов при наличии данных из нескольких источников",
+          "enum": ["priority_based", "average", "first", "last"],
+          "default": "priority_based"
+        },
+        "default_fill": {
+          "type": "string",
+          "description": "Метод заполнения пропущенных значений",
+          "enum": ["linear_interpolation", "forward_fill", "backward_fill", "zero", "nan"],
+          "default": "linear_interpolation"
+        },
+        "max_time_gap_seconds": {
+          "type": "number",
+          "description": "Максимально допустимый разрыв во времени между источниками (секунды)",
+          "minimum": 0,
+          "default": 5.0
+        }
+      },
+      "default": {}
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Метаданные конфигурации",
+      "properties": {
+        "created": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Дата создания конфигурации"
+        },
+        "author": {
+          "type": "string",
+          "description": "Автор конфигурации"
+        },
+        "description": {
+          "type": "string",
+          "description": "Описание конфигурации"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
